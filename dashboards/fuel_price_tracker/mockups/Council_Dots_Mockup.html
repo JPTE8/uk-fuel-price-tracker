@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council dots mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Same tokens as scripts/fuel_price_tracker_template.html (T&E UK / Fleet monitor look). Light only, as the tracker. */
+:root {
+  color-scheme: light;
+  --paper: #fbf5f0; --paper-2: #f4ebe3; --white: #ffffff; --ink: #1c1c1c; --ink-2: #4b4646; --muted: #8a8282;
+  --line: #e7ddd4; --line-2: #d6cbc1; --indigo: #4d45ff; --indigo-deep: #2b23b8; --indigo-soft: #e9e7ff;
+  --berry: #c2447a; --orange: #ff8754; --green: #039961; --dkgreen: #034538; --blue: #75a1f4; --pale: #b4d8f4;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; --radius: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--font); font-variant-numeric: tabular-nums; }
+h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.05; font-weight: 800; text-wrap: balance; }
+p { margin: 0; }
+.mock { background: var(--berry); color: #fff; font: 700 13px/1.4 var(--font); text-align: center; padding: 8px 16px; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+section { padding-block: 56px 72px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; letter-spacing: .02em; color: #fff; background: var(--berry); padding: 7px 13px 7px 12px; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--berry), inset 0 0 0 3.5px #fff; }
+h2 { font-size: clamp(32px, 4.2vw, 54px); margin: 18px 0 16px; max-width: 22ch; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 64ch; margin-bottom: 28px; }
+.card { background: var(--white); border-radius: var(--radius); box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(89,21,44,.06); padding: 24px; min-width: 0; }
+@media (max-width: 560px) { .card { padding: 18px 12px; } }
+.card h3 { font-size: 19px; }
+.sub { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); margin-bottom: 22px; }
+.tile { padding: 18px 20px 4px 0; min-width: 0; }
+.tile + .tile { padding-left: 20px; border-left: 1px solid var(--line); }
+.tile .n { font-size: clamp(34px, 3.6vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.tile .t { font-size: 15px; color: var(--ink-2); margin-top: 8px; line-height: 1.4; }
+@media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } .tile + .tile { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 18px; }
+.find { display: grid; gap: 4px; }
+.find label { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.find input { font: 500 15px var(--font); padding: 9px 14px; border: 1.5px solid var(--line-2); border-radius: 999px; width: min(280px, 100%); background: var(--paper); }
+.find input:focus { outline: 3px solid var(--indigo); outline-offset: 1px; border-color: var(--indigo); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-2); margin: 16px 0 0; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.legend .ln { width: 16px; height: 0; border-top: 2px dashed var(--dkgreen); border-radius: 0; }
+.chart { position: relative; width: 100%; margin-top: 8px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font: 500 12px var(--font); fill: var(--muted); }
+.chart .lab { font: 800 13.5px var(--font); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.chart circle { cursor: pointer; transition: opacity .15s; }
+.chart.dim circle.rest:not(.on) { opacity: .25; }
+.tip { position: absolute; pointer-events: none; z-index: 20; background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,.18); min-width: 200px; white-space: nowrap; }
+.tip strong { display: block; margin-bottom: 3px; }
+.tip .row { display: flex; justify-content: space-between; gap: 16px; }
+.tip .row span:first-child { color: #c9c3c3; }
+.lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+@media (max-width: 860px) { .lists { grid-template-columns: 1fr; } }
+.list { background: var(--paper); border-radius: 12px; padding: 14px 16px; }
+.list h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.list h4 i { width: 11px; height: 11px; border-radius: 50%; }
+.list table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.list td { padding: 4px 0; border-top: 1px solid var(--line); }
+.list td:not(:first-child) { text-align: right; white-space: nowrap; padding-left: 10px; }
+.list tr:first-child td { border-top: 0; }
+.list th { font-size: 12px; color: var(--muted); font-weight: 600; text-align: right; padding-bottom: 4px; }
+.list th:first-child { text-align: left; }
+.note { font-size: 13.5px; color: var(--muted); margin-top: 16px; line-height: 1.5; max-width: 95ch; }
+</style>
+</head>
+<body>
+<div class="mock">MOCKUP for the fuel price tracker's "Your area" section. Not published. Fixed data from the checked workbook (prices w/c 2 Nov 2026).</div>
+<section><div class="container">
+  <span class="kicker">Your area</span>
+  <h2 id="h"></h2>
+  <p class="lead" id="lead"></p>
+  <div class="card">
+    <div class="tiles" id="tiles"></div>
+    <div class="top">
+      <div><h3>Every council area, by how many of its households' cars are BEVs</h3>
+        <p class="sub">One dot per council area in Great Britain, sized by its number of privately kept cars. Hover or tap a dot.</p></div>
+      <div class="find"><label for="q">Find your council</label>
+        <input id="q" list="ql" placeholder="e.g. Wigan" autocomplete="off"><datalist id="ql"></datalist></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>Top five</span>
+      <span><i style="background:var(--orange)"></i>Bottom five</span>
+      <span><i style="background:var(--berry)"></i>Wigan (Makerfield) and Sheffield (Sheffield Heeley)</span>
+      <span><i style="background:var(--blue)"></i>Every other council</span>
+      <span><i class="ln"></i>Great Britain average</span>
+    </div>
+    <div class="chart" id="ch"></div>
+    <div class="lists" id="lists"></div>
+    <p class="note" id="note"></p>
+  </div>
+</div></section>
+<script>
+const D = {"areas":[["Westminster","England",37530,2901,1],["Camden","England",34385,2618,2],["Kensington and Chelsea","England",34485,2303,3],["Rushcliffe","England",64702,3557,4],["Barnet","England",130542,7024,5],["South Cambridgeshire","England",94436,5062,6],["Hammersmith and Fulham","England",37547,1952,7],["Wokingham","England",101823,5152,8],["St Albans","England",75972,3812,9],["East Renfrewshire","Scotland",47385,2330,10],["Milton Keynes","England",140422,6760,11],["Elmbridge","England",75208,3617,12],["Vale of White Horse","England",80945,3856,13],["Richmond upon Thames","England",70649,3330,14],["Winchester","England",71476,3349,15],["Islington","England",29457,1371,16],["Waverley","England",76341,3442,17],["East Dunbartonshire","Scotland",53038,2384,18],["Kingston upon Thames","England",61111,2738,19],["Stirling","Scotland",44412,1984,20],["Wandsworth","England",72410,3188,21],["Guildford","England",75879,3331,22],["East Lothian","Scotland",54800,2403,23],["Warwick","England",76013,3332,24],["Hertsmere","England",51649,2261,25],["South Derbyshire","England",63634,2783,26],["Cambridge","England",40356,1758,27],["Merton","England",64322,2801,28],["Harborough","England",58634,2542,29],["Cheshire East","England",224144,9689,30],["Southwark","England",50991,2202,31],["Harrow","England",91131,3909,32],["West Lothian","Scotland",89745,3825,33],["Lichfield","England",60699,2587,34],["South Oxfordshire","England",88162,3720,35],["Ribble Valley","England",35913,1514,36],["Hart","England",61816,2605,37],["Uttlesford","England",56354,2365,38],["Bromsgrove","England",56387,2366,39],["Three Rivers","England",49187,2060,40],["Buckinghamshire","England",316118,13132,41],["North West Leicestershire","England",61240,2529,42],["Windsor and Maidenhead","England",82769,3411,43],["Surrey Heath","England",54404,2234,44],["Stroud","England",74039,3040,45],["Newark and Sherwood","England",67014,2748,46],["Midlothian","Scotland",46396,1900,47],["Stratford-on-Avon","England",86595,3525,48],["Stafford","England",74850,3038,49],["Rugby","England",62630,2540,50],["Central Bedfordshire","England",171327,6941,51],["East Hampshire","England",77979,3156,52],["Chorley","England",61126,2467,53],["Warrington","England",110194,4433,54],["Epsom and Ewell","England",38543,1545,55],["North Hertfordshire","England",70617,2820,56],["Brent","England",82039,3264,57],["Cheshire West and Chester","England",189356,7519,58],["Orkney Islands","Scotland",10914,432,59],["Basingstoke and Deane","England",102072,4018,60],["Perth and Kinross","Scotland",78708,3071,61],["West Berkshire","England",92824,3621,62],["East Cambridgeshire","England",52656,2050,63],["Sevenoaks","England",67987,2638,64],["Mole Valley","England",52794,2048,65],["South Lanarkshire","Scotland",155430,6025,66],["Test Valley","England",76369,2958,67],["Tewkesbury","England",57824,2235,68],["Mid Sussex","England",86519,3326,69],["Huntingdonshire","England",104549,4019,70],["Trafford","England",108476,4161,71],["Cherwell","England",87818,3358,72],["Lambeth","England",55784,2115,73],["Bromley","England",137106,5187,74],["Redbridge","England",97047,3656,75],["Eastleigh","England",77680,2916,76],["Tower Hamlets","England",42504,1595,77],["South Ribble","England",61199,2295,78],["Gedling","England",57646,2151,79],["East Hertfordshire","England",83030,3097,80],["Fareham","England",65524,2444,81],["West Lancashire","England",59902,2227,82],["Cotswold","England",55563,2065,83],["Horsham","England",88399,3283,84],["Haringey","England",56380,2089,85],["Dartford","England",55335,2048,86],["Bath and North East Somerset","England",90062,3317,87],["Woking","England",54476,2005,88],["Rutland","England",22679,834,89],["West Oxfordshire","England",66870,2457,90],["Knowsley","England",62177,2283,91],["Reigate and Banstead","England",79613,2904,92],["Fylde","England",45508,1659,93],["Runnymede","England",45847,1669,94],["North Kesteven","England",67622,2459,95],["Hinckley and Bosworth","England",64465,2343,96],["Tandridge","England",50207,1823,97],["North Somerset","England",123391,4448,98],["Bracknell Forest","England",69580,2507,99],["Melton","England",31232,1124,100],["Welwyn Hatfield","England",56274,2022,101],["Ealing","England",105587,3789,102],["City of Edinburgh","Scotland",173168,6187,103],["Bassetlaw","England",64674,2310,104],["Croydon","England",130114,4644,105],["Northumberland","England",167398,5974,106],["South Staffordshire","England",61820,2206,107],["Bedford","England",94665,3371,108],["West Lindsey","England",54794,1951,109],["Sutton","England",81150,2888,110],["Tonbridge and Malling","England",73071,2599,111],["Epping Forest","England",68639,2441,112],["Dacorum","England",82038,2910,113],["Monmouthshire","Wales",55185,1953,114],["Telford and Wrekin","England",94267,3334,115],["Amber Valley","England",69535,2458,116],["Derbyshire Dales","England",42110,1479,117],["North East Derbyshire","England",57332,2012,118],["Renfrewshire","Scotland",82946,2903,119],["Broxtowe","England",53718,1876,120],["Wychavon","England",81443,2844,121],["Blaby","England",56546,1973,122],["West Northamptonshire","England",227114,7908,123],["Solihull","England",109970,3826,124],["Charnwood","England",89978,3119,125],["Greenwich","England",71604,2480,126],["Malvern Hills","England",49571,1715,127],["South Norfolk","England",85173,2945,128],["North Northamptonshire","England",194873,6691,129],["Tunbridge Wells","England",61982,2125,130],["Hackney","England",36788,1257,131],["Halton","England",60534,2068,132],["Hillingdon","England",119789,4084,133],["Bolsover","England",42687,1454,134],["South Gloucestershire","England",160127,5439,135],["Doncaster","England",151447,5128,136],["South Ayrshire","Scotland",54190,1833,137],["Wealden","England",100118,3378,138],["South Kesteven","England",80146,2698,139],["North Lanarkshire","Scotland",150093,5051,140],["Stockport","England",142018,4776,141],["Cheltenham","England",56767,1909,142],["Fife","Scotland",180403,6052,143],["East Riding of Yorkshire","England",189298,6341,144],["Wyre","England",60291,2019,145],["Chelmsford","England",95241,3189,146],["Aberdeenshire","Scotland",141239,4719,147],["South Hams","England",52706,1751,148],["North Yorkshire","England",337227,11198,149],["North Tyneside","England",90043,2983,150],["Cannock Chase","England",52133,1717,151],["York","England",83015,2733,152],["Falkirk","Scotland",79192,2599,153],["Vale of Glamorgan","Wales",70037,2295,154],["Oxford","England",46383,1513,155],["High Peak","England",47244,1539,156],["Rotherham","England",129663,4218,157],["Hounslow","England",90019,2922,158],["Brentwood","England",39762,1290,159],["Leeds","England",324311,10517,160],["East Staffordshire","England",65368,2118,161],["Ashfield","England",61315,1972,162],["Dundee City","Scotland",55893,1795,163],["Lewes","England",50452,1620,164],["Mid Suffolk","England",67803,2169,165],["Wiltshire","England",291254,9281,166],["Chichester","England",72476,2300,167],["Newcastle upon Tyne","England",100938,3195,168],["Bury","England",85906,2713,169],["Broadland","England",79557,2509,170],["Canterbury","England",74201,2333,171],["County Durham","England",243774,7662,172],["Tamworth","England",39381,1229,173],["Barking and Dagenham","England",61484,1917,174],["Wigan","England",157738,4914,175],["Wirral","England",149775,4661,176],["Brighton and Hove","England",87807,2732,177],["Stockton-on-Tees","England",93640,2898,178],["Chesterfield","England",50874,1571,179],["New Forest","England",106676,3291,180],["Ashford","England",72661,2239,181],["Oadby and Wigston","England",28624,879,182],["East Ayrshire","Scotland",56917,1747,183],["Bridgend","Wales",72242,2214,184],["Maidstone","England",97547,2983,185],["Lewisham","England",70216,2143,186],["Erewash","England",56120,1701,187],["Clackmannanshire","Scotland",25850,783,188],["Watford","England",42631,1284,189],["Barnsley","England",117835,3545,190],["Forest of Dean","England",52113,1564,191],["Newham","England",63086,1893,192],["Bexley","England",98067,2942,193],["Preston","England",64514,1933,194],["Sefton","England",122336,3665,195],["Shropshire","England",179797,5385,196],["Angus","Scotland",58238,1739,197],["Swindon","England",114818,3423,198],["East Devon","England",86442,2576,199],["St. Helens","England",85609,2551,200],["Redditch","England",44981,1332,201],["Sheffield","England",222714,6587,202],["North Ayrshire","Scotland",61336,1813,203],["Kirklees","England",198589,5869,204],["Newcastle-under-Lyme","England",61428,1803,205],["Maldon","England",41799,1225,206],["Havering","England",107173,3138,207],["Mansfield","England",53589,1563,208],["Darlington","England",51710,1507,209],["Wakefield","England",169576,4915,210],["Babergh","England",57222,1658,211],["Rossendale","England",34774,1007,212],["Sunderland","England",116630,3374,213],["North Warwickshire","England",36745,1061,214],["Colchester","England",94843,2721,215],["Scottish Borders","Scotland",59693,1712,216],["Dorset","England",224601,6441,217],["Reading","England",66234,1897,218],["Rochford","England",49721,1421,219],["Arun","England",90525,2581,220],["Staffordshire Moorlands","England",54491,1547,221],["Gateshead","England",78732,2232,222],["Enfield","England",109411,3101,223],["Calderdale","England",93009,2627,224],["Newport","Wales",77340,2181,225],["Slough","England",64633,1822,226],["Waltham Forest","England",70139,1974,227],["Teignbridge","England",76362,2137,228],["Broxbourne","England",49526,1380,229],["Rother","England",52939,1473,230],["Spelthorne","England",53092,1477,231],["Derby","England",112399,3119,232],["Lancaster","England",63520,1762,233],["Exeter","England",49454,1371,234],["Herefordshire, County of","England",108415,3003,235],["Bolton","England",127512,3529,236],["Salford","England",97805,2697,237],["Bournemouth, Christchurch and Poole","England",194180,5351,238],["Worthing","England",53131,1464,239],["Aberdeen City","Scotland",92525,2546,240],["East Suffolk","England",137481,3777,241],["South Holland","England",56287,1546,242],["West Devon","England",33257,906,243],["Havant","England",64724,1754,244],["Breckland","England",81765,2209,245],["Rochdale","England",95687,2585,246],["Mid Devon","England",47759,1286,247],["Swale","England",78779,2117,248],["Cardiff","Wales",147815,3972,249],["Nuneaton and Bedworth","England",68580,1838,250],["Braintree","England",88236,2357,251],["West Suffolk","England",103144,2744,252],["Somerset","England",329253,8740,253],["Peterborough","England",96211,2550,254],["South Tyneside","England",60388,1599,255],["Worcester","England",51507,1363,256],["Gloucester","England",64470,1705,257],["Wyre Forest","England",56922,1499,258],["Blackburn with Darwen","England",64075,1686,259],["North Lincolnshire","England",88879,2323,260],["Rushmoor","England",50932,1331,261],["Flintshire","Wales",87060,2273,262],["Adur","England",30901,803,263],["King's Lynn and West Norfolk","England",84346,2191,264],["Dover","England",59802,1552,265],["Gravesham","England",51458,1328,266],["Thurrock","England",82966,2141,267],["Stevenage","England",41329,1065,268],["Bradford","England",219758,5652,269],["Dudley","England",156761,4013,270],["Folkestone and Hythe","England",56018,1424,271],["Liverpool","England",154751,3925,272],["Inverclyde","Scotland",33571,847,273],["Medway","England",134818,3382,274],["Hartlepool","England",41031,1029,275],["Crawley","England",53996,1354,276],["Cornwall","England",307971,7682,277],["Harlow","England",43619,1086,278],["Basildon","England",89209,2207,279],["West Dunbartonshire","Scotland",37539,915,280],["North Norfolk","England",59335,1444,281],["Westmorland and Furness","England",118700,2873,282],["Argyll and Bute","Scotland",41577,1002,283],["Tameside","England",99257,2391,284],["Denbighshire","Wales",49928,1200,285],["Glasgow City","Scotland",200595,4796,286],["Fenland","England",56569,1347,287],["East Lindsey","England",77435,1836,288],["Nottingham","England",98911,2342,289],["Luton","England",90284,2118,290],["Stoke-on-Trent","England",112359,2613,291],["Oldham","England",95903,2224,292],["Moray","Scotland",48157,1108,293],["Swansea","Wales",122252,2806,294],["North East Lincolnshire","England",71568,1632,295],["Lincoln","England",38139,868,296],["Walsall","England",124030,2822,297],["Bristol, City of","England",178993,4068,298],["Isle of Wight","England",70884,1608,299],["Conwy","Wales",59616,1351,300],["Highland","Scotland",118711,2683,301],["Redcar and Cleveland","England",65316,1461,302],["Torfaen","Wales",46968,1050,303],["Gosport","England",39370,878,304],["Thanet","England",65842,1465,305],["Tendring","England",80468,1788,306],["Carmarthenshire","Wales",101279,2245,307],["Torridge","England",38760,858,308],["Eastbourne","England",44638,984,309],["North Devon","England",52444,1155,310],["Burnley","England",38950,851,311],["Castle Point","England",48340,1049,312],["Southend-on-Sea","England",79635,1722,313],["Cumberland","England",142482,3072,314],["Wolverhampton","England",113467,2441,315],["Manchester","England",166044,3566,316],["Boston","England",36075,771,317],["Ceredigion","Wales",37558,795,318],["Coventry","England",142698,3016,319],["Wrexham","Wales",70053,1469,320],["Pembrokeshire","Wales",67958,1413,321],["Powys","Wales",74803,1555,322],["Rhondda Cynon Taf","Wales",115068,2386,323],["Caerphilly","Wales",87967,1824,324],["Neath Port Talbot","Wales",68301,1409,325],["Hyndburn","England",36213,747,326],["Blackpool","England",55696,1143,327],["Torbay","England",65775,1343,328],["Southampton","England",96396,1959,329],["Birmingham","England",411153,8354,330],["Kingston upon Hull, City of","England",98862,1999,331],["Middlesbrough","England",60140,1207,332],["Hastings","England",38052,758,333],["Dumfries and Galloway","Scotland",75022,1468,334],["Pendle","England",42430,829,335],["Great Yarmouth","England",47424,896,336],["Ipswich","England",62583,1171,337],["Norwich","England",51719,964,338],["Isle of Anglesey","Wales",38311,710,339],["Portsmouth","England",77505,1414,340],["Sandwell","England",135655,2395,341],["Gwynedd","Wales",60132,1028,342],["Plymouth","England",115916,1981,343],["Leicester","England",127324,2158,344],["Merthyr Tydfil","Wales",26804,449,345],["Shetland Islands","Scotland",11027,184,346],["Blaenau Gwent","Wales",34150,510,347],["Na h-Eileanan Siar","Scotland",13194,177,348]],"pet":1344.936173493976,"bev":535.8225600000001,"week":"2 Nov 2026","q":"2026 Q2"};
+const $ = id => document.getElementById(id);
+const f0 = x => Math.round(x).toLocaleString("en-GB");
+const f1 = x => x.toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gbm = v => v >= 1000 ? "£" + f1(v / 1000) + "bn" : "£" + (v >= 10 ? f0(v) : f1(v)) + "m";
+const sv = D.pet - D.bev;
+const N = D.areas.length;
+const A = D.areas.map(([name, country, cars, bev, rank]) => {
+  const share = bev / cars * 100;
+  return { name, country, cars, bev, rank, share,
+    today: (bev * D.bev + (cars - bev) * D.pet) / 1e6, still: (cars - bev) * sv / 1e6, saved: bev * sv / 1e6,
+    group: rank <= 5 ? "top" : rank > N - 5 ? "bottom" : /^(Wigan|Sheffield)$/.test(name) ? "focus" : "rest" };
+});
+const LABEL = { "Wigan": "Wigan (Makerfield)", "Sheffield": "Sheffield (Sheffield Heeley)" };
+const COL = { top: "#039961", bottom: "#ff8754", focus: "#c2447a", rest: "#75a1f4" };
+const sumC = A.reduce((x, a) => x + a.cars, 0), sumB = A.reduce((x, a) => x + a.bev, 0), avg = sumB / sumC * 100;
+const still = A.reduce((x, a) => x + a.still, 0);
+const mid = A.filter(a => a.share >= 2 && a.share < 4).length;
+const W = A.find(a => a.name === "Wigan"), S = A.find(a => a.name === "Sheffield");
+
+$("h").textContent = `Four in five areas have barely started: ${gbm(still)} a year left on the table`;
+$("lead").innerHTML = `A BEV charged at home saves its driver about <b>£${f0(sv)} a year</b> on fuel: £${f0(D.pet)} of petrol against £${f0(D.bev)} of electricity. Yet in ${mid} of Great Britain's ${N} council areas, only 2 to 4 in every 100 household cars are BEVs. Every car still on petrol is money leaving local pockets at the pump.`;
+$("tiles").innerHTML = `
+  <div class="tile"><div class="n" style="color:var(--indigo)">${gbm(still)}</div><div class="t">a year households would keep if every privately kept car in these ${N} areas were a BEV</div></div>
+  <div class="tile"><div class="n" style="color:var(--berry)">${gbm(W.still)}</div><div class="t">a year for Wigan's drivers (${f1(W.share)}% BEVs, ${W.rank}th of ${N})</div></div>
+  <div class="tile"><div class="n" style="color:var(--berry)">${gbm(S.still)}</div><div class="t">a year for Sheffield's drivers (${f1(S.share)}% BEVs, ${S.rank}nd of ${N})</div></div>`;
+$("ql").innerHTML = A.map(a => `<option value="${esc(a.name)}">`).join("");
+
+// beeswarm: largest dots first, each placed at the free y nearest the axis
+function swarm(w) {
+  const m = { l: 8, r: 8 }, xmin = 1, xmax = 8;
+  const x = s => m.l + (s - xmin) / (xmax - xmin) * (w - m.l - m.r);
+  const k = w < 600 ? 7 : w < 900 ? 10 : 13;
+  const rr = c => 1.6 + Math.sqrt(c / 420000) * k;
+  const P = A.map(a => ({ a, x: x(a.share), r: rr(a.cars), y: 0 })).sort((p, q) => q.r - p.r);
+  const placed = [];
+  for (const p of P) {
+    const near = placed.filter(q => Math.abs(q.x - p.x) < q.r + p.r + 0.6);
+    const cand = [0];
+    for (const q of near) { const d = q.r + p.r + 0.6, dx = p.x - q.x, dy = Math.sqrt(Math.max(0, d * d - dx * dx)); cand.push(q.y + dy, q.y - dy); }
+    cand.sort((u, v) => Math.abs(u) - Math.abs(v));
+    for (const c of cand) {
+      if (near.every(q => { const d = q.r + p.r + 0.5, dx = p.x - q.x, dy = c - q.y; return dx * dx + dy * dy >= d * d; })) { p.y = c; break; }
+    }
+    placed.push(p);
+  }
+  return { P, x, xmin, xmax };
+}
+
+let sel = null;
+function draw() {
+  const box = $("ch"), w = Math.max(320, box.clientWidth);
+  const { P, x, xmin, xmax } = swarm(w);
+  const ext = Math.max(...P.map(p => Math.abs(p.y) + p.r));
+  const top = 34, cy = top + ext, h = cy + ext + 64;
+  let g = "";
+  // axis
+  for (let s = xmin; s <= xmax; s++) {
+    g += `<line x1="${x(s)}" x2="${x(s)}" y1="${top - 10}" y2="${h - 48}" stroke="#e7ddd4"/>`;
+    g += `<text x="${x(s)}" y="${h - 30}" text-anchor="${s === xmin ? "start" : s === xmax ? "end" : "middle"}">${s}%</text>`;
+  }
+  g += `<text x="${x((xmin + xmax) / 2)}" y="${h - 6}" text-anchor="middle" style="font-weight:700;fill:#4b4646">BEV share of privately kept cars, end of June 2026 &#8594;</text>`;
+  // average line
+  g += `<line x1="${x(avg)}" x2="${x(avg)}" y1="${top - 26}" y2="${h - 48}" stroke="#034538" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  g += `<text x="${x(avg) + 6}" y="${top - 16}" style="fill:#034538;font-weight:700">GB average ${f1(avg)}%</text>`;
+  // dots: plain first, highlighted on top
+  const order = [...P].sort((p, q) => (p.a.group !== "rest") - (q.a.group !== "rest"));
+  for (const p of order) {
+    const on = sel && p.a.name === sel;
+    g += `<circle class="${p.a.group}${on ? " on" : ""}" cx="${p.x.toFixed(1)}" cy="${(cy + p.y).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${COL[p.a.group]}" fill-opacity="${p.a.group === "rest" ? .55 : .95}" stroke="${on ? "#1c1c1c" : "#fff"}" stroke-width="${on ? 2 : .8}" data-n="${esc(p.a.name)}"/>`;
+  }
+  // labels with leader lines: Wigan above, Sheffield below; group brackets for top and bottom five
+  const lab = (p, side, text, col) => {   // side: "up" | "down" | "left" | "right"
+    const px = side === "left" ? p.x - p.r - 6 : side === "right" ? p.x + p.r + 6 : p.x;
+    const py = side === "up" ? cy + p.y - p.r - 8 : side === "down" ? cy + p.y + p.r + 17 : cy + p.y + 4.5;
+    const anchor = side === "left" ? "end" : side === "right" ? "start" : "middle";
+    return `<circle cx="${p.x}" cy="${cy + p.y}" r="${p.r + 3}" fill="none" stroke="${col}" stroke-width="1.5" style="pointer-events:none"/>` +
+      `<text class="lab" x="${px}" y="${py}" text-anchor="${anchor}" style="fill:${col}">${esc(text)}</text>`;
+  };
+  const byName = n => P.find(p => p.a.name === n);
+  g += lab(byName("Wigan"), "up", `Wigan ${f1(W.share)}%`, COL.focus);
+  g += lab(byName("Sheffield"), "down", `Sheffield ${f1(S.share)}%`, COL.focus);
+  const bracket = (grp, text, col) => {
+    const ps = P.filter(p => p.a.group === grp), x0 = Math.min(...ps.map(p => p.x - p.r)), x1 = Math.max(...ps.map(p => p.x + p.r));
+    const yb = cy + Math.max(...ps.map(p => p.y + p.r)) + 10;
+    const anchor = grp === "top" ? "end" : "start";
+    return `<path d="M${x0} ${yb - 4}v4h${x1 - x0}v-4" fill="none" stroke="${col}" stroke-width="1.5"/>` +
+      `<text class="lab" x="${grp === "top" ? x1 : x0}" y="${yb + 16}" text-anchor="${anchor}" style="fill:${col}">${text}</text>`;
+  };
+  g += bracket("bottom", "Bottom five", COL.bottom);
+  g += bracket("top", "Top five", COL.top);
+  if (sel && !/^(Wigan|Sheffield)$/.test(sel)) { const p = byName(sel); if (p) g += lab(p, p.x < w * 0.6 ? "right" : "left", `${sel} ${f1(p.a.share)}%`, "#1c1c1c"); }
+  box.classList.toggle("dim", !!sel);
+  box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Dot chart of ${N} council areas by BEV share of privately kept cars">${g}</svg><div class="tip" hidden></div>`;
+  const tip = box.querySelector(".tip");
+  const show = (el, ev) => {
+    const a = A.find(z => z.name === el.dataset.n);
+    const row = (k, v) => `<div class="row"><span>${k}</span><span>${v}</span></div>`;
+    tip.innerHTML = `<strong>${esc(LABEL[a.name] || a.name)}</strong>` + row("BEVs", `${f0(a.bev)} of ${f0(a.cars)} cars`) + row("BEV share", `${f1(a.share)}% (${a.rank} of ${N})`) +
+      row("Fuel bill today", gbm(a.today) + " a year") + row("Saved already by BEVs", gbm(a.saved)) + row("Still to save", `<b>${gbm(a.still)} a year</b>`);
+    tip.hidden = false;
+    const r = box.getBoundingClientRect(), tx = ev.clientX - r.left, ty = ev.clientY - r.top;
+    const tw = tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(r.width - tw, tx - tw / 2)) + "px";
+    tip.style.top = (ty - tip.offsetHeight - 14 < 0 ? ty + 18 : ty - tip.offsetHeight - 14) + "px";
+  };
+  box.querySelectorAll("circle").forEach(el => {
+    el.addEventListener("mousemove", ev => show(el, ev));
+    el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    el.addEventListener("click", ev => { sel = el.dataset.n; $("q").value = sel; draw(); });
+  });
+}
+
+// three short lists under the chart
+const tbl = (rows, col, title) => `<div class="list"><h4><i style="background:${col}"></i>${title}</h4><table><tr><th>Area</th><th>BEVs</th><th>Still to save</th></tr>` +
+  rows.map(a => `<tr><td>${esc(LABEL[a.name] || a.name)}</td><td>${f1(a.share)}%</td><td><b>${gbm(a.still)}</b></td></tr>`).join("") + `</table></div>`;
+$("lists").innerHTML = tbl(A.filter(a => a.group === "top"), COL.top, "Top five") +
+  tbl(A.filter(a => a.group === "bottom").reverse(), COL.bottom, "Bottom five") +
+  tbl([W, S], COL.focus, "Louise Haigh and Makerfield");
+$("note").innerHTML = `Source: T&E analysis of DfT VEH0105 and VEH0142 (${D.q}), DESNZ weekly road fuel prices (w/c ${D.week}), DESNZ 2026 conversion factors, Ofgem price cap. Privately kept cars only: DVLA records company cars at the leasing company's address. Great Britain council areas with 10,000+ private cars (${N}). Every car drives 10,000 km a year; every non-BEV costed as petrol, BEVs charged at home. "Still to save" = if every remaining car were a BEV. Running costs at one week's prices, not a forecast. Wigan includes Makerfield; Sheffield includes Sheffield Heeley.`;
+
+$("q").addEventListener("change", e => { const m = A.find(a => a.name.toLowerCase() === e.target.value.trim().toLowerCase()); sel = m ? m.name : null; draw(); });
+let rt, lastW = 0; new ResizeObserver(() => { const w = $("ch").clientWidth; if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(draw, 80); }).observe($("ch"));
+draw();
+</script>
+</body>
+</html>

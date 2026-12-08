@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK fuel price tracker: story mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="UK fuel price tracker">
+<meta property="og:description" content="What the oil shock is costing UK drivers, updated every Tuesday.">
+<meta property="og:image" content="og_preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&family=Oswald:wght@500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fbf5f0; --paper-2: #f4ebe3; --ink: #1c1c1c; --ink-2: #4b4646; --muted: #8a8282; --line: #e7ddd4;
+  --indigo: #4d45ff; --berry: #c2447a; --orange: #ff8754; --burgundy: #59152c; --night: #2a0a16; --green: #039961; --green-2: #73d68a; --beige: #f0dccd;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; --sign: "Oswald", "Arial Narrow", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.5 var(--font); font-variant-numeric: tabular-nums; padding-bottom: 44px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 900; letter-spacing: -0.035em; line-height: .98; text-wrap: balance; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+.grad { background: linear-gradient(90deg, var(--berry), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+/* header: floats over the story */
+.bar { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 14px clamp(18px, 4vw, 48px); mix-blend-mode: normal; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.brand { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; background: #fff; padding: 6px 12px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.stripes { display: grid; gap: 3px; } .stripes i { display: block; height: 3px; width: 12px; border-radius: 2px; background: linear-gradient(90deg, var(--berry), var(--orange)); } .stripes i:nth-child(2) { width: 16px; }
+.te { font-weight: 900; font-style: italic; font-size: 21px; letter-spacing: -0.03em; } .uk { font-weight: 800; font-size: 13px; color: var(--burgundy); }
+.dots { margin-left: auto; display: flex; gap: 8px; background: #fff; padding: 9px 12px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.dots a { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: block; transition: all .3s; }
+.dots a.on { background: var(--berry); width: 22px; border-radius: 6px; }
+@media (max-width: 600px) { .dots { display: none; } .mock { margin-left: auto; } }
+.mock { font-size: 12px; font-weight: 800; color: #fff; background: var(--berry); padding: 7px 11px; border-radius: 999px; }
+
+/* screen 1: the number */
+.s1 { min-height: 100vh; min-height: 100svh; background: radial-gradient(900px 600px at 85% 10%, rgba(255,135,84,.28), transparent 60%), radial-gradient(700px 500px at 5% 95%, rgba(194,68,122,.35), transparent 60%), var(--night); color: #fff; display: flex; align-items: center; position: relative; overflow: hidden; }
+.s1 .wrap { width: 100%; padding-top: 90px; padding-bottom: 70px; }
+.eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+.s1 h1 { font-size: clamp(30px, 4.2vw, 58px); max-width: 18ch; margin-top: 14px; }
+.odo { display: flex; align-items: center; gap: .06em; font: 600 clamp(38px, 10.4vw, 150px)/1 var(--sign); margin: clamp(22px, 4vh, 44px) 0 clamp(16px, 3vh, 30px); white-space: nowrap; }
+.odo .d { display: inline-block; width: .66em; height: 1.2em; background: linear-gradient(#111, #1d1d1d 48%, #050505 52%, #141414); border-radius: .08em; overflow: hidden; position: relative; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 .05em .2em rgba(0,0,0,.6); }
+.odo .d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.7); }
+.odo .d span { position: absolute; inset: 0 0 auto; transition: transform .5s cubic-bezier(.3,1.3,.5,1); }
+.odo .d b { display: block; height: 1.2em; line-height: 1.2em; text-align: center; font-weight: 600; }
+.odo .d.live b { color: var(--orange); }
+.odo .s { color: var(--beige); opacity: .8; font-size: .7em; padding: 0 .02em; }
+.s1 .foot { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; }
+@media (max-width: 800px) { .s1 .foot { grid-template-columns: 1fr; } }
+.s1 .foot p { color: var(--beige); max-width: 54ch; font-size: clamp(16px, 1.4vw, 19px); }
+.s1 .foot p b { color: #fff; }
+.pumps { display: flex; gap: 12px; }
+.pump { border: 1.5px solid rgba(255,255,255,.28); border-radius: 14px; padding: 12px 16px; min-width: 150px; backdrop-filter: blur(6px); background: rgba(255,255,255,.05); }
+.pump small { display: block; font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--beige); }
+.pump b { font: 600 40px/1.1 var(--sign); display: block; } .pump b i { font-style: normal; font-size: 18px; opacity: .7; }
+.pump em { font-style: normal; font-size: 13.5px; color: var(--orange); font-weight: 700; }
+.cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--beige); text-align: center; }
+.cue::after { content: ""; display: block; width: 2px; height: 26px; margin: 8px auto 0; background: linear-gradient(var(--orange), transparent); animation: drop 1.6s infinite; }
+@keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 60% { transform: scaleY(1); transform-origin: top; } 100% { opacity: 0; } }
+
+/* screen 2: pinned chart, captions scroll past */
+.s2 { position: relative; }
+.s2 .grid { display: grid; grid-template-columns: minmax(280px, 34%) 1fr; gap: clamp(24px, 4vw, 64px); }
+.stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; order: 2; padding: 70px 0 60px; }
+.steps { order: 1; padding-bottom: 20vh; }
+.step { min-height: 92vh; display: flex; align-items: center; opacity: .25; transition: opacity .4s; }
+.step.on { opacity: 1; }
+.step .n { font: 600 15px var(--sign); letter-spacing: .12em; color: var(--berry); }
+.step h2 { font-size: clamp(30px, 3.6vw, 52px); margin: 8px 0 14px; }
+.step p { color: var(--ink-2); font-size: clamp(17px, 1.35vw, 20px); max-width: 34ch; }
+.step p b { color: var(--ink); }
+#chStory svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.chart-h span i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.an { transition: opacity .6s; opacity: 0; } .an.show { opacity: 1; }
+@media (max-width: 760px) {
+  .s2 .grid { grid-template-columns: 1fr; }
+  .stick { order: 1; height: 48vh; padding: 64px 0 10px; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 2; justify-content: flex-end; }
+  .steps { order: 2; } .step { min-height: 70vh; align-items: center; }
+}
+
+/* screen 3: the race, with line-drawn cars */
+.s3 { background: var(--paper-2); padding: clamp(70px, 12vh, 130px) 0; }
+.s3 h2 { font-size: clamp(34px, 5.4vw, 78px); max-width: 14ch; }
+.s3 .sub { color: var(--ink-2); font-size: clamp(17px, 1.4vw, 21px); margin-top: 16px; max-width: 46ch; }
+.amt { display: inline-flex; gap: 6px; margin-top: 26px; background: #fff; padding: 5px; border-radius: 999px; box-shadow: 0 1px 0 var(--line); }
+.amt button { border: 0; background: none; font-weight: 800; font-size: 16px; padding: 9px 20px; border-radius: 999px; cursor: pointer; color: var(--ink); }
+.amt button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.race { margin-top: clamp(30px, 6vh, 60px); display: grid; gap: clamp(16px, 3vh, 30px); }
+.lane .lab { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: clamp(15px, 1.3vw, 18px); }
+.lane .lab small { font-weight: 600; color: var(--muted); font-size: 14px; }
+.lane .rd { position: relative; height: clamp(54px, 7vw, 84px); border-bottom: 3px solid var(--ink); margin-top: 2px; }
+.lane .trail { position: absolute; left: 0; bottom: -3px; height: 3px; width: 0; transition: width 2s cubic-bezier(.2,.8,.2,1); }
+.lane .car { position: absolute; bottom: -1px; left: 0; height: 100%; aspect-ratio: 200 / 80; transform: translateX(-100%); transition: left 2s cubic-bezier(.2,.8,.2,1), transform 2s cubic-bezier(.2,.8,.2,1); }
+.lane .car svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 600px) { .lane .mi small { display: none; } .stat p { max-width: 18ch; } }
+.lane .mi { position: absolute; bottom: 12%; left: 0; padding-left: 14px; font: 600 clamp(22px, 3vw, 40px)/1 var(--sign); white-space: nowrap; transition: left 2s cubic-bezier(.2,.8,.2,1); }
+.lane .mi small { font: 600 14px var(--font); color: var(--muted); margin-left: 6px; }
+.note { font-size: 13.5px; color: var(--muted); margin-top: 26px; max-width: 95ch; }
+.next { margin-top: 40px; padding: 22px; border: 2px dashed var(--muted); border-radius: 16px; color: var(--ink-2); font-size: 16px; max-width: 70ch; }
+
+/* key stat screens */
+.stat { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; color: #fff; position: relative; overflow: hidden; }
+.stat .wrap { width: 100%; padding-top: 80px; padding-bottom: 80px; }
+.stat .k { font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.stat .num { font: 600 clamp(84px, 21vw, 330px)/.9 var(--sign); letter-spacing: -0.02em; margin: 10px 0 18px -0.03em; white-space: nowrap; }
+.stat .num small { font-size: .32em; letter-spacing: 0; margin-left: .15em; }
+.stat p { font-size: clamp(20px, 2.4vw, 34px); font-weight: 700; line-height: 1.2; max-width: 24ch; text-wrap: balance; }
+.stat .src { font-size: 14px; font-weight: 500; opacity: .8; margin-top: 16px; max-width: 60ch; }
+.stat .share { margin-top: 26px; border: 2px solid currentColor; background: none; color: inherit; font-weight: 800; font-size: 15px; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+.stat .share:hover { background: rgba(255,255,255,.16); }
+.stat.a { background: var(--orange); color: var(--ink); } .stat.b { background: var(--berry); } .stat.c { background: var(--green); }
+.stat::after { content: ""; position: absolute; right: -8vw; bottom: -8vw; width: 46vw; height: 46vw; border-radius: 50%; border: 5vw solid rgba(255,255,255,.12); pointer-events: none; }
+
+/* spend the extra */
+.spend { padding: clamp(70px, 12vh, 130px) 0; background: var(--night); color: #fff; }
+.spend h2 { font-size: clamp(34px, 5.4vw, 78px); max-width: 15ch; }
+.spend .sub { color: var(--beige); font-size: clamp(17px, 1.4vw, 21px); margin-top: 16px; max-width: 50ch; }
+.wallet { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 28px; margin-top: 30px; }
+.wallet .left { font: 600 clamp(64px, 11vw, 150px)/.95 var(--sign); color: var(--orange); transition: color .3s; }
+.wallet .left.zero { color: var(--green-2); }
+.wallet .lbl { font-weight: 700; color: var(--beige); padding-bottom: 14px; }
+.wallet .bar2 { flex-basis: 100%; height: 10px; border-radius: 5px; background: rgba(255,255,255,.14); overflow: hidden; }
+.wallet .bar2 i { display: block; height: 100%; background: linear-gradient(90deg, var(--berry), var(--orange)); transition: width .4s; }
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+@media (max-width: 900px) { .shelf { grid-template-columns: repeat(2, 1fr); } }
+.item { text-align: left; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.22); color: #fff; border-radius: 18px; padding: 18px; cursor: pointer; transition: transform .15s, background .2s; position: relative; }
+.item:hover:not(:disabled) { background: rgba(255,255,255,.12); transform: translateY(-3px); }
+.item:active:not(:disabled) { transform: scale(.97); }
+.item:disabled { opacity: .35; cursor: not-allowed; }
+.item svg { width: 54px; height: 54px; display: block; margin-bottom: 12px; }
+.item b { display: block; font-size: 18px; line-height: 1.2; } .item span { display: block; font: 600 26px var(--sign); color: var(--orange); margin-top: 6px; }
+.item em { position: absolute; right: 12px; top: 12px; font-style: normal; font-weight: 800; font-size: 14px; background: var(--orange); color: var(--ink); border-radius: 999px; min-width: 28px; height: 28px; display: grid; place-items: center; padding: 0 8px; }
+.item em:empty { display: none; }
+.spend .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 22px; }
+.spend .reset { border: 0; background: none; color: var(--beige); text-decoration: underline; cursor: pointer; font-weight: 700; }
+.spend .msg { font-weight: 700; font-size: 18px; min-height: 1.5em; }
+.spend .note { color: rgba(240,220,205,.7); }
+
+/* tools */
+.tools-h { background: var(--ink); color: #fff; padding: clamp(60px, 10vh, 110px) 0; }
+.tools-h h2 { font-size: clamp(38px, 6vw, 92px); }
+.tools-h p { color: var(--beige); font-size: 20px; margin-top: 14px; max-width: 46ch; }
+.tool { padding: clamp(60px, 9vh, 100px) 0; }
+.tool.alt { background: var(--paper-2); }
+.tool h2 { font-size: clamp(32px, 4.4vw, 60px); max-width: 16ch; }
+.tool .sub { color: var(--ink-2); font-size: clamp(17px, 1.4vw, 20px); margin-top: 14px; max-width: 56ch; }
+.pills { display: inline-flex; gap: 4px; background: #fff; padding: 5px; border-radius: 999px; box-shadow: 0 1px 0 var(--line); }
+.pills button { border: 0; background: none; font-weight: 800; font-size: 15px; padding: 8px 18px; border-radius: 999px; cursor: pointer; color: var(--ink); }
+.pills button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.car-grid { display: grid; grid-template-columns: 1fr 370px; gap: 44px; align-items: start; margin-top: 30px; }
+@media (max-width: 940px) { .car-grid { grid-template-columns: 1fr; } }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+@media (max-width: 560px) { .seg { grid-template-columns: repeat(2, 1fr); } }
+.seg button { text-align: left; border: 2px solid transparent; background: #fff; border-radius: 16px; padding: 12px 14px 14px; cursor: pointer; color: var(--muted); transition: all .15s; }
+.seg button svg { display: block; width: min(132px, 80%); height: auto; margin-bottom: 4px; overflow: visible; }
+.seg button b { display: block; font-size: 15.5px; color: var(--ink); } .seg button span { display: block; font-size: 12.5px; margin-top: 2px; }
+.seg button:hover { transform: translateY(-2px); }
+.seg button[aria-pressed="true"] { border-color: var(--ink); color: var(--indigo); box-shadow: 4px 4px 0 var(--ink); }
+.fill { display: grid; grid-template-columns: 1fr auto; gap: 18px 36px; align-items: center; margin-top: 18px; padding: 20px; background: #fff; border-radius: 16px; }
+@media (max-width: 600px) { .fill { grid-template-columns: 1fr; } }
+.fill input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; }
+.fill .lit { font-weight: 800; font-size: 22px; }
+.tanks { display: flex; gap: 18px; align-items: flex-end; }
+.tank { width: 92px; text-align: center; font-size: 13px; color: var(--ink-2); }
+.tank .v { height: 120px; border: 3px solid var(--ink); border-radius: 12px 12px 16px 16px; position: relative; overflow: hidden; background: var(--paper-2); }
+.tank .v i { position: absolute; left: 0; right: 0; bottom: 0; transition: height .25s; }
+.tank b { display: block; font: 600 22px var(--sign); color: var(--ink); margin-top: 6px; }
+.receipt { background: #fffef9; font: 400 15px/1.45 "Courier Prime", "Courier New", monospace; color: #222; padding: 26px 22px 34px; box-shadow: 0 14px 40px rgba(60,30,20,.2); transform: rotate(-1.4deg); position: sticky; top: 80px;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom left / 16px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom left / 16px 10px repeat-x; }
+@media (max-width: 940px) { .receipt { position: static; max-width: 380px; } }
+.receipt h3 { font: 700 19px "Courier Prime", monospace; text-align: center; letter-spacing: .06em; }
+.receipt .c { text-align: center; font-size: 13px; color: #555; }
+.receipt hr { border: 0; border-top: 1.5px dashed #999; margin: 12px 0; }
+.receipt .l { display: flex; justify-content: space-between; gap: 12px; }
+.receipt .l.t { font-weight: 700; font-size: 18px; } .receipt .l.x b { color: var(--berry); } .receipt .l.g b { color: var(--green); }
+.receipt .bc { height: 34px; margin-top: 14px; background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 5px, #222 5px 6px, transparent 6px 10px, #222 10px 13px, transparent 13px 15px); }
+
+.area-top { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: center; margin-top: 30px; background: #fff; border-radius: 22px; padding: 28px; }
+@media (max-width: 860px) { .area-top { grid-template-columns: 1fr; } }
+.area-top label { font-weight: 800; }
+.area-top input { width: 100%; font: inherit; font-weight: 700; padding: 13px 16px; border: 2.5px solid var(--ink); border-radius: 12px; margin-top: 8px; }
+.pc-msg { font-size: 13.5px; color: var(--muted); margin-top: 6px; min-height: 1.3em; }
+.gauge svg { display: block; width: 100%; max-width: 300px; margin: 6px auto 0; }
+.fc h3 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 900; letter-spacing: -0.03em; }
+.fc .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+@media (max-width: 560px) { .fc .stats { grid-template-columns: 1fr; } }
+.fc .stats div { border-top: 4px solid var(--green); padding-top: 10px; font-size: 14px; color: var(--ink-2); }
+.fc .stats b { display: block; font: 600 34px/1.1 var(--sign); color: var(--ink); }
+.area-ctl { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 34px; font-weight: 800; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 22px; }
+@media (max-width: 860px) { .lists { grid-template-columns: 1fr; } }
+.lists h3 { font-size: 22px; font-weight: 900; margin-bottom: 14px; }
+.lg { display: grid; gap: 14px; }
+.lg .nm { display: flex; justify-content: space-between; gap: 10px; font-weight: 800; } .lg .nm span { font: 600 18px var(--sign); white-space: nowrap; }
+.lg .tr { height: 12px; border-radius: 6px; background: #fff; position: relative; overflow: hidden; margin-top: 5px; }
+.lg .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; transition: width .5s; }
+.lg .tr i.t { background: var(--green-2); } .lg .tr i.n2 { background: var(--green); }
+.lg .mny { font-size: 13.5px; color: var(--ink-2); margin-top: 4px; } .lg .mny b { color: var(--green); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--ink-2); margin-top: 14px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+.bill-top { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: end; justify-content: space-between; margin-top: 26px; }
+.big { font: 600 clamp(54px, 8vw, 110px)/.95 var(--sign); }
+.big small { display: block; font: 600 15px/1.4 var(--font); color: var(--ink-2); margin-top: 10px; }
+#chBill { margin-top: 18px; } #chBill svg { display: block; width: 100%; height: auto; }
+details { border-top: 2px solid var(--ink); padding: 18px 0; margin-top: 40px; }
+details summary { font-weight: 900; font-size: 22px; cursor: pointer; }
+details ul { margin: 12px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; max-width: 90ch; } details li { margin-bottom: 6px; }
+
+/* night forecourt: dark-mode devices get glowing pump prices */
+@media (prefers-color-scheme: dark) { .pump { box-shadow: 0 0 0 1px #fff, 0 0 30px 4px rgba(255,135,84,.5); } .pump b { color: #fff7d6; text-shadow: 0 0 12px #ffd27a, 0 0 30px var(--orange); } }
+
+/* paper grain */
+body, .receipt, .till { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* stat screens slide over each other */
+#stats .stat { position: sticky; top: 0; }
+
+/* header: journey strip, data shortcut, sound */
+.trip { flex: 1; max-width: 560px; height: 44px; margin: 0 auto; background: #fff; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.12); position: relative; overflow: hidden; }
+.trip svg.sc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trip .tc { position: absolute; bottom: 7px; left: 0; width: 46px; transform: translateX(8px); transition: transform .15s linear; }
+.trip .tc svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (max-width: 980px) { .trip { display: none; } .hbtn.first { margin-left: auto; } }
+.hbtn { border: 0; background: #fff; color: var(--ink); font-weight: 800; font-size: 14px; padding: 9px 14px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.12); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.hbtn.data { background: var(--ink); color: #fff; }
+.hbtn[aria-pressed="true"] { background: var(--orange); }
+.dots { display: none; }
+
+/* the checkout: shelf with steppers */
+.shelf2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; }
+.p2 { background: #fffef9; color: var(--ink); border-radius: 14px; padding: 12px 12px 10px; position: relative; box-shadow: 0 5px 0 rgba(0,0,0,.35); transition: transform .15s, opacity .2s; }
+.p2.has { outline: 3px solid var(--orange); }
+.p2.no { opacity: .38; }
+.p2.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.p2 svg { width: 44px; height: 44px; display: block; }
+.p2 b { display: block; font-size: 15px; line-height: 1.2; min-height: 2.4em; margin-top: 6px; }
+.p2 .pr { font: 600 19px var(--sign); }
+.p2 .st { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; background: var(--paper-2); border-radius: 999px; padding: 3px; }
+.p2 .st button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font: 700 20px/1 var(--font); cursor: pointer; }
+.p2 .st button:disabled { background: #cfc6bd; cursor: not-allowed; }
+.p2 .st span { font: 600 18px var(--sign); min-width: 2ch; text-align: center; }
+.sp-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sp-btns button { border: 2px solid #fff; background: none; color: #fff; font-weight: 800; font-size: 14.5px; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.sp-btns button:hover { background: #fff; color: var(--ink); }
+.till .l button { border: 0; background: none; color: #999; cursor: pointer; font: 700 14px "Courier Prime", monospace; padding: 0 0 0 6px; }
+@media (min-width: 901px) { .till { position: sticky; top: 76px; } }
+.checkout { display: grid; grid-template-columns: 1fr 340px; gap: clamp(20px, 3vw, 44px); align-items: start; margin-top: 30px; }
+.checkout > div { min-width: 0; }
+@media (max-width: 900px) { .checkout { grid-template-columns: 1fr; } }
+.wallet { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; }
+.belt { margin-top: 22px; position: relative; border-radius: 18px; background: #17060d; border: 2px solid rgba(255,255,255,.2); overflow: hidden; padding: 22px 0 18px; }
+.belt::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 10px, transparent 10px 28px); animation: belt 1.2s linear infinite; }
+.belt .run { display: flex; gap: 14px; width: max-content; animation: slide 80s linear infinite; padding-left: 14px; }
+.belt:hover .run, .belt:focus-within .run { animation-play-state: paused; }
+@keyframes belt { to { background-position: -28px 0; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+.prod { width: 158px; flex: none; text-align: left; background: #fffef9; color: var(--ink); border: 0; border-radius: 14px; padding: 14px; cursor: pointer; position: relative; transition: transform .15s, opacity .2s; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+.prod:hover:not(:disabled) { transform: translateY(-5px) rotate(-1.5deg); }
+.prod:disabled { opacity: .3; cursor: not-allowed; }
+.prod.zap { animation: zap .35s; }
+@keyframes zap { 40% { transform: scale(.9); box-shadow: 0 0 0 4px var(--orange), 0 0 30px 6px var(--orange); } }
+.prod svg { width: 56px; height: 56px; display: block; margin-bottom: 8px; }
+.prod b { display: block; font-size: 15.5px; line-height: 1.2; min-height: 2.4em; }
+.prod span { display: inline-block; margin-top: 8px; font: 600 20px var(--sign); background: var(--orange); padding: 2px 9px; border-radius: 6px; transform: rotate(-3deg); }
+.belt-h { color: var(--beige); font-weight: 700; font-size: 14.5px; margin-top: 12px; }
+.till { background-color: #fffef9; color: #222; font: 400 14.5px/1.45 "Courier Prime", "Courier New", monospace; padding: 22px 20px 30px; transform: rotate(1.2deg); box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom left / 16px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom left / 16px 10px repeat-x; }
+.till h3 { font: 700 18px "Courier Prime", monospace; text-align: center; letter-spacing: .06em; }
+.till .c { text-align: center; font-size: 12.5px; color: #555; }
+.till hr { border: 0; border-top: 1.5px dashed #999; margin: 10px 0; }
+.till .l { display: flex; justify-content: space-between; gap: 10px; }
+.till .l.new { animation: print .3s; }
+.till .items { max-height: 300px; overflow-y: auto; }
+.till .l.t { font-weight: 700; font-size: 17px; }
+.till .empty { color: #888; text-align: center; padding: 14px 0; }
+@keyframes print { from { opacity: 0; transform: translateY(-8px); } }
+.till .reset { display: block; width: 100%; margin-top: 14px; border: 1.5px solid #222; background: none; font: 700 14px "Courier Prime", monospace; padding: 8px; cursor: pointer; }
+
+/* explore the data */
+.explore { padding: clamp(60px, 9vh, 100px) 0; background: #fff; }
+.explore h2 { font-size: clamp(32px, 4.4vw, 60px); max-width: 16ch; }
+.explore .sub { color: var(--ink-2); font-size: clamp(17px, 1.4vw, 20px); margin-top: 14px; max-width: 60ch; }
+.explore .pills { background: var(--paper-2); box-shadow: none; }
+.ex-ctl { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-top: 26px; }
+.ex-rng { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 14.5px; flex: 1; min-width: 260px; }
+.ex-rng input { flex: 1; accent-color: var(--ink); }
+#chEx { margin-top: 14px; } #chEx svg { display: block; width: 100%; height: auto; }
+.ex-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn { border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 800; font-size: 14.5px; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.btn:hover { background: var(--ink); color: #fff; }
+.explore h3 { font-size: 24px; font-weight: 900; margin-top: 54px; }
+.tb-ctl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+.tb-ctl input { font: inherit; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 10px; min-width: 240px; }
+.tbl { overflow-x: auto; margin-top: 12px; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.tbl th { text-align: right; padding: 9px 10px; border-bottom: 2px solid var(--ink); cursor: pointer; white-space: nowrap; user-select: none; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl th::after { content: " ↕"; opacity: .35; } .tbl th[aria-sort]::after { content: " ▼"; opacity: 1; color: var(--berry); } .tbl th[aria-sort="ascending"]::after { content: " ▲"; }
+.tbl th:hover { background: var(--paper-2); } .tbl tbody tr:hover { background: var(--paper); }
+.tbl .rk { display: inline-block; min-width: 2.4em; color: var(--muted); font: 600 15px var(--sign); }
+.tbl .sb { display: inline-block; width: 90px; height: 8px; border-radius: 4px; background: var(--paper-2); margin-right: 8px; vertical-align: middle; overflow: hidden; } .tbl .sb i { display: block; height: 100%; background: var(--green); }
+.tbl td b { font: 600 17px var(--sign); }
+.tbl td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.embed { display: grid; grid-template-columns: minmax(0, 600px) minmax(260px, 1fr); gap: 30px; margin-top: 16px; align-items: start; }
+@media (max-width: 860px) { .embed { grid-template-columns: 1fr; } }
+.embed iframe { width: 100%; max-width: 600px; height: 340px; border: 0; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.14); }
+.embed select, .embed textarea { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; }
+.embed textarea { font: 13px/1.4 ui-monospace, Consolas, monospace; height: 96px; margin-top: 10px; resize: none; }
+
+/* footer */
+.foot2 { background: var(--night); color: var(--beige); padding: 44px 0 34px; font-size: 14.5px; }
+.foot2 .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 20px 40px; align-items: center; }
+@media (max-width: 760px) { .foot2 .wrap { grid-template-columns: 1fr; } }
+.foot2 a { color: #fff; }
+.foot2 .brand { box-shadow: none; }
+
+/* widget and link-preview modes */
+body.widget, body.card { padding: 0; overflow: hidden; background: var(--night); color: #fff; }
+.wg { padding: clamp(18px, 5vw, 34px); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(500px 300px at 90% 0, rgba(255,135,84,.3), transparent 60%), var(--night); font-size: 14.5px; }
+.wg .eyebrow { font-size: clamp(12px, 2.6vw, 15px); }
+.wg { font-size: clamp(15px, 3vw, 18px); } .wg .n { font: 600 clamp(46px, 13.5vw, 92px)/1 var(--sign); margin: 8px 0 2px; white-space: nowrap; } .wg .n small { font: 600 clamp(14px, 2.8vw, 17px)/1.35 var(--font); color: var(--beige); display: block; margin-top: 10px; white-space: normal; }
+.wg .pp { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; font-weight: 700; } .wg .pp b { font: 600 clamp(26px, 6.5vw, 40px) var(--sign); display: block; }
+.wg .la { margin-top: 18px; padding-top: 16px; font-size: clamp(15px, 3.2vw, 19px); border-top: 1px solid rgba(255,255,255,.25); } .wg .la b { color: var(--green-2); }
+.wg .by { margin-top: 12px; font-size: 12px; color: var(--beige); } .wg .by a { color: #fff; }
+.cd { width: 1200px; height: 630px; padding: 60px 70px; position: relative; overflow: hidden; background: radial-gradient(800px 500px at 90% 0, rgba(255,135,84,.32), transparent 60%), radial-gradient(600px 400px at 0 100%, rgba(194,68,122,.4), transparent 60%), var(--night); }
+.cd .eyebrow { font-size: 20px; } .cd h1 { font-size: 46px; margin-top: 14px; max-width: 20ch; }
+.cd .n { font: 600 230px/1 var(--sign); margin-top: 6px; } .cd .n span { color: var(--orange); }
+.cd .b { position: absolute; left: 70px; right: 70px; bottom: 44px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 24px; font-weight: 700; color: var(--beige); }
+.cd .brand { padding: 10px 18px; } .cd .te { font-size: 34px; } .cd .uk { font-size: 20px; }
+
+/* the meter: runs the whole visit */
+.meter { position: fixed; inset: auto 0 0; z-index: 60; height: 44px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 14.5px; font-weight: 600; padding: 0 14px; white-space: nowrap; overflow: hidden; }
+.meter b { font: 600 22px/1 var(--sign); color: var(--orange); min-width: 5.2ch; text-align: right; }
+.meter .led { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); animation: led 1s infinite; flex: none; }
+@keyframes led { 50% { opacity: .25; } }
+@media (max-width: 600px) { .meter .long { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#s1"><span class="stripes"><i></i><i></i><i></i></span><span class="te grad">T&amp;E</span><span class="uk">UK</span></a>
+  <nav class="dots" aria-label="Sections" id="dots"></nav>
+  <a class="hbtn data" href="#data" style="margin-left:auto">Explore the data &darr;</a>
+  
+</header>
+
+<section class="s1" id="s1"><div class="wrap">
+  <p class="eyebrow">UK fuel price tracker · live</p>
+  <h1>Since the oil shock, UK drivers have paid an extra</h1>
+  <div class="odo" id="odo" role="img"></div>
+  <div class="foot">
+    <p id="s1p"></p>
+    <div class="pumps" id="pumps"></div>
+  </div>
+</div><div class="cue">Scroll</div></section>
+
+<section class="s2" id="s2"><div class="wrap grid">
+  <div class="stick"><div class="chart-h"><span>Pump price, pence per litre</span><span><i style="background:var(--indigo)"></i>Diesel &nbsp; <i style="background:var(--orange)"></i>Petrol</span></div><div id="chStory"></div></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<div id="stats"></div>
+
+<section class="spend" id="spend"><div class="wrap">
+  <p class="eyebrow">The checkout</p>
+  <h2 id="spendH"></h2>
+  <p class="sub" id="spendSub"></p>
+  <div class="checkout">
+    <div>
+      <div class="wallet"><div class="left" id="spLeft"></div><div class="lbl">left to spend</div><div class="bar2"><i id="spBar"></i></div></div>
+      <div class="shelf2" id="shelf"></div>
+      <div class="sp-btns"><button type="button" id="spLucky">Fill my basket for me</button><button type="button" id="spClear">Empty the basket</button></div>
+    </div>
+    <div class="till" id="till" aria-live="polite"></div>
+  </div>
+  <p class="note" id="spNote"></p>
+</div></section>
+
+<section class="s3" id="s3"><div class="wrap">
+  <p class="eyebrow" style="color:var(--berry)">Per mile</p>
+  <h2 id="raceH"></h2>
+  <p class="sub">The same money, three ways to fuel an average car.</p>
+  <div class="amt" role="group" aria-label="Amount" id="amt"><button data-v="10" aria-pressed="true">£10</button><button data-v="20" aria-pressed="false">£20</button><button data-v="50" aria-pressed="false">£50</button></div>
+  <div class="race" id="race"></div>
+  <p class="note" id="raceNote"></p>
+</div></section>
+
+<section class="tools-h" id="tools"><div class="wrap">
+  <p class="eyebrow">The tools</p>
+  <h2>Now make it <span class="grad">personal</span></h2>
+  <p>Your car, your tank, your council. Every figure updates each Tuesday.</p>
+</div></section>
+
+<section class="tool alt" id="car"><div class="wrap">
+  <p class="eyebrow" style="color:var(--indigo)">Your car</p>
+  <h2>Pick your car, get your receipt</h2>
+  <div class="car-grid">
+    <div>
+      <div class="pills" role="group" aria-label="Fuel" id="carFuel"><button data-v="petrol" aria-pressed="true">Petrol</button><button data-v="diesel" aria-pressed="false">Diesel</button></div>
+      <div class="seg" id="seg"></div>
+      <div class="fill">
+        <div><label for="fillL" class="lit">Fill the tank: <span id="fillLv"></span> litres</label>
+          <input type="range" id="fillL" min="5" max="90" step="1" value="50">
+          <p class="note" style="margin-top:4px">Drag to fill up. This car's tank holds <b id="fillMax"></b> litres. The receipt follows.</p></div>
+        <div class="tanks"><div class="tank"><div class="v"><i id="tkThen" style="background:#b4d8f4"></i></div><b id="tkThenV"></b>a year ago</div>
+          <div class="tank"><div class="v"><i id="tkNow"></i></div><b id="tkNowV"></b>this week</div></div>
+      </div>
+      <p class="note" id="carNote"></p>
+    </div>
+    <div class="receipt" id="receipt" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="tool" id="area"><div class="wrap">
+  <p class="eyebrow" style="color:var(--green)">Your area</p>
+  <h2>What switching to BEVs would save where you live</h2>
+  <p class="sub" id="areaLead"></p>
+  <div class="area-top">
+    <div><label for="areaSearch">Your postcode or council</label>
+      <input id="areaSearch" list="areaList" placeholder="e.g. WN1 1YN or Wigan" autocomplete="off"><datalist id="areaList"></datalist>
+      <p class="pc-msg" id="pcMsg" aria-live="polite"></p>
+      <div class="gauge" id="gauge"></div></div>
+    <div class="fc" id="fc"></div>
+  </div>
+  <div class="area-ctl">If this share of cars were BEVs:
+    <div class="pills" role="group" aria-label="BEV share" id="areaShare"><button data-v="25" aria-pressed="false">25%</button><button data-v="50" aria-pressed="false">50%</button><button data-v="100" aria-pressed="true">100%</button></div></div>
+  <div class="lists"><div><h3>Furthest ahead</h3><div class="lg" id="lgTop"></div></div><div><h3>Furthest behind</h3><div class="lg" id="lgBot"></div></div></div>
+  <div class="legend"><span><i style="background:var(--green)"></i>BEV share of cars today</span><span><i style="background:var(--green-2)"></i>Up to the share chosen above</span></div>
+  <p class="note" id="areaNote"></p>
+</div></section>
+
+<section class="tool alt" id="bill"><div class="wrap">
+  <p class="eyebrow" style="color:var(--berry)">The bill</p>
+  <h2>How the extra cost has built up</h2>
+  <div class="bill-top"><div class="big" id="billBig"></div>
+    <div class="pills" role="group" aria-label="Fuel" id="billFuel"><button data-v="all" aria-pressed="true">Both fuels</button><button data-v="diesel" aria-pressed="false">Diesel</button><button data-v="petrol" aria-pressed="false">Petrol</button></div></div>
+  <div id="chBill"></div>
+  <div class="legend" id="billLegend"></div>
+  <p class="note" id="billNote"></p>
+</div></section>
+
+<section class="explore" id="data"><div class="wrap">
+  <h2>Explore the data</h2>
+  <div class="ex-ctl">
+    <div class="pills" role="group" aria-label="Measure" id="exM"><button data-v="pump" aria-pressed="true">Pump price</button><button data-v="weekly" aria-pressed="false">Weekly extra cost</button><button data-v="total" aria-pressed="false">Running total</button><button data-v="mile" aria-pressed="false">Cost per mile</button></div>
+    <div class="ex-rng"><span id="exFromL"></span><input type="range" id="exFrom" aria-label="From"><input type="range" id="exTo" aria-label="To"><span id="exToL"></span></div>
+  </div>
+  <div id="chEx"></div>
+  <div class="legend" id="exLeg"></div>
+  <div class="ex-btns"><button class="btn" type="button" id="exCsv">Download this data</button><button class="btn" type="button" id="exPng">Download chart image</button></div>
+
+  <h3>Explore council savings</h3>
+  <p class="note" style="margin-top:6px">Press any heading to sort by it.</p>
+  <div class="tb-ctl"><input id="tbQ" placeholder="Search a council" aria-label="Search a council"><button class="btn" type="button" id="tbCsv">Download all areas</button><button class="btn" type="button" id="tbAll">Show all</button></div>
+  <div class="tbl"><table id="tb"></table></div>
+
+  <h3>Put the tracker on your site</h3>
+  <div class="embed">
+    <iframe id="wgFrame" title="Tracker widget preview" loading="lazy"></iframe>
+    <div><label for="wgLa" style="font-weight:800">Add your council or city (optional)</label><select id="wgLa"></select>
+      <textarea id="wgCode" readonly aria-label="Embed code"></textarea>
+      <div class="ex-btns"><button class="btn" type="button" id="wgCopy">Copy embed code</button></div>
+      <p class="note" style="margin-top:10px">The widget updates itself every Tuesday. The address in the code is the public tracker; it will work once this design is live.</p></div>
+  </div>
+  <details><summary>Sources and method</summary><ul id="methodList"></ul></details>
+</div></section>
+
+<footer class="foot2"><div class="wrap">
+  <span class="brand"><span class="stripes"><i></i><i></i><i></i></span><span class="te grad">T&amp;E</span><span class="uk">UK</span></span>
+  <p id="footP"></p>
+  <p>Press: <a href="mailto:tim.dexter@transportenvironment.org">tim.dexter@transportenvironment.org</a><br><a href="https://www.transportenvironment.org/te-united-kingdom">transportenvironment.org</a></p>
+</div></footer>
+
+<div class="meter" role="status"><span class="led"></span><span>Since you arrived<span class="long">, UK drivers have paid an extra</span></span><b id="meterV">£0</b><span class="long">for road fuel</span></div>
+
+<script>
+const D = {"window":{"start":"2026-03-02","end":"2026-11-09","end_day":"2026-11-15","weeks":37,"days":259,"measured_to":"2026-06-30","est_weeks":20},"totals":{"diesel":{"total":4949.492349563583,"per_day":19.110009071674067,"estimated":2931.66404895966,"measured":2017.8283006039233,"est_share":0.5923161087860165},"petrol":{"total":2416.890628428542,"per_day":9.331624047986649,"estimated":1622.5639445083925,"measured":794.3266839201497,"est_share":0.6713435541613153},"all":{"total":7366.382977992125,"per_day":28.441633119660715,"estimated":4554.227993468052,"measured":2812.1549845240734,"est_share":0.6182448030565756}},"per_person":{"population":69487000,"label":"mid-2025, provisional","source":"ONS, Provisional population estimate for the UK: mid-2025","total":106.0109513720858,"measured":40.47023161921041,"estimated":65.54071975287539,"per_day_p":40.93086925563158},"params":{"car_km":10000,"van_km":19391.27606557377,"road_share_diesel":0.8897244412514719,"road_share_petrol":1.0,"dukes_year":2025,"cpi_last":"2026-09-01","hmrc_last":"2026-06-01","per_litre":{"diesel":2.58354,"petrol":2.075},"cpi_estimated_weeks":6},"prices":{"latest":"2026-11-09","now":{"diesel":{"pump":198.19,"duty":52.95,"vat":33.031666666666666,"rest":112.20833333333333},"petrol":{"pump":170.71,"duty":52.95,"vat":28.451666666666654,"rest":89.30833333333335}},"then":{"diesel":{"pump":143.31,"duty":52.95,"vat":23.88499999999999,"rest":66.47500000000001},"petrol":{"pump":134.65,"duty":52.95,"vat":22.441666666666663,"rest":59.25833333333334}},"pre":{"diesel":{"pump":141.46,"duty":52.95,"vat":23.576666666666668,"rest":64.93333333333334},"petrol":{"pump":131.71,"duty":52.95,"vat":21.951666666666668,"rest":56.80833333333334}},"series":{"dates":["2024-01-01","2024-01-08","2024-01-15","2024-01-22","2024-01-29","2024-02-05","2024-02-12","2024-02-19","2024-02-26","2024-03-04","2024-03-11","2024-03-18","2024-03-25","2024-04-01","2024-04-08","2024-04-15","2024-04-22","2024-04-29","2024-05-06","2024-05-13","2024-05-20","2024-05-27","2024-06-03","2024-06-10","2024-06-17","2024-06-24","2024-07-01","2024-07-08","2024-07-15","2024-07-22","2024-07-29","2024-08-05","2024-08-12","2024-08-19","2024-08-26","2024-09-02","2024-09-09","2024-09-16","2024-09-23","2024-09-30","2024-10-07","2024-10-14","2024-10-21","2024-10-28","2024-11-04","2024-11-11","2024-11-18","2024-11-25","2024-12-02","2024-12-09","2024-12-16","2024-12-23","2024-12-30","2025-01-06","2025-01-13","2025-01-20","2025-01-27","2025-02-03","2025-02-10","2025-02-17","2025-02-24","2025-03-03","2025-03-10","2025-03-17","2025-03-24","2025-03-31","2025-04-07","2025-04-14","2025-04-21","2025-04-28","2025-05-05","2025-05-12","2025-05-19","2025-05-26","2025-06-02","2025-06-09","2025-06-16","2025-06-23","2025-06-30","2025-07-07","2025-07-14","2025-07-21","2025-07-28","2025-08-04","2025-08-11","2025-08-18","2025-08-25","2025-09-01","2025-09-08","2025-09-15","2025-09-22","2025-09-29","2025-10-06","2025-10-13","2025-10-20","2025-10-27","2025-11-03","2025-11-10","2025-11-17","2025-11-24","2025-12-01","2025-12-08","2025-12-15","2025-12-22","2025-12-29","2026-01-05","2026-01-12","2026-01-19","2026-01-26","2026-02-02","2026-02-09","2026-02-16","2026-02-23","2026-03-02","2026-03-09","2026-03-16","2026-03-23","2026-03-30","2026-04-06","2026-04-13","2026-04-20","2026-04-27","2026-05-04","2026-05-11","2026-05-18","2026-05-25","2026-06-01","2026-06-08","2026-06-15","2026-06-22","2026-06-29","2026-07-06","2026-07-13","2026-07-20","2026-07-27","2026-08-03","2026-08-10","2026-08-17","2026-08-24","2026-08-31","2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09"],"diesel":[148.66,148.21,147.93,147.96,148.56,149.35,150.28,152.08,153.29,154.53,154.29,153.81,153.9,156.0,156.29,157.46,157.98,157.98,157.64,157.08,156.21,154.3,153.26,151.99,150.7,150.12,150.06,150.39,150.56,150.59,150.16,149.1,148.48,147.42,146.15,145.19,143.4,141.61,140.02,138.85,138.46,139.08,139.26,139.71,139.84,140.13,140.49,141.4,142.04,142.49,142.71,142.85,142.98,143.3,143.33,144.27,145.57,146.13,146.29,146.45,146.82,146.88,146.58,145.38,143.07,142.26,142.54,141.97,141.44,140.81,140.06,139.2,138.57,138.37,138.09,137.54,137.54,139.03,140.26,140.58,141.1,141.85,142.0,142.13,142.49,142.17,141.92,141.65,141.58,141.69,142.02,142.24,142.92,142.99,142.81,142.38,142.61,143.31,143.97,145.4,146.2,146.23,146.14,145.45,144.59,144.19,142.63,141.82,141.26,140.82,140.72,141.46,141.46,142.15,149.01,158.78,166.88,176.52,186.75,192.14,191.24,189.81,188.79,188.14,186.56,185.07,184.11,181.79,176.71,172.47,167.12,164.77,164.52,167.08,173.97,179.19,181.97,182.45,182.82,183.49,186.36,190.72,195.53,197.58,199.52,200.04,199.33,199.22,198.58,198.19],"petrol":[140.78,139.72,139.49,139.39,139.91,140.55,141.28,142.86,143.96,144.73,144.7,144.73,145.06,146.25,146.91,148.49,149.21,149.49,149.54,149.23,148.83,147.65,147.27,146.25,145.09,144.43,144.28,144.45,144.6,144.69,144.19,143.42,142.91,141.96,141.01,139.96,138.1,136.49,135.26,134.17,133.59,133.86,133.99,134.41,134.41,134.59,134.85,135.37,135.93,136.23,136.39,136.39,136.49,136.6,136.51,136.97,138.36,138.74,139.02,139.22,139.62,139.61,139.42,137.97,135.61,134.91,135.25,134.85,134.26,133.84,133.18,132.32,132.07,131.99,131.45,131.35,131.39,132.33,132.95,133.19,133.95,134.09,134.24,134.3,134.39,134.3,133.91,133.86,133.72,133.81,134.15,134.36,134.76,134.81,134.69,134.4,134.38,134.65,135.07,136.07,136.61,136.68,136.83,136.23,135.34,134.9,133.43,132.64,132.0,131.62,131.46,131.6,131.71,132.14,135.67,140.28,144.16,148.78,154.65,158.17,157.62,156.99,156.82,156.81,157.39,158.78,158.74,157.95,155.54,153.26,151.02,149.8,150.53,152.29,156.13,159.89,162.15,161.8,161.63,161.61,164.4,168.14,172.01,173.46,174.88,175.28,174.57,174.07,172.78,170.71]},"year_ago_date":"2025-11-10"},"ppm":{"now":{"petrol":21.385334733515567,"diesel":21.314836988281197,"bev_home":8.623228220006402,"bev_slow_fast":17.69203358208,"bev_rapid":25.882789870080003},"year_ago":{"petrol":16.867994387369638,"diesel":15.412630752260853,"bev_home":8.633057127552002},"public":{"month":"2026-09-01","slow_fast":54.0,"rapid":79.0,"published":"2026-10-07","source":"Zapmap Charging Price Index","url":"https://www.zapmap.com/ev-stats/charging-price-index"}},"weeks":[{"week":"2026-03-02","estimated":false,"diesel":{"premium":-31.578435320815515},"petrol":{"premium":-16.996071315558112}},{"week":"2026-03-09","estimated":false,"diesel":{"premium":-5.6690305531233385},"petrol":{"premium":-7.6131762968648395}},{"week":"2026-03-16","estimated":false,"diesel":{"premium":34.15614621980047},"petrol":{"premium":7.644055823071722}},{"week":"2026-03-23","estimated":false,"diesel":{"premium":72.1520522097947},"petrol":{"premium":23.33333611245642}},{"week":"2026-03-30","estimated":false,"diesel":{"premium":135.94351322577972},"petrol":{"premium":33.237539037197855}},{"week":"2026-04-06","estimated":false,"diesel":{"premium":189.55682352061663},"petrol":{"premium":51.71719103589654}},{"week":"2026-04-13","estimated":false,"diesel":{"premium":213.46337477941168},"petrol":{"premium":62.452662310697924}},{"week":"2026-04-20","estimated":false,"diesel":{"premium":211.89620879047612},"petrol":{"premium":62.573438462332305}},{"week":"2026-04-27","estimated":false,"diesel":{"premium":164.35925144286549},"petrol":{"premium":54.034641466252836}},{"week":"2026-05-04","estimated":false,"diesel":{"premium":110.59862705493383},"petrol":{"premium":48.591178245348345}},{"week":"2026-05-11","estimated":false,"diesel":{"premium":111.92531966459599},"petrol":{"premium":51.077253805486905}},{"week":"2026-05-18","estimated":false,"diesel":{"premium":109.15345256587308},"petrol":{"premium":53.37528579166337}},{"week":"2026-05-25","estimated":false,"diesel":{"premium":109.86182651495416},"petrol":{"premium":60.2257081633708}},{"week":"2026-06-01","estimated":false,"diesel":{"premium":167.2613927328553},"petrol":{"premium":84.67441641233327}},{"week":"2026-06-08","estimated":false,"diesel":{"premium":160.82933226013068},"petrol":{"premium":82.75631680062321}},{"week":"2026-06-15","estimated":false,"diesel":{"premium":142.36968419700526},"petrol":{"premium":76.00010928199856}},{"week":"2026-06-22","estimated":false,"diesel":{"premium":121.54876129876855},"petrol":{"premium":67.24279878384245}},{"week":"2026-06-29","estimated":true,"diesel":{"premium":85.45783528172181},"petrol":{"premium":49.83600273211043}},{"week":"2026-07-06","estimated":true,"diesel":{"premium":71.47850638654855},"petrol":{"premium":40.749312127655756}},{"week":"2026-07-13","estimated":true,"diesel":{"premium":68.67186247666199},"petrol":{"premium":40.66063921183373}},{"week":"2026-07-20","estimated":true,"diesel":{"premium":74.91668210367133},"petrol":{"premium":44.74820276506209}},{"week":"2026-07-27","estimated":true,"diesel":{"premium":98.00246328102916},"petrol":{"premium":53.529472820972295}},{"week":"2026-08-03","estimated":true,"diesel":{"premium":121.33196078443824},"petrol":{"premium":66.18435222269837}},{"week":"2026-08-10","estimated":true,"diesel":{"premium":130.19968483433783},"petrol":{"premium":71.94572985837189}},{"week":"2026-08-17","estimated":true,"diesel":{"premium":133.21808491520173},"petrol":{"premium":71.25742396152935}},{"week":"2026-08-24","estimated":true,"diesel":{"premium":135.5577409661163},"petrol":{"premium":71.85159052457966}},{"week":"2026-08-31","estimated":true,"diesel":{"premium":140.40371092574264},"petrol":{"premium":76.25877264230544}},{"week":"2026-09-07","estimated":true,"diesel":{"premium":151.49357176639208},"petrol":{"premium":88.91434854274944}},{"week":"2026-09-14","estimated":true,"diesel":{"premium":167.44205240853665},"petrol":{"premium":99.81340943792082}},{"week":"2026-09-21","estimated":true,"diesel":{"premium":184.20755786423172},"petrol":{"premium":110.3443162031057}},{"week":"2026-09-28","estimated":true,"diesel":{"premium":190.07852768350432},"petrol":{"premium":110.6471853165962}},{"week":"2026-10-05","estimated":true,"diesel":{"premium":192.71726675731423},"petrol":{"premium":105.57559398588852}},{"week":"2026-10-12","estimated":true,"diesel":{"premium":194.36844374074263},"petrol":{"premium":106.51663617331211}},{"week":"2026-10-19","estimated":true,"diesel":{"premium":192.44440884530866},"petrol":{"premium":104.9315593474844}},{"week":"2026-10-26","estimated":true,"diesel":{"premium":192.38860905582206},"petrol":{"premium":103.76268342027092}},{"week":"2026-11-02","estimated":true,"diesel":{"premium":205.90422986652027},"petrol":{"premium":105.8270121691834}},{"week":"2026-11-09","estimated":true,"diesel":{"premium":201.38084901581772},"petrol":{"premium":99.20970104476197}}],"segments":[{"key":"Mini","label":"City car","example":"Hyundai i10, Kia Picanto","icon":"city","km":10000,"petrol":{"l100":6.271807228915663,"mpg":45.03980905179037,"gbp":90.68093031482634,"per_week":2.450835954454766,"year_now":1070.660212048193,"year_then":844.4988433734942,"ppm_now":17.23060588298487,"ppm_then":13.590891465900725},"diesel":{"l100":4.256949766599317,"mpg":66.35760708674304,"gbp":108.4644400789067,"per_week":2.931471353483965,"year_now":843.6848742423186,"year_then":610.0634710513481,"ppm_now":13.577791902526299,"ppm_then":9.818019867556607},"bev":{"kwh_km":0.16881,"ppm_now":7.150442852044799,"ppm_then":7.158593052864,"year_now":444.30792,"year_then":444.81435}},{"key":"Supermini","label":"Small hatchback","example":"Vauxhall Corsa, Ford Fiesta","icon":"hatch","km":10000,"petrol":{"l100":6.85156626506024,"mpg":41.22867517760428,"gbp":99.0633768469253,"per_week":2.6773885634304135,"year_now":1169.6308771084334,"year_then":922.5633975903613,"ppm_now":18.82338434289195,"ppm_then":14.847218685316625},"diesel":{"l100":5.210292853991035,"mpg":54.21595444172053,"gbp":132.75503072396464,"per_week":3.5879738033503954,"year_now":1032.6279407324832,"year_then":746.6870689054552,"ppm_now":16.618535806501775,"ppm_then":12.01676354220581},"bev":{"kwh_km":0.19157,"ppm_now":8.114509431705601,"ppm_then":8.123758492608001,"year_now":504.21223999999995,"year_then":504.78695}},{"key":"Lower medium","label":"Family hatchback","example":"VW Golf, Ford Focus","icon":"hatch","km":10000,"petrol":{"l100":7.715662650602409,"mpg":36.611372579637724,"gbp":111.55691519443442,"per_week":3.0150517620117414,"year_now":1317.1407710843373,"year_then":1038.9139759036145,"ppm_now":21.19732597099952,"ppm_then":16.719699736366266},"diesel":{"l100":5.595810399684154,"mpg":50.48080256899772,"gbp":142.57777870710623,"per_week":3.853453478570439,"year_now":1109.0336631134026,"year_then":801.9355883787362,"ppm_now":17.848166715295758,"ppm_then":12.905902275437887},"bev":{"kwh_km":0.19151,"ppm_now":8.111967955660802,"ppm_then":8.121214119744002,"year_now":504.05432,"year_then":504.6288500000001}},{"key":"Upper medium","label":"Large family car","example":"Skoda Superb, VW Passat","icon":"saloon","km":10000,"petrol":{"l100":8.909397590361445,"mpg":31.705959593227675,"gbp":128.81653286692747,"per_week":3.4815279153223644,"year_now":1520.9232626506025,"year_then":1199.6503855421686,"ppm_now":24.47688727207171,"ppm_then":19.30650150069976},"diesel":{"l100":6.235630181843517,"mpg":45.301115005586595,"gbp":158.87998996828398,"per_week":4.294053782926594,"year_now":1235.8395457395666,"year_then":893.6281613599945,"ppm_now":19.888909578986972,"ppm_then":14.38155119715739},"bev":{"kwh_km":0.21769,"ppm_now":9.2208986698752,"ppm_then":9.231408812736,"year_now":572.9600800000001,"year_then":573.61315}},{"key":"Executive","label":"Executive car","example":"BMW 3 Series, Audi A4","icon":"saloon","km":10000,"petrol":{"l100":9.566265060240964,"mpg":29.528870277078084,"gbp":138.31385175574786,"per_week":3.738212209614807,"year_now":1633.057108433735,"year_then":1288.0975903614458,"ppm_now":26.28150659115181,"ppm_then":20.729921284626506},"diesel":{"l100":6.537541512808007,"mpg":43.20905640852576,"gbp":166.5725034490575,"per_week":4.50195955267723,"year_now":1295.6753524234189,"year_then":936.8950742005155,"ppm_now":20.851873543705146,"ppm_then":15.077864662941545},"bev":{"kwh_km":0.18732,"ppm_now":7.934488211865601,"ppm_then":7.943532081408001,"year_now":493.02624,"year_then":493.5882}},{"key":"Luxury","label":"Luxury car","example":"Mercedes S-Class, Range Rover","icon":"saloon","km":10000,"petrol":{"l100":14.626506024096383,"mpg":19.312951400329492,"gbp":211.47735016558926,"per_week":5.715604058529439,"year_now":2496.890843373493,"year_then":1969.4590361445778,"ppm_now":40.18356297438072,"ppm_then":31.695370830650603},"diesel":{"l100":7.820664669407093,"mpg":36.11981998218263,"gbp":199.265685742345,"per_week":5.385559074117433,"year_now":1549.9775308297917,"year_then":1120.7794537727307,"ppm_now":24.944470393757406,"ppm_then":18.037196892524214},"bev":{"kwh_km":0.24698,"ppm_now":10.4615625590784,"ppm_then":10.473486832512002,"year_now":650.05136,"year_then":650.7923000000001}},{"key":"Sports","label":"Sports car","example":"Mazda MX-5, Porsche 911","icon":"sports","km":10000,"petrol":{"l100":11.197590361445782,"mpg":25.22694534108027,"gbp":161.90037005263486,"per_week":4.3756856770982395,"year_now":1911.5406506024094,"year_then":1507.7555421686745,"ppm_now":30.763264768030844,"ppm_then":24.264973352559036},"diesel":{"l100":6.730300285654566,"mpg":41.97152994824017,"gbp":171.48387744062828,"per_week":4.634699390287251,"year_now":1333.8782136138784,"year_then":964.5193339371559,"ppm_now":21.46668899810214,"ppm_then":15.522434029557584},"bev":{"kwh_km":0.31768,"ppm_now":13.456268498534403,"ppm_then":13.471606190592004,"year_now":836.13376,"year_then":837.0868}},{"key":"Dual purpose 4X4","label":"SUV or 4x4","example":"Nissan Qashqai, Kia Sportage","icon":"suv","km":10000,"petrol":{"l100":9.209156626506024,"mpg":30.6739272070752,"gbp":133.15059915368192,"per_week":3.598664841991403,"year_now":1572.0951277108436,"year_then":1240.0129397590363,"ppm_now":25.300418612106796,"ppm_then":19.95607384523566},"diesel":{"l100":7.6615806219373415,"mpg":36.86980715065172,"gbp":195.21232286978352,"per_week":5.276008726210366,"year_now":1518.4486634617615,"year_then":1097.9811189298402,"ppm_now":24.437062458502055,"ppm_then":17.670293258630252},"bev":{"kwh_km":0.21227,"ppm_now":8.9913186671616,"ppm_then":9.001567130688,"year_now":558.6946399999999,"year_then":559.33145}},{"key":"MPV","label":"People carrier","example":"Ford S-Max, VW Touran","icon":"mpv","km":10000,"petrol":{"l100":8.559036144578313,"mpg":33.003833051801806,"gbp":123.75083159607465,"per_week":3.3446170701641798,"year_now":1461.113060240964,"year_then":1152.4742168674697,"ppm_now":23.514335368204335,"ppm_then":18.547274660703614},"diesel":{"l100":6.960217376158294,"mpg":40.58508301301301,"gbp":177.34202232214045,"per_week":4.793027630328121,"year_now":1379.4454817808123,"year_then":997.468752177245,"ppm_now":22.200023094310595,"ppm_then":16.052703515039365},"bev":{"kwh_km":0.22719,"ppm_now":9.623299043635201,"ppm_then":9.634267849536002,"year_now":597.9640800000001,"year_then":598.64565}}],"running":{"l100":{"diesel":6.68269119115632,"petrol":7.784096385542168},"kwh_km":0.20358,"elec_now":{"start":"2026-10-01","rate":26.32,"vat":0,"ex_vat":26.32}},"areas":[["E06000001","Hartlepool","England",43385,1362],["E06000002","Middlesbrough","England",63780,1681],["E06000003","Redcar and Cleveland","England",68703,1889],["E06000004","Stockton-on-Tees","England",98620,3740],["E06000005","Darlington","England",60704,2026],["E06000006","Halton","England",67177,4214],["E06000007","Warrington","England",115873,5548],["E06000008","Blackburn with Darwen","England",68622,2367],["E06000009","Blackpool","England",59531,1678],["E06000010","Kingston upon Hull, City of","England",105260,2880],["E06000011","East Riding of Yorkshire","England",197775,7645],["E06000012","North East Lincolnshire","England",75632,2181],["E06000013","North Lincolnshire","England",93298,3092],["E06000014","York","England",87551,3585],["E06000015","Derby","England",118937,4222],["E06000016","Leicester","England",135245,3505],["E06000017","Rutland","England",23613,980],["E06000018","Nottingham","England",106894,3668],["E06000019","Herefordshire, County of","England",113216,3707],["E06000020","Telford and Wrekin","England",101965,4348],["E06000021","Stoke-on-Trent","England",120063,3724],["E06000022","Bath and North East Somerset","England",93293,3888],["E06000023","Bristol, City of","England",187774,5589],["E06000024","North Somerset","England",129021,5497],["E06000025","South Gloucestershire","England",254250,47886],["E06000026","Plymouth","England",121541,2701],["E06000027","Torbay","England",69013,1760],["E06000030","Swindon","England",121298,4623],["E06000031","Peterborough","England",242499,72136],["E06000032","Luton","England",95240,2733],["E06000033","Southend-on-Sea","England",82852,2221],["E06000034","Thurrock","England",87477,2859],["E06000035","Medway","England",141456,4543],["E06000036","Bracknell Forest","England",86548,3532],["E06000037","West Berkshire","England",96837,4403],["E06000038","Reading","England",69797,2498],["E06000039","Slough","England",130358,34225],["E06000040","Windsor and Maidenhead","England",498643,200015],["E06000041","Wokingham","England",105093,5958],["E06000042","Milton Keynes","England",372777,104435],["E06000043","Brighton and Hove","England",92706,3674],["E06000044","Portsmouth","England",121131,9917],["E06000045","Southampton","England",100951,2729],["E06000046","Isle of Wight","England",74010,2071],["E06000047","County Durham","England",257411,9547],["E06000049","Cheshire East","England",236906,12271],["E06000050","Cheshire West and Chester","England",290338,58148],["E06000051","Shropshire","England",189118,6712],["E06000052","Cornwall","England",321993,9645],["E06000053","Isles of Scilly","England",592,19],["E06000054","Wiltshire","England",384631,34151],["E06000055","Bedford","England",101147,4531],["E06000056","Central Bedfordshire","England",179392,8474],["E06000057","Northumberland","England",175187,7170],["E06000058","Bournemouth, Christchurch and Poole","England",202349,6896],["E06000059","Dorset","England",233494,7850],["E06000060","Buckinghamshire","England",329599,15875],["E06000061","North Northamptonshire","England",211104,11084],["E06000062","West Northamptonshire","England",237775,9950],["E06000063","Cumberland","England",149460,3886],["E06000064","Westmorland and Furness","England",124551,3472],["E06000065","North Yorkshire","England",355920,14871],["E06000066","Somerset","England",341886,10576],["E07000008","Cambridge","England",41957,2082],["E07000009","East Cambridgeshire","England",54697,2377],["E07000010","Fenland","England",59110,1736],["E07000011","Huntingdonshire","England",114025,5714],["E07000012","South Cambridgeshire","England",97849,5812],["E07000032","Amber Valley","England",73089,3034],["E07000033","Bolsover","England",45262,1917],["E07000034","Chesterfield","England",57815,2900],["E07000035","Derbyshire Dales","England",43702,1747],["E07000036","Erewash","England",59016,2133],["E07000037","High Peak","England",49111,1833],["E07000038","North East Derbyshire","England",59810,2432],["E07000039","South Derbyshire","England",65935,3191],["E07000040","East Devon","England",89546,3043],["E07000041","Exeter","England",74677,3858],["E07000042","Mid Devon","England",49715,1529],["E07000043","North Devon","England",54747,1492],["E07000044","South Hams","England",54748,2125],["E07000045","Teignbridge","England",79366,2643],["E07000046","Torridge","England",40582,1054],["E07000047","West Devon","England",34465,1061],["E07000061","Eastbourne","England",47961,1382],["E07000062","Hastings","England",39976,1007],["E07000063","Lewes","England",52448,1965],["E07000064","Rother","England",55076,1767],["E07000065","Wealden","England",103659,4033],["E07000066","Basildon","England",101221,3936],["E07000067","Braintree","England",91966,2988],["E07000068","Brentwood","England",41798,1753],["E07000069","Castle Point","England",50233,1358],["E07000070","Chelmsford","England",99995,3971],["E07000071","Colchester","England",99405,3626],["E07000072","Epping Forest","England",72464,3156],["E07000073","Harlow","England",45736,1449],["E07000074","Maldon","England",43369,1533],["E07000075","Rochford","England",51806,1731],["E07000076","Tendring","England",84553,2367],["E07000077","Uttlesford","England",64045,3058],["E07000078","Cheltenham","England",58834,2319],["E07000079","Cotswold","England",57691,2449],["E07000080","Forest of Dean","England",54047,1851],["E07000081","Gloucester","England",67553,2240],["E07000082","Stroud","England",76599,3509],["E07000083","Tewkesbury","England",60053,2684],["E07000084","Basingstoke and Deane","England",105452,4691],["E07000085","East Hampshire","England",80658,3670],["E07000086","Eastleigh","England",81422,3800],["E07000087","Fareham","England",67561,2907],["E07000088","Gosport","England",40708,1088],["E07000089","Hart","England",64525,3382],["E07000090","Havant","England",67974,2348],["E07000091","New Forest","England",110295,3968],["E07000092","Rushmoor","England",150604,6881],["E07000093","Test Valley","England",79507,3568],["E07000094","Winchester","England",75131,4039],["E07000095","Broxbourne","England",51956,1756],["E07000096","Dacorum","England",85528,3623],["E07000098","Hertsmere","England",55232,3147],["E07000099","North Hertfordshire","England",73807,3472],["E07000102","Three Rivers","England",51362,2623],["E07000103","Watford","England",45043,1811],["E07000105","Ashford","England",76284,2876],["E07000106","Canterbury","England",77911,3007],["E07000107","Dartford","England",58626,2628],["E07000108","Dover","England",62448,1896],["E07000109","Gravesham","England",54492,1738],["E07000110","Maidstone","England",102054,3735],["E07000111","Sevenoaks","England",71488,3222],["E07000112","Folkestone and Hythe","England",58526,1770],["E07000113","Swale","England",83241,2636],["E07000114","Thanet","England",69343,1958],["E07000115","Tonbridge and Malling","England",77633,3380],["E07000116","Tunbridge Wells","England",64404,2579],["E07000117","Burnley","England",41527,1177],["E07000118","Chorley","England",63798,2991],["E07000119","Fylde","England",47865,2066],["E07000120","Hyndburn","England",38795,1123],["E07000121","Lancaster","England",66309,2174],["E07000122","Pendle","England",45151,1148],["E07000123","Preston","England",69543,2700],["E07000124","Ribble Valley","England",37337,1751],["E07000125","Rossendale","England",36707,1285],["E07000126","South Ribble","England",63921,2844],["E07000127","West Lancashire","England",64074,2982],["E07000128","Wyre","England",63319,2525],["E07000129","Blaby","England",59904,2838],["E07000130","Charnwood","England",94346,3941],["E07000131","Harborough","England",72664,3799],["E07000132","Hinckley and Bosworth","England",66935,2896],["E07000133","Melton","England",32381,1348],["E07000134","North West Leicestershire","England",63995,3151],["E07000135","Oadby and Wigston","England",31440,1202],["E07000136","Boston","England",38117,1069],["E07000137","East Lindsey","England",81940,2474],["E07000138","Lincoln","England",40958,1270],["E07000139","North Kesteven","England",70886,3129],["E07000140","South Holland","England",58768,1962],["E07000141","South Kesteven","England",83860,3340],["E07000142","West Lindsey","England",57269,2359],["E07000143","Breckland","England",85422,2871],["E07000144","Broadland","England",82765,3119],["E07000145","Great Yarmouth","England",49760,1215],["E07000146","King's Lynn and West Norfolk","England",87929,2796],["E07000147","North Norfolk","England",61457,1742],["E07000148","Norwich","England",54869,1650],["E07000149","South Norfolk","England",88770,3510],["E07000170","Ashfield","England",72356,5374],["E07000171","Bassetlaw","England",67679,2916],["E07000172","Broxtowe","England",55846,2306],["E07000173","Gedling","England",60682,2677],["E07000174","Mansfield","England",56732,2145],["E07000175","Newark and Sherwood","England",70326,3357],["E07000176","Rushcliffe","England",67088,4127],["E07000177","Cherwell","England",102649,6070],["E07000178","Oxford","England",49151,2058],["E07000179","South Oxfordshire","England",91131,4424],["E07000180","Vale of White Horse","England",83569,4367],["E07000181","West Oxfordshire","England",69900,2956],["E07000192","Cannock Chase","England",55108,2278],["E07000193","East Staffordshire","England",68832,2660],["E07000194","Lichfield","England",65380,3507],["E07000195","Newcastle-under-Lyme","England",64301,2360],["E07000196","South Staffordshire","England",64528,2700],["E07000197","Stafford","England",78892,3771],["E07000198","Staffordshire Moorlands","England",56592,1864],["E07000199","Tamworth","England",41564,1632],["E07000200","Babergh","England",59120,1973],["E07000202","Ipswich","England",65803,1759],["E07000203","Mid Suffolk","England",71065,2747],["E07000207","Elmbridge","England",78628,4848],["E07000208","Epsom and Ewell","England",40072,1958],["E07000209","Guildford","England",79733,4093],["E07000210","Mole Valley","England",62765,3031],["E07000211","Reigate and Banstead","England",88354,4073],["E07000212","Runnymede","England",48725,2259],["E07000213","Spelthorne","England",55165,1828],["E07000214","Surrey Heath","England",56313,2670],["E07000215","Tandridge","England",52168,2224],["E07000216","Waverley","England",78640,3968],["E07000217","Woking","England",56264,2333],["E07000218","North Warwickshire","England",39043,1491],["E07000219","Nuneaton and Bedworth","England",71881,2458],["E07000220","Rugby","England",65245,3142],["E07000221","Stratford-on-Avon","England",91192,4346],["E07000222","Warwick","England",79793,4050],["E07000223","Adur","England",32233,1027],["E07000224","Arun","England",93574,3048],["E07000225","Chichester","England",75556,2845],["E07000226","Crawley","England",56770,1845],["E07000227","Horsham","England",91479,3895],["E07000228","Mid Sussex","England",91075,4084],["E07000229","Worthing","England",55087,1853],["E07000234","Bromsgrove","England",59138,3013],["E07000235","Malvern Hills","England",51558,2104],["E07000236","Redditch","England",47694,1856],["E07000237","Worcester","England",54079,1851],["E07000238","Wychavon","England",85345,3535],["E07000239","Wyre Forest","England",59440,1903],["E07000240","St Albans","England",78911,4546],["E07000241","Welwyn Hatfield","England",59567,2624],["E07000242","East Hertfordshire","England",86345,3821],["E07000243","Stevenage","England",43177,1341],["E07000244","East Suffolk","England",143642,4865],["E07000245","West Suffolk","England",108062,3403],["E08000001","Bolton","England",136150,4731],["E08000002","Bury","England",105848,5878],["E08000003","Manchester","England",184211,6851],["E08000004","Oldham","England",103657,3197],["E08000005","Rochdale","England",102053,3446],["E08000006","Salford","England",115457,5602],["E08000007","Stockport","England",259402,63859],["E08000008","Tameside","England",105064,3228],["E08000009","Trafford","England",114428,5339],["E08000010","Wigan","England",165605,6153],["E08000011","Knowsley","England",67924,3121],["E08000012","Liverpool","England",170901,5991],["E08000013","St. Helens","England",91060,3469],["E08000014","Sefton","England",131142,4817],["E08000015","Wirral","England",159065,5970],["E08000016","Barnsley","England",124170,4736],["E08000017","Doncaster","England",162291,7280],["E08000018","Rotherham","England",136474,5400],["E08000019","Sheffield","England",240345,9451],["E08000021","Newcastle upon Tyne","England",108674,4307],["E08000022","North Tyneside","England",96049,3855],["E08000023","South Tyneside","England",63584,2124],["E08000024","Sunderland","England",122913,4336],["E08000025","Birmingham","England",447263,12475],["E08000026","Coventry","England",153312,4216],["E08000027","Dudley","England",164934,5502],["E08000028","Sandwell","England",145106,3743],["E08000029","Solihull","England",127260,9889],["E08000030","Walsall","England",131685,3969],["E08000031","Wolverhampton","England",120600,3606],["E08000032","Bradford","England",234866,7276],["E08000033","Calderdale","England",98339,3364],["E08000034","Kirklees","England",209218,7488],["E08000035","Leeds","England",447156,64635],["E08000036","Wakefield","England",179846,6475],["E08000037","Gateshead","England",83459,2956],["E09000001","City of London","England",2405,592],["E09000002","Barking and Dagenham","England",67286,2955],["E09000003","Barnet","England",140636,9299],["E09000004","Bexley","England",104612,3713],["E09000005","Brent","England",94055,6821],["E09000006","Bromley","England",143363,6389],["E09000007","Camden","England",39327,3829],["E09000008","Croydon","England",137614,5867],["E09000009","Ealing","England",114142,5314],["E09000010","Enfield","England",117487,4174],["E09000011","Greenwich","England",76448,3168],["E09000012","Hackney","England",41053,1882],["E09000013","Hammersmith and Fulham","England",48402,9052],["E09000014","Haringey","England",61893,2861],["E09000015","Harrow","England",97143,5309],["E09000016","Havering","England",114081,4292],["E09000017","Hillingdon","England",143836,7718],["E09000018","Hounslow","England",96599,4050],["E09000019","Islington","England",33332,1988],["E09000020","Kensington and Chelsea","England",37686,2806],["E09000021","Kingston upon Thames","England",63588,3328],["E09000022","Lambeth","England",59695,2697],["E09000023","Lewisham","England",74381,2676],["E09000024","Merton","England",68223,3561],["E09000025","Newham","England",69561,2624],["E09000026","Redbridge","England",104614,4910],["E09000027","Richmond upon Thames","England",74813,4205],["E09000028","Southwark","England",55495,2878],["E09000029","Sutton","England",84743,3561],["E09000030","Tower Hamlets","England",47748,2410],["E09000031","Waltham Forest","England",75948,2759],["E09000032","Wandsworth","England",76274,3939],["E09000033","Westminster","England",94735,54829],["N09000001","Antrim and Newtownabbey","Northern Ireland",88588,3774],["N09000002","Armagh City, Banbridge and Craigavon","Northern Ireland",128474,2672],["N09000003","Belfast","Northern Ireland",153034,10038],["N09000004","Causeway Coast and Glens","Northern Ireland",81479,1339],["N09000005","Derry City and Strabane","Northern Ireland",82299,1289],["N09000006","Fermanagh and Omagh","Northern Ireland",71201,755],["N09000007","Lisburn and Castlereagh","Northern Ireland",90295,3224],["N09000008","Mid and East Antrim","Northern Ireland",84012,1821],["N09000009","Mid Ulster","Northern Ireland",87974,1223],["N09000010","Newry, Mourne and Down","Northern Ireland",106292,1868],["N09000011","Ards and North Down","Northern Ireland",98600,2878],["S12000005","Clackmannanshire","Scotland",27196,928],["S12000006","Dumfries and Galloway","Scotland",79556,1920],["S12000008","East Ayrshire","Scotland",60518,2206],["S12000010","East Lothian","Scotland",57304,2774],["S12000011","East Renfrewshire","Scotland",49494,2731],["S12000013","Na h-Eileanan Siar","Scotland",13776,223],["S12000014","Falkirk","Scotland",83710,3241],["S12000017","Highland","Scotland",124998,3459],["S12000018","Inverclyde","Scotland",35566,1040],["S12000019","Midlothian","Scotland",48871,2200],["S12000020","Moray","Scotland",50435,1398],["S12000021","North Ayrshire","Scotland",65179,2269],["S12000023","Orkney Islands","Scotland",11512,522],["S12000026","Scottish Borders","Scotland",62707,2025],["S12000027","Shetland Islands","Scotland",12135,264],["S12000028","South Ayrshire","Scotland",57131,2227],["S12000029","South Lanarkshire","Scotland",165723,7504],["S12000030","Stirling","Scotland",65545,9703],["S12000033","Aberdeen City","Scotland",96780,3232],["S12000034","Aberdeenshire","Scotland",147548,5657],["S12000035","Argyll and Bute","Scotland",43640,1204],["S12000036","City of Edinburgh","Scotland",182613,8233],["S12000038","Renfrewshire","Scotland",127303,16297],["S12000039","West Dunbartonshire","Scotland",40240,1186],["S12000040","West Lothian","Scotland",95046,4621],["S12000041","Angus","Scotland",61113,2064],["S12000042","Dundee City","Scotland",59863,2438],["S12000045","East Dunbartonshire","Scotland",55254,2794],["S12000047","Fife","Scotland",189562,7315],["S12000048","Perth and Kinross","Scotland",82976,3629],["S12000049","Glasgow City","Scotland",221801,7870],["S12000050","North Lanarkshire","Scotland",161659,6428],["W06000001","Isle of Anglesey","Wales",40030,958],["W06000002","Gwynedd","Wales",63149,1446],["W06000003","Conwy","Wales",63135,1856],["W06000004","Denbighshire","Wales",53320,1729],["W06000005","Flintshire","Wales",91358,2886],["W06000006","Wrexham","Wales",73563,1984],["W06000008","Ceredigion","Wales",39357,1002],["W06000009","Pembrokeshire","Wales",71871,1802],["W06000010","Carmarthenshire","Wales",107777,3038],["W06000011","Swansea","Wales",135801,5073],["W06000012","Neath Port Talbot","Wales",73254,2015],["W06000013","Bridgend","Wales",80468,3818],["W06000014","Vale of Glamorgan","Wales",73438,2802],["W06000015","Cardiff","Wales",157688,5369],["W06000016","Rhondda Cynon Taf","Wales",122372,3177],["W06000018","Caerphilly","Wales",93318,2491],["W06000019","Blaenau Gwent","Wales",36070,699],["W06000020","Torfaen","Wales",50077,1469],["W06000021","Monmouthshire","Wales",57783,2394],["W06000022","Newport","Wales",81818,2886],["W06000023","Powys","Wales",78797,2008],["W06000024","Merthyr Tydfil","Wales",28708,630]],"la_q":"2026 Q2","built":"2026-11-10T13:57:59","running_km_per_mile":1.609344,"ppm_series":{"dates":["2025-01-06","2025-01-13","2025-01-20","2025-01-27","2025-02-03","2025-02-10","2025-02-17","2025-02-24","2025-03-03","2025-03-10","2025-03-17","2025-03-24","2025-03-31","2025-04-07","2025-04-14","2025-04-21","2025-04-28","2025-05-05","2025-05-12","2025-05-19","2025-05-26","2025-06-02","2025-06-09","2025-06-16","2025-06-23","2025-06-30","2025-07-07","2025-07-14","2025-07-21","2025-07-28","2025-08-04","2025-08-11","2025-08-18","2025-08-25","2025-09-01","2025-09-08","2025-09-15","2025-09-22","2025-09-29","2025-10-06","2025-10-13","2025-10-20","2025-10-27","2025-11-03","2025-11-10","2025-11-17","2025-11-24","2025-12-01","2025-12-08","2025-12-15","2025-12-22","2025-12-29","2026-01-05","2026-01-12","2026-01-19","2026-01-26","2026-02-02","2026-02-09","2026-02-16","2026-02-23","2026-03-02","2026-03-09","2026-03-16","2026-03-23","2026-03-30","2026-04-06","2026-04-13","2026-04-20","2026-04-27","2026-05-04","2026-05-11","2026-05-18","2026-05-25","2026-06-01","2026-06-08","2026-06-15","2026-06-22","2026-06-29","2026-07-06","2026-07-13","2026-07-20","2026-07-27","2026-08-03","2026-08-10","2026-08-17","2026-08-24","2026-08-31","2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09"],"petrol":[17.11227651923277,17.101001959300625,17.158627487842697,17.332756802350264,17.380360499841544,17.415436908519325,17.44049148614631,17.490600641400288,17.48934791251894,17.4655460637733,17.283900375977638,16.988256359979182,16.90056533828472,16.9431581202506,16.893048964996623,16.81913796099701,16.766523347980336,16.683843241811278,16.57610855801523,16.544790335981492,16.5347685049307,16.467121145337828,16.454593856524337,16.459604772049733,16.57736128689658,16.65503047754024,16.685095970692625,16.780303365675177,16.79784157001407,16.816632503234313,16.82414887652241,16.83542343645455,16.82414887652241,16.77529245014978,16.769028805743037,16.751490601404143,16.76276516133629,16.80535794330217,16.831665249810506,16.88177440506448,16.888038049471227,16.873005302895034,16.836676165335902,16.834170707573204,16.867994387369638,16.92060900038631,17.04588188852125,17.113529248114123,17.122298350283565,17.141089283503806,17.06592555062284,16.954432680182748,16.899312609403374,16.71516146384501,16.616195882218406,16.536021233812047,16.48841753632077,16.468373874219182,16.48591207855807,16.499692096252915,16.553559438150938,16.995772733267273,17.57328074756935,18.059339553532915,18.63810029671634,19.373452150068434,19.81441271630342,19.745512627829203,19.66659070830419,19.64529431732125,19.644041588439904,19.716699863558166,19.890829178065733,19.885818262540337,19.786852680913732,19.48494502050853,19.199322835560864,18.918711566138604,18.765878642613977,18.85732785095248,19.077808134069976,19.55885602450814,20.029882083895515,20.312998811080483,20.269153300233253,20.247856909250313,20.245351451487615,20.594862809384097,21.06338341100877,21.548189488090987,21.72983517588665,21.907722677038265,21.95783183229224,21.86888808171643,21.806251637648963,21.64464961195489,21.385334733515567],"diesel":[15.41155527736362,15.414781702055322,15.51587634239532,15.655688079035741,15.715914673280848,15.733122271636592,15.750329869992335,15.790122441189995,15.796575290573399,15.764311043656381,15.635254055988295,15.386819354727235,15.299705888051278,15.32981918517383,15.268517116031493,15.211516946478088,15.143762027952345,15.063101410659794,14.970610569497666,14.902855650971922,14.881346153027243,14.85123285590469,14.792081736556817,14.792081736556817,14.952327496244688,15.084610908604473,15.119026105315964,15.174950799972132,15.255611417264683,15.271743540723195,15.285724714387236,15.324441810687663,15.290026613976172,15.263139741545322,15.234101919320004,15.226573595039367,15.238403818908939,15.273894490517664,15.297554938256813,15.370687231268723,15.378215555549364,15.35885700739915,15.312611586818088,15.337347509454471,15.412630752260853,15.483612095478298,15.637405005782764,15.723442997561484,15.726669422253186,15.71699014817808,15.642782380268933,15.550291539106809,15.507272543217447,15.339498459248938,15.252384992572981,15.192158398327875,15.144837502849578,15.13408275387724,15.213667896272558,15.213667896272558,15.287875664181705,16.025651443684247,17.076390418281893,17.947525085041455,18.98428288597506,20.084493705845468,20.664174675454607,20.567381934703548,20.41358902439908,20.30389058488121,20.233984716560997,20.06405968279802,19.903813923110153,19.800568332975686,19.55105815681739,19.004716909022505,18.548715552595276,17.97333648257507,17.720599881725075,17.693713009294225,17.969034582986136,18.710036787180382,19.271434683536544,19.570416704967602,19.622039500034834,19.661832071232496,19.733888889347178,20.042550184853344,20.511457240047378,21.028760665616947,21.249233019549923,21.457875149613322,21.513799844269492,21.437441126565876,21.425610902696302,21.356780509273324,21.314836988281197],"bev_home":[8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.1448880527872,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.8558456985856,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.4299263716096,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,8.633057127552002,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,9.0720816645888,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.082638304998401,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.5544258671872,8.623228220006402,8.623228220006402,8.623228220006402,8.623228220006402,8.623228220006402,8.623228220006402]},"tanks":{"Mini":36,"Supermini":44,"Lower medium":50,"Upper medium":66,"Executive":59,"Luxury":76,"Sports":45,"Dual purpose 4X4":55,"MPV":64},"public_url":"https://ukfuelpricetracker.netlify.app/","bev_basis":{"home_share":0.8,"night_rate":10,"mi_per_kwh":4},"shop":[["A pint of lager",4.83,"pint"],["A Freddo",0.3,"choc"],["A takeaway coffee",3.5,"coffee"],["Fish and chips",10.0,"chips"],["A weekend away",250.0,"case"],["A sausage roll",1.35,"roll"],["A week of food shopping",33.63,"shop"],["A cinema ticket",8.5,"cinema"],["A festival ticket",280.0,"gig"],["A meal deal",3.85,"deal"],["New trainers",60.0,"shoe"],["A month of streaming",12.99,"stream"],["A year's TV licence",180.0,"tv"],["A full tank of petrol","tank","pump"]],"shop_source":"ONS, Defra, DCMS and typical shop prices; to be checked","buys":{"food_pp_week":33.63,"food_source":"Defra Family Food, year to March 2025: food and drink bought for the home, per person per week","tv_licence":180.0,"tv_source":"colour TV licence 2026/27 (DCMS)"}};
+const MODE = new URLSearchParams(location.search);
+function main() {
+const $ = id => document.getElementById(id);
+const f0 = x => Math.round(x).toLocaleString("en-GB");
+const f1 = x => x.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const f2 = x => x.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const bn = m => "£" + f2(m / 1000) + "bn";
+const dmy = s => new Date(s + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const mon = s => new Date(s + "T12:00:00").toLocaleDateString("en-GB", { month: "long" });
+const T = D.totals, P = D.prices, S = P.series, n = S.dates.length;
+
+/* screen 1 */
+const perSec = T.all.per_day * 1e6 / 86400, base = T.all.total * 1e6, t0 = Date.now();
+const odo = $("odo"); let digs = [];
+function odoBuild(s) { const len = s.replace(/,/g, "").length; let k = 0;
+  odo.innerHTML = "<span class='s'>£</span>" + [...s].map(c => c === "," ? "<span class='s'>,</span>" : `<span class="d${++k > len - 3 ? " live" : ""}"><span>${[0,1,2,3,4,5,6,7,8,9].map(x => `<b>${x}</b>`).join("")}</span></span>`).join("");
+  digs = [...odo.querySelectorAll(".d span")]; }
+function tick() { const el = (Date.now() - t0) / 1000, s = Math.floor(base + perSec * el).toLocaleString("en-GB"), raw = s.replace(/,/g, "");
+  if (digs.length !== raw.length) odoBuild(s);
+  [...raw].forEach((c, i) => digs[i].style.transform = `translateY(-${c * 1.2}em)`);
+  $("meterV").textContent = "£" + f0(perSec * el); }
+tick(); setInterval(tick, 1000);
+odo.setAttribute("aria-label", "About " + bn(T.all.total));
+$("s1p").innerHTML = `on road fuel, on top of what the same weeks cost a year earlier. <b>${bn(T.all.total)}</b> to the week of ${dmy(D.window.end)}, of which <b>${bn(T.all.estimated)}</b> rests on estimated fuel volumes. The counter runs on at this week's rate: <b>£${f0(perSec)} a second</b>.`;
+$("pumps").innerHTML = [["Unleaded", "petrol"], ["Diesel", "diesel"]].map(([l, k]) => `<div class="pump"><small>${l}</small><b>${f1(P.now[k].pump)}<i>p</i></b><em>+${f1(P.now[k].pump - P.then[k].pump)}p on last year</em></div>`).join("");
+
+/* screen 2: the pinned chart */
+const si = S.dates.findIndex(d => d >= D.window.start), e = n - 1;
+let pk = si; for (let i = si; i < Math.min(n, si + 14); i++) if (S.diesel[i] > S.diesel[pk]) pk = i;
+let tr = pk; for (let i = pk; i < n; i++) if (S.diesel[i] < S.diesel[tr]) tr = i;
+const ya = S.dates.findIndex(d => d >= P.year_ago_date);
+const preAvg = a => a.slice(0, si).reduce((x, y) => x + y, 0) / si;
+const STEPS = [
+  { to: si - 1, h: "Two quiet years", p: `Through 2024 and 2025, diesel averaged <b>${f0(preAvg(S.diesel))}p</b> a litre and petrol <b>${f0(preAvg(S.petrol))}p</b>. Prices drifted. Nobody noticed.` },
+  { to: pk, h: `Then ${mon(D.window.start)} 2026`, p: `The oil shock hit on 2 March. Within ${pk - si} weeks diesel had jumped <b>${f0(S.diesel[pk] - P.pre.diesel.pump)}p</b> to ${f1(S.diesel[pk])}p a litre.` },
+  { to: tr, h: `A summer dip`, p: `Pump prices follow the price of crude oil. Oil eased in early summer, and by ${mon(S.dates[tr])} diesel had fallen <b>${f0(S.diesel[pk] - S.diesel[tr])}p</b> from its peak to ${f1(S.diesel[tr])}p. Petrol dipped to ${f1(S.petrol[tr])}p.` },
+  { to: e, h: `Then higher still`, p: `From August oil climbed again and the pump followed. Diesel passed its spring peak in ${mon(S.dates[S.diesel.findIndex((v, k) => k > tr && v > S.diesel[pk])])}. This week it is <b>${f1(S.diesel[e])}p</b> and petrol is <b>${f1(S.petrol[e])}p</b>.` },
+  { to: e, gap: true, h: `${f0(P.now.petrol.pump - P.then.petrol.pump)}p more than a year ago`, p: `Every litre of petrol costs <b>${f1(P.now.petrol.pump - P.then.petrol.pump)}p</b> more than the same week last year. A 50-litre fill is up <b>£${f2(50 * (P.now.petrol.pump - P.then.petrol.pump) / 100)}</b>. Diesel is up ${f1(P.now.diesel.pump - P.then.diesel.pump)}p a litre.` }
+];
+$("steps").innerHTML = STEPS.map((s, i) => `<div class="step" data-i="${i}"><div><span class="n">0${i + 1} / 0${STEPS.length}</span><h2>${s.h}</h2><p>${s.p}</p></div></div>`).join("");
+const W = 1000, H = 560, m = { l: 50, r: 96, t: 30, b: 40 }, lo = 120, hi = Math.ceil(Math.max(...S.diesel) / 10) * 10 + 8;
+const X = i => m.l + (W - m.l - m.r) * i / (n - 1), Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+const path = a => "M" + a.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("L");
+let g = ""; for (let v = 125; v < hi; v += 25) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e7ddd4"/><text x="${m.l - 10}" y="${Y(v) + 5}" text-anchor="end" font-size="16" fill="#8a8282">${v}p</text>`;
+let yrs = ""; S.dates.forEach((d, i) => { if (i === 0 || d.slice(0, 4) !== S.dates[i - 1].slice(0, 4)) yrs += `<text x="${X(i)}" y="${H - 10}" font-size="16" font-weight="700" fill="#8a8282">${d.slice(0, 4)}</text>`; });
+/* both prices at week i, shown on one slide only */
+const mark = (step, i) => { const yd = Y(S.diesel[i]), yp = Math.max(Y(S.petrol[i]), yd + 30), dot = (y, c) => `<circle cx="${X(i)}" cy="${y}" r="8" fill="${c}" stroke="#fff" stroke-width="3"/>`, lab = (y, c, v) => `<text x="${X(i) + 14}" y="${y + 8}" font-size="24" font-weight="900" fill="${c}">${f1(v)}p</text>`;
+  return `<g class="an" data-only="${step}">${dot(yd, "#4d45ff")}${dot(Y(S.petrol[i]), "#ff8754")}${lab(yd, "#4d45ff", S.diesel[i])}${lab(yp, "#ff8754", S.petrol[i])}</g>`; };
+const yD = Y(P.then.petrol.pump), yE = Y(S.petrol[e]);
+$("chStory").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly pump prices of diesel and petrol since 2024">
+  <defs><clipPath id="rv"><rect id="rvR" x="0" y="0" width="${W}" height="${H}" style="transform-origin:0 0;transition:transform 1.4s cubic-bezier(.4,0,.2,1)"/></clipPath>
+  <linearGradient id="shk" x1="0" x2="1"><stop offset="0" stop-color="#c2447a" stop-opacity=".16"/><stop offset="1" stop-color="#ff8754" stop-opacity=".04"/></linearGradient></defs>
+  ${g}${yrs}
+  <g clip-path="url(#rv)"><rect x="${X(si)}" y="${m.t}" width="${X(e) - X(si)}" height="${H - m.t - m.b}" fill="url(#shk)"/>
+    <path d="${path(S.petrol)}" fill="none" stroke="#ff8754" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${path(S.diesel)}" fill="none" stroke="#4d45ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g class="an" data-from="1"><line x1="${X(si)}" x2="${X(si)}" y1="${m.t}" y2="${H - m.b}" stroke="#c2447a" stroke-width="2" stroke-dasharray="5 5"/><text x="${X(si) - 10}" y="${m.t + 16}" text-anchor="end" font-size="17" font-weight="800" fill="#c2447a">2 March 2026</text></g>
+  ${mark(0, si - 1)}${mark(1, pk)}${mark(2, tr)}
+  <g class="an" data-from="3"><circle cx="${X(e)}" cy="${Y(S.diesel[e])}" r="8" fill="#4d45ff" stroke="#fff" stroke-width="3"/><circle cx="${X(e)}" cy="${Y(S.petrol[e])}" r="8" fill="#ff8754" stroke="#fff" stroke-width="3"/>
+    <text x="${X(e) + 14}" y="${Y(S.diesel[e]) + 8}" font-size="24" font-weight="900" fill="#4d45ff">${f1(S.diesel[e])}p</text><text x="${X(e) + 14}" y="${Y(S.petrol[e]) + 8}" font-size="24" font-weight="900" fill="#ff8754">${f1(S.petrol[e])}p</text></g>
+  <g class="an" data-from="4"><line x1="${X(ya)}" x2="${X(e) - 22}" y1="${yD}" y2="${yD}" stroke="#1c1c1c" stroke-width="2" stroke-dasharray="3 6"/><circle cx="${X(ya)}" cy="${yD}" r="6" fill="#1c1c1c"/>
+    <text x="${X(ya)}" y="${yD + 28}" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1c1c">Petrol a year ago: ${f1(P.then.petrol.pump)}p</text>
+    <line x1="${X(e) - 22}" x2="${X(e) - 22}" y1="${yD}" y2="${yE + 12}" stroke="#1c1c1c" stroke-width="3"/><path d="M${X(e) - 30},${yE + 24}l8,-14l8,14z" fill="#1c1c1c"/>
+    <rect x="${X(e) - 150}" y="${(yD + yE) / 2 - 22}" width="118" height="44" rx="22" fill="#1c1c1c"/><text x="${X(e) - 91}" y="${(yD + yE) / 2 + 8}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">+${f1(P.now.petrol.pump - P.then.petrol.pump)}p</text></g></svg>`;
+const rvR = $("rvR"), ans = [...document.querySelectorAll(".an")], stepEls = [...document.querySelectorAll(".step")];
+function setStep(i) { const s = STEPS[i]; rvR.style.transform = `scaleX(${(X(s.to) + 4) / W})`;
+  ans.forEach(a => a.classList.toggle("show", a.dataset.only ? +a.dataset.only === i : i >= +a.dataset.from));
+  stepEls.forEach((el, k) => el.classList.toggle("on", k === i)); }
+setStep(0);
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) setStep(+en.target.dataset.i); }), { rootMargin: matchMedia("(max-width: 760px)").matches ? "-70% 0px -20% 0px" : "-45% 0px -45% 0px" });
+stepEls.forEach(el => io.observe(el));
+
+/* screen 3: line-drawn cars */
+const SHAPES = {
+  saloon: ["M26,62H12c-3,0-5-2-5-5V47c0-4,3-7,7-8l33-6c11-13,22-19,40-19h30c15,0,26,6,38,20l24,5c8,2,13,7,13,14v4c0,3-2,5-5,5h-9", "M56,33c9-9,17-13,30-13h13v15H58c-2,0-3-1-2-2z", "M106,20h12c11,0,19,4,28,15h-40z", 14, 36],
+  hatch: ["M26,62H12c-3,0-5-2-5-5V42c0-3,1-6,3-9l14-15c3-3,6-4,11-4h82c15,0,26,6,38,20l24,5c8,2,13,7,13,14v4c0,3-2,5-5,5h-9", "M30,34l12-13c2-2,4-2,7-2h49v15z", "M106,19h12c11,0,19,4,28,15h-40z", 14, 35],
+  suv: ["M24,62H12c-3,0-5-2-5-5V30c0-6,3-10,8-13l10-6c4-2,8-3,13-3h84c14,0,24,6,34,22l26,6c8,2,13,7,13,14v7c0,3-2,5-5,5h-7", "M28,32l6-13c1-3,3-4,6-4h58v17z", "M106,15h16c10,0,17,5,24,17h-40z", 16, 33] };
+const carSvg = (col, bev, shape = "saloon") => { const [body, w1, w2, r, dy] = SHAPES[shape];
+  return `<svg viewBox="0 0 200 80" fill="none" stroke="${col}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="${body}" fill="#fff"/><path d="M${48 + r + 8},62H${162 - r - 8}"/>
+  <path d="${w1}" fill="${col}" fill-opacity=".14"/><path d="${w2}" fill="${col}" fill-opacity=".14"/>
+  <path d="M102,${dy}v${56 - dy}M118,44h9"/><path d="M186,46h-9" stroke-width="5"/><path d="M8,50h7" stroke-width="5" stroke="${bev ? col : "#c2447a"}"/>
+  <circle cx="48" cy="62" r="${r}" fill="#fff"/><circle cx="48" cy="62" r="5"/><circle cx="162" cy="62" r="${r}" fill="#fff"/><circle cx="162" cy="62" r="5"/>
+  ${bev ? `<path d="M84,41l-7,11h8l-3,10l10,-13h-8l4,-8z" fill="${col}" stroke="none"/>` : `<path d="M2,58h-9M-2,66h-8" stroke-width="2.6" opacity=".45"/>`}</svg>`; };
+const N = D.ppm.now, LANES = [
+  ["BEV, mostly charged at home", D.bev_basis.home_share * D.bev_basis.night_rate / D.bev_basis.mi_per_kwh + (1 - D.bev_basis.home_share) * D.ppm.public.slow_fast * D.running.kwh_km * D.running_km_per_mile, "#039961", 1], ["Diesel car", N.diesel, "#4d45ff", 0],
+  ["Petrol car", N.petrol, "#ff8754", 0]];
+let amt = 10, seen = false;
+function race() { const best = Math.min(...LANES.map(l => l[1]));
+  $("raceH").innerHTML = `How far does <span class="grad">£${amt}</span> take you?`;
+  $("race").innerHTML = LANES.map(([who, p, col, bev]) => `<div class="lane"><div class="lab">${who}<small>${f1(p)}p a mile</small></div><div class="rd"><div class="trail" style="background:${col}" data-w="${best / p * 80}"></div><div class="car" data-w="${best / p * 80}">${carSvg(col, bev)}</div><div class="mi" data-w="${best / p * 80}">${f0(amt * 100 / p)}<small>miles</small></div></div></div>`).join("");
+  if (seen) requestAnimationFrame(() => requestAnimationFrame(go)); }
+function go() { document.querySelectorAll("#race [data-w]").forEach(el => { const v = `max(${el.dataset.w}%, ${Math.round(document.querySelector("#race .car").offsetWidth) + 4}px)`; if (el.classList.contains("trail")) el.style.width = v; else { el.style.left = v; if (el.classList.contains("car")) el.style.transform = "translateX(-100%)"; } }); }
+$("amt").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; $("amt").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); amt = +b.dataset.v; race(); });
+race();
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { seen = true; go(); o.disconnect(); } }, { threshold: .3 }).observe($("race"));
+$("raceNote").textContent = `Average car: petrol ${f1(D.running.l100.petrol)} L and diesel ${f1(D.running.l100.diesel)} L per 100 km, BEV ${f2(D.running.kwh_km)} kWh per km (DESNZ 2026). BEV charged ${Math.round(D.bev_basis.home_share * 100)}% at home overnight at ${D.bev_basis.night_rate}p per kWh and ${Math.round((1 - D.bev_basis.home_share) * 100)}% on public chargers.`;
+
+const beep = () => {};
+
+/* shared */
+const pressed = (group, fn) => group.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+  group.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); fn(b.dataset.v); });
+const money = v => v >= 1000 ? bn(v) : "£" + (v >= 100 ? f0(v) : f1(v)) + "m";
+const MI = 7000, kmY = MI * D.running_km_per_mile, avgL = D.running.l100.petrol * kmY / 100;
+const extraYear = avgL * (P.now.petrol.pump - P.then.petrol.pump) / 100;
+const BB = D.bev_basis, kwhMi = D.running.kwh_km * D.running_km_per_mile;
+/* pence per mile for a BEV using kwh kWh a mile: home share at the night rate (the average car does BB.mi_per_kwh miles per kWh
+   at home; other cars scale with their own use), the rest on public slow and fast chargers */
+const bevPpm = kwh => BB.home_share * BB.night_rate * kwh / (kwhMi * BB.mi_per_kwh) + (1 - BB.home_share) * D.ppm.public.slow_fast * kwh;
+const bevYear = kwh => MI * bevPpm(kwh) / 100;
+const saveYear = avgL * P.now.petrol.pump / 100 - bevYear(kwhMi);
+const basisTxt = `BEV charged ${f0(BB.home_share * 100)}% at home overnight at ${f0(BB.night_rate)}p per kWh and ${f0((1 - BB.home_share) * 100)}% on public chargers`;
+const fillNow = 50 * P.now.petrol.pump / 100, fillUp = 50 * (P.now.petrol.pump - P.then.petrol.pump) / 100;
+
+/* key stat screens: count up on arrival, save as an image */
+const STATS = [
+  { c: "a", k: "At the pump", v: fillNow, fmt: v => "£" + f2(v), p: `to fill a 50-litre petrol tank. That is £${f2(fillUp)} more than the same week last year.`, share: `to fill a 50-litre petrol tank: £${f2(fillUp)} more than a year ago` },
+  { c: "b", k: "Over a year", v: extraYear, fmt: v => "+£" + f0(v), p: `more for a year of petrol in an average car than a year ago.`, share: `more for a year of petrol in an average car than a year ago` },
+  { c: "c", k: "The way out", v: saveYear / 52, fmt: v => "£" + f0(v), unit: "a week", p: `saved on fuel by an average car that switches from petrol to a BEV. That is £${f0(saveYear)} a year back in the driver's pocket.`, share: `a week saved on fuel by switching an average petrol car to a BEV` }];
+$("stats").innerHTML = STATS.map((t, i) => `<section class="stat ${t.c}" id="stat${i}"><div class="wrap"><div class="k">${t.k}</div><div class="num" data-i="${i}">${t.fmt(t.v)}${t.unit ? `<small>${t.unit}</small>` : ""}</div><p>${t.p}</p>
+  <div class="src">Average car, ${f0(MI)} miles a year, this week's prices (week of ${dmy(P.latest)}). ${i === 2 ? basisTxt + ". " : ""}DESNZ, Zapmap; T&amp;E analysis.</div><button class="share" type="button" data-i="${i}">Save as image</button></div></section>`).join("");
+const sio = new IntersectionObserver((es, o) => es.forEach(en => { if (!en.isIntersecting) return; o.unobserve(en.target); const t = STATS[+en.target.dataset.i], st = performance.now(); let done = false;
+  (function step(now) { if (done) return; const k = Math.min(1, (now - st) / 1100), ease = 1 - Math.pow(1 - k, 3); en.target.firstChild.nodeValue = t.fmt(t.v * ease); if (k < 1) requestAnimationFrame(step); })(st);
+  setTimeout(() => { done = true; en.target.firstChild.nodeValue = t.fmt(t.v); }, 1300); }), { threshold: .3 });
+document.querySelectorAll(".stat .num").forEach(el => sio.observe(el));
+$("stats").addEventListener("click", async ev => { const b = ev.target.closest(".share"); if (!b) return; const t = STATS[+b.dataset.i];
+  await document.fonts.load('700 40px "Courier Prime"'); await document.fonts.load('600 200px Oswald'); const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350; const x = cv.getContext("2d");
+  x.fillStyle = { a: "#ff8754", b: "#c2447a", c: "#039961" }[t.c]; x.fillRect(0, 0, 1080, 1350);
+  x.save(); x.translate(540, 675); x.rotate(-.025); x.translate(-540, -675); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 50; x.shadowOffsetY = 20;
+  x.fillStyle = "#fffef9"; x.beginPath(); x.moveTo(140, 110); x.lineTo(940, 110); x.lineTo(940, 1230); for (let q = 940; q > 140; q -= 40) { x.lineTo(q - 20, 1250); x.lineTo(q - 40, 1230); } x.closePath(); x.fill(); x.shadowColor = "transparent";
+  const mono = (sz, w = 400) => `${w} ${sz}px "Courier Prime", "Courier New", monospace`, dash = y => { x.setLineDash([12, 10]); x.strokeStyle = "#999"; x.lineWidth = 3; x.beginPath(); x.moveTo(190, y); x.lineTo(890, y); x.stroke(); x.setLineDash([]); };
+  x.fillStyle = "#222"; x.textAlign = "center"; x.font = mono(46, 700); x.fillText("T&E UK FORECOURT", 540, 210); x.font = mono(28); x.fillStyle = "#555"; x.fillText(`Week of ${dmy(P.latest)}`, 540, 256); dash(300);
+  x.fillStyle = "#222"; x.font = mono(34, 700); x.fillText(t.k.toUpperCase(), 540, 372);
+  const num = t.fmt(t.v); let fs = 300; do { x.font = `600 ${fs}px Oswald`; fs -= 10; } while (x.measureText(num).width > 660); x.fillText(num, 540, 372 + fs + 20);
+  let y = 372 + fs + 90; if (t.unit) { x.font = "600 80px Oswald"; x.fillText(t.unit, 540, y + 20); y += 100; }
+  dash(y); y += 62; x.font = mono(34); x.textAlign = "left"; let line = ""; for (const w of t.share.split(" ")) { if (x.measureText(line + w).width > 690) { x.fillText(line, 195, y); y += 46; line = ""; } line += w + " "; } x.fillText(line, 195, y);
+  dash(y + 40); x.fillStyle = "#222"; for (let q = 195, k = 0; q < 885; k++) { const w = [4, 2, 6, 2, 3, 5][k % 6]; if (k % 2 === 0) x.fillRect(q, 1085, w, 70); q += w + 3; }
+  x.textAlign = "center"; x.font = mono(26); x.fillStyle = "#555"; x.fillText("transportenvironment.org · UK fuel price tracker", 540, 1196); x.restore();
+  cv.toBlob(bl => { const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = `TE_fuel_tracker_${t.k.replace(/\s+/g, "_").toLowerCase()}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); b.textContent = "Saved"; beep(1250); setTimeout(() => b.textContent = "Save as image", 1800); }); });
+
+/* the checkout: spend a year's saving from switching to a BEV */
+const ic = d => `<svg viewBox="0 0 48 48" fill="none" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  pint: '<path d="M15 8h18l-2 32H17z" fill="#ff8754" fill-opacity=".35"/><path d="M15.5 16h17"/>',
+  coffee: '<path d="M14 16h20l-2 24H16zM12 16h24M18 10h12"/><path d="M16 26h16"/>',
+  chips: '<path d="M12 20h24l-8 22h-8z"/><path d="M17 20v-9M22 20V8M27 20V10M32 20v-7"/>',
+  cinema: '<path d="M8 15h32v6a3 3 0 0 0 0 6v6H8v-6a3 3 0 0 0 0-6z"/><path d="M29 15v18" stroke-dasharray="3 4"/>',
+  deal: '<path d="M7 37 24 9l17 28z"/><path d="M13 30h22"/>',
+  choc: '<path d="M10 17h28v15H10zM17 17v15M24 17v15M31 17v15"/>',
+  roll: '<path d="M9 28c0-6 5-8 15-8s15 2 15 8-5 8-15 8-15-2-15-8z"/><path d="M18 22l-3 12M26 21l-3 14M34 23l-3 11"/>',
+  shop: '<path d="M8 12h5l4 20h18l4-14H15"/><circle cx="20" cy="38" r="2.5"/><circle cx="33" cy="38" r="2.5"/>',
+  tv: '<rect x="6" y="12" width="36" height="22" rx="3"/><path d="M18 40h12M24 34v6M17 6l7 6 7-6"/>',
+  stream: '<rect x="7" y="11" width="34" height="22" rx="3"/><path d="M21 17l8 5-8 5z" fill="#c2447a" stroke="#c2447a"/><path d="M16 39h16"/>',
+  shoe: '<path d="M6 33c0-4 2-6 6-6l5-9 9 9c6 1 16 2 16 8v2H6z"/><path d="M6 33h36M20 22l-3 3M24 26l-3 3"/>',
+  case: '<path d="M9 16h30v22H9zM19 16v-5h10v5M9 26h30"/>',
+  gig: '<path d="M18 34a4 4 0 1 1-4-4h4V13l16-4v19a4 4 0 1 1-4-4h4"/>',
+  pump: '<path d="M10 40V12a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v28M7 40h24M14 14h10v8H14zM28 20h4a3 3 0 0 1 3 3v9a3 3 0 0 0 6 0V18l-5-5"/>' };
+const ITEMS = D.shop.map(([nm, pr, icon]) => [nm, pr === "tank" ? 50 * P.now.petrol.pump / 100 : pr, ic(ICON[icon])]);
+const budget = saveYear; let qty = ITEMS.map(() => 0);
+const spent = () => qty.reduce((t, n, i) => t + n * ITEMS[i][1], 0);
+function till() { const left = budget - spent() + 1e-9, cheapest = Math.min(...ITEMS.map(i => i[1])), done = left < cheapest;
+  $("spLeft").textContent = "£" + f2(Math.max(0, left)); $("spLeft").classList.toggle("zero", done); $("spBar").style.width = Math.max(0, left / budget * 100) + "%";
+  ITEMS.forEach(([nm, pr], i) => { const c = $("shelf").children[i]; c.classList.toggle("has", qty[i] > 0); c.classList.toggle("no", pr > left && !qty[i]);
+    c.querySelector(".n").textContent = qty[i]; c.querySelector(".minus").disabled = !qty[i]; c.querySelector(".plus").disabled = pr > left; });
+  const got = qty.map((n, i) => [n, i]).filter(q => q[0]);
+  $("till").innerHTML = `<h3>T&amp;E SUPERMARKET</h3><p class="c">Budget: a year's fuel saving with a BEV</p><p class="c">£${f2(budget)}</p><hr><div class="items">` +
+    (got.length ? got.map(([n, i]) => `<div class="l"><span>${n > 1 ? n + " × " : ""}${ITEMS[i][0]}</span><b>£${f2(ITEMS[i][1] * n)}<button type="button" data-rm="${i}" aria-label="Remove one ${ITEMS[i][0]}">×</button></b></div>`).join("") : `<p class="empty">Your basket is empty.<br>Press + on anything you fancy.</p>`) +
+    `</div><hr><div class="l t"><span>SPENT</span><b>£${f2(spent())}</b></div><div class="l"><span>Left</span><b>£${f2(Math.max(0, left))}</b></div>` +
+    (done && got.length ? `<hr><p class="c">All spent. Or keep the petrol car and hand it over at the pump.</p>` : ""); }
+$("shelf").innerHTML = ITEMS.map(([nm, pr, svg], i) => `<div class="p2" data-i="${i}">${svg}<b>${nm}</b><span class="pr">£${f2(pr)}</span><div class="st"><button type="button" class="minus" aria-label="One fewer ${nm}">−</button><span class="n">0</span><button type="button" class="plus" aria-label="One more ${nm}">+</button></div></div>`).join("");
+$("shelf").addEventListener("click", ev => { const b = ev.target.closest("button"), c = ev.target.closest(".p2"); if (!c) return; const i = +c.dataset.i;
+  if (b && b.classList.contains("minus")) qty[i] = Math.max(0, qty[i] - 1);
+  else if (ITEMS[i][1] <= budget - spent() + 1e-9) qty[i]++; else { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
+  till(); });
+$("till").addEventListener("click", ev => { const b = ev.target.closest("[data-rm]"); if (b) { qty[+b.dataset.rm]--; till(); } });
+$("spClear").addEventListener("click", () => { qty = ITEMS.map(() => 0); till(); });
+$("spLucky").addEventListener("click", () => { qty = ITEMS.map(() => 0); for (let k = 0; k < 400; k++) { const can = ITEMS.map((it, i) => i).filter(i => ITEMS[i][1] <= budget - spent()); if (!can.length) break; qty[can[Math.floor(Math.random() * can.length)]]++; } till(); });
+$("spendH").innerHTML = `What would you do with <span class="grad">£${f0(budget)}</span>?`; till();
+$("spendSub").textContent = `That is what an average car saves on fuel in a year by switching from petrol to a BEV. Fill your basket with what you would rather spend it on.`;
+$("spNote").textContent = `Saving: average car, ${f0(MI)} miles a year, this week's petrol price, ${basisTxt}. Shop prices are typical UK prices (${D.shop_source}).`;
+
+/* your car: the receipt */
+const shapeOf = sg => /SUV|People/i.test(sg.label) ? "suv" : /City|Small|hatch/i.test(sg.label) ? "hatch" : "saloon";
+let segKey = (D.segments.find(x => /Family hatch/i.test(x.label)) || D.segments[2]).key, carFuelV = "petrol";
+function receipt() { const sg = D.segments.find(x => x.key === segKey), fl = sg[carFuelV] ? carFuelV : "petrol", f = sg[fl];
+  const sc = kmY / sg.km, bk = sg.bev.kwh_km * D.running_km_per_mile, pn = P.now[fl].pump, pt = P.then[fl].pump, L = +$("fillL").value, now = L * pn / 100, then = L * pt / 100;
+  $("fillLv").textContent = L; $("tkNow").style.height = $("tkThen").style.height = L / +$("fillL").max * 100 + "%"; $("tkNow").style.background = fl === "diesel" ? "#4d45ff" : "#ff8754";
+  $("tkNowV").textContent = "£" + f2(now); $("tkThenV").textContent = "£" + f2(then);
+  const line = (a, b, cls = "") => `<div class="l ${cls}"><span>${a}</span><b>${b}</b></div>`;
+  $("receipt").innerHTML = `<h3>T&amp;E FORECOURT</h3><p class="c">${sg.label.toUpperCase()} · ${fl.toUpperCase()} · ${D.tanks[sg.key]} L TANK</p><p class="c">Week of ${dmy(P.latest)}</p><hr>
+    ${line(`${L} L ${fl} @ ${f1(pn)}p`, "£" + f2(now))}${line("Same fill a year ago", "£" + f2(then))}${line("EXTRA PER FILL", "+£" + f2(now - then), "x")}<hr>
+    ${line("Extra since 2 March", "+£" + f0(f.gbp * sc), "x")}${line("A year of fuel now", "£" + f0(f.year_now * sc))}${line("Pence per mile", f1(f.ppm_now) + "p")}<hr>
+    ${line("Same car as a BEV,", "")}${line("a year of charging", "£" + f0(bevYear(bk)), "g")}${line("Pence per mile", f1(bevPpm(bk)) + "p", "g")}<hr>
+    ${line("BEV SAVES A YEAR", "£" + f0(f.year_now * sc - bevYear(bk)), "t g")}<div class="bc"></div><p class="c" style="margin-top:8px">THANK YOU FOR NOT IDLING</p>`; }
+$("seg").innerHTML = D.segments.map(sg => `<button type="button" data-v="${sg.key}" aria-pressed="${sg.key === segKey}">${carSvg("currentColor", 0, shapeOf(sg))}<b>${sg.label}</b><span>${sg.example}</span></button>`).join("");
+const setTank = () => { const t = D.tanks[segKey] || 50; $("fillL").max = t; $("fillL").value = t; $("fillMax").textContent = t; };
+pressed($("seg"), v => { segKey = v; setTank(); receipt(); }); setTank(); pressed($("carFuel"), v => { carFuelV = v; receipt(); }); $("fillL").addEventListener("input", receipt); receipt();
+$("carNote").textContent = `Each car drives ${f0(MI)} miles a year, with real-world fuel use by market segment (DESNZ 2026). ${basisTxt}. Tank sizes are typical for the example models. Example models illustrate each segment.`;
+
+/* your area */
+const A = D.areas.map(([code, name, country, cars, bevs]) => ({ code, name, country, cars, bevs, share: bevs / cars }));
+const GB = A.filter(a => a.country !== "Northern Ireland" && a.cars >= 10000).sort((a, b) => b.share - a.share);
+const ukCars = A.reduce((t, a) => t + a.cars, 0), ukBevs = A.reduce((t, a) => t + a.bevs, 0);
+let target = 1, picked = A.find(a => a.name === "Wigan") || A[0];
+const extra = a => Math.max(0, target - a.share) * a.cars * saveYear / 1e6, today = a => a.bevs * saveYear / 1e6;
+const ord = r => r + (["th", "st", "nd", "rd"][r % 100 > 10 && r % 100 < 14 ? 0 : r % 10 < 4 ? r % 10 : 0]);
+function lists() {
+  const row = a => `<div><div class="nm">${a.name}<span>${f1(a.share * 100)}%</span></div><div class="tr"><i class="t" style="width:${Math.max(a.share, target) * 100}%"></i><i class="n2" style="width:${a.share * 100}%"></i></div>
+    <div class="mny">${money(today(a))} a year saved today${a.share >= target ? ", already past " + f0(target * 100) + "%" : ` · <b>+${money(extra(a))}</b> at ${f0(target * 100)}%`}</div></div>`;
+  $("lgTop").innerHTML = GB.slice(0, 5).map(row).join(""); $("lgBot").innerHTML = GB.slice(-5).reverse().map(row).join("");
+  const a = picked, rank = GB.indexOf(a), ang = Math.PI * (1 - a.share), tx = Math.PI * (1 - target);
+  const arc = (from, to, col) => `<path d="M${150 + 115 * Math.cos(from)},${150 - 115 * Math.sin(from)}A115,115 0 0 1 ${150 + 115 * Math.cos(to)},${150 - 115 * Math.sin(to)}" fill="none" stroke="${col}" stroke-width="24" stroke-linecap="round"/>`;
+  $("gauge").innerHTML = `<svg viewBox="0 0 300 180" role="img" aria-label="${f1(a.share * 100)}% of cars are BEVs">${arc(Math.PI, 0, "#f4ebe3")}${target > a.share ? arc(Math.PI, tx, "#73d68a") : ""}${arc(Math.PI, Math.min(Math.PI - 0.02, ang), "#039961")}
+    <line x1="150" y1="150" x2="${150 + 96 * Math.cos(ang)}" y2="${150 - 96 * Math.sin(ang)}" stroke="#1c1c1c" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#1c1c1c"/>
+    <text x="26" y="176" font-size="14" font-weight="800" fill="#8a8282">E</text><text x="262" y="176" font-size="14" font-weight="800" fill="#039961">BEV</text></svg>`;
+  $("fc").innerHTML = `<h3>${a.name}</h3><p style="color:var(--ink-2);margin-top:8px"><b>${f1(a.share * 100)}%</b> of its ${f0(a.cars)} cars are BEVs${rank >= 0 ? `, ${ord(rank + 1)} of ${GB.length} in Great Britain` : ""}.</p>
+    <div class="stats"><div><b>${money(today(a))}</b>a year saved today by its BEVs</div><div><b>${a.share >= target ? "£0" : "+" + money(extra(a))}</b>more a year at ${f0(target * 100)}% BEVs</div><div><b>£${f0(saveYear)}</b>a year per car that switches</div></div>`; }
+pressed($("areaShare"), v => { target = v / 100; lists(); });
+$("areaList").innerHTML = A.map(a => `<option value="${a.name}">`).join("");
+const PC = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i; let pcT;
+$("areaSearch").addEventListener("input", ev => { const v = ev.target.value.trim(), a = A.find(x => x.name.toLowerCase() === v.toLowerCase());
+  $("pcMsg").textContent = ""; clearTimeout(pcT);
+  if (a) { picked = a; lists(); return; }
+  if (PC.test(v)) pcT = setTimeout(async () => { $("pcMsg").textContent = "Looking up " + v.toUpperCase() + "...";
+    try { const j = await (await fetch("https://api.postcodes.io/postcodes/" + encodeURIComponent(v.replace(/\s+/g, "")))).json();
+      const hit = j.status === 200 && (A.find(x => x.code === j.result.codes.admin_district) || A.find(x => x.name.toLowerCase() === (j.result.admin_district || "").toLowerCase()));
+      if (hit) { picked = hit; lists(); $("pcMsg").textContent = `${j.result.postcode} is in ${hit.name}.`; }
+      else $("pcMsg").textContent = j.status === 200 ? "No car data for that council area." : "Postcode not found. Try your council's name.";
+    } catch (err) { $("pcMsg").textContent = "Postcode lookup is not available here. Type your council's name."; } }, 500); });
+lists();
+$("areaLead").innerHTML = `A BEV costs <b>£${f0(saveYear)} a year less</b> to fuel than a petrol car at this week's prices. Today's ${f2(ukBevs / 1e6)} million BEVs already save UK drivers ${money(ukBevs * saveYear / 1e6)} a year. If every car switched: ${money(ukCars * saveYear / 1e6)}.`;
+$("areaNote").textContent = `All cars as DVLA registers them, end of June ${D.la_q.slice(0, 4)} (DfT VEH0105 and VEH0142). Company cars count where the leasing company is registered, so a few fleet hubs sit high on the list. Ranking: Great Britain, areas with 10,000+ cars. Every car drives ${f0(MI)} miles a year; every non-BEV is costed as petrol. Running costs at this week's prices, not a forecast.`;
+
+/* the bill */
+function bill(fuel) { const W = 1000, H = 360, m = { l: 58, r: 16, t: 14, b: 32 }, wk = D.weeks;
+  const val = w => fuel === "all" ? w.diesel.premium + w.petrol.premium : w[fuel].premium;
+  let c = 0, cd = 0; const pts = wk.map(w => { c += val(w); cd += fuel === "petrol" ? 0 : w.diesel.premium; return { c, cd, est: w.estimated }; });
+  const max = Math.max(...pts.map(q => q.c)) * 1.06, min = Math.min(0, ...pts.map(q => q.c));
+  const x = i => m.l + (W - m.l - m.r) * i / (wk.length - 1), y = v => m.t + (H - m.t - m.b) * (1 - (v - min) / (max - min));
+  const area = (k, col) => `<path d="M${x(0)},${y(0)}${pts.map((q, i) => `L${x(i)},${y(q[k])}`).join("")}L${x(pts.length - 1)},${y(0)}Z" fill="${col}"/>`;
+  const fe = pts.findIndex(q => q.est), xe = fe > 0 ? x(fe - .5) : W, stepv = max > 5000 ? 2000 : max > 2500 ? 1000 : 500; let grid = "";
+  for (let v = 0; v <= max; v += stepv) grid += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#d6cbc1"/><text x="${m.l - 8}" y="${y(v) + 5}" text-anchor="end" font-size="14" fill="#8a8282">£${v / 1000}bn</text>`;
+  let months = "", last = ""; wk.forEach((w, i) => { const mo = new Date(w.week).toLocaleDateString("en-GB", { month: "short" }); if (mo !== last && i > 0) months += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="14" fill="#8a8282">${mo}</text>`; last = mo; });
+  const top = fuel === "diesel" ? "#4d45ff" : "#ff8754";
+  $("chBill").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running total of extra fuel spending since 2 March"><defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#fff" opacity=".42"/></pattern>
+    <clipPath id="cl"><path d="M${x(0)},${y(0)}${pts.map((q, i) => `L${x(i)},${y(q.c)}`).join("")}L${x(pts.length - 1)},${y(0)}Z"/></clipPath></defs>${grid}${area("c", top)}${fuel === "all" ? area("cd", "#4d45ff") : ""}
+    <rect x="${xe}" y="${m.t}" width="${W - m.r - xe}" height="${H - m.t - m.b}" fill="url(#hat)" clip-path="url(#cl)"/><line x1="${xe}" x2="${xe}" y1="${m.t}" y2="${H - m.b}" stroke="#1c1c1c" stroke-dasharray="4 4"/>
+    <text x="${xe + 8}" y="${m.t + 15}" font-size="14" font-weight="800" fill="#1c1c1c">Estimated volumes from here</text>${months}</svg>`;
+  const t = T[fuel]; $("billBig").innerHTML = `${bn(t.total)}<small>of which ${bn(t.estimated)} (${f0(t.est_share * 100)}%) rests on estimated volumes · £${f1(t.per_day)}m a day</small>`;
+  $("billLegend").innerHTML = (fuel === "all" ? `<span><i style="background:#4d45ff"></i>Diesel ${bn(T.diesel.total)}</span><span><i style="background:#ff8754"></i>Petrol ${bn(T.petrol.total)}</span>` : "") + `<span><i style="background:repeating-linear-gradient(45deg,#bbb 0 3px,#eee 3px 6px)"></i>Hatched: estimated volumes (HMRC data ends June 2026)</span>`; }
+pressed($("billFuel"), bill); bill("all");
+$("billNote").textContent = `Extra spent each week against the same week a year earlier, adjusted for inflation. Volumes are measured to ${dmy(D.window.measured_to)} (HMRC); the ${D.window.est_weeks} weeks since are T&E's estimate.`;
+$("methodList").innerHTML = ["Pump prices: DESNZ weekly road fuel prices (Monday prices, UK average, including duty and VAT).",
+  "Extra cost: each week's price excluding tax, minus the same week a year earlier adjusted for inflation (ONS CPI), times the litres sold (HMRC Hydrocarbon Oils Bulletin; road share of diesel from DUKES).",
+  `HMRC volumes end in June 2026. Later weeks use T&E's estimate: 2025 volumes times the average March to June change. That is ${f0(T.all.est_share * 100)}% of the total.`,
+  "Per car: DESNZ 2026 greenhouse gas conversion factors (real-world fuel use by market segment), 7,000 miles a year. BEV: 80% of charging at home on an overnight rate of 10p per kWh (4 miles per kWh for the average car), 20% on public slow and fast chargers (Zapmap price index).",
+  "Council areas: DfT VEH0105 and VEH0142, licensed cars at the end of June 2026."].map(t => `<li>${t}</li>`).join("");
+
+/* explore the data */
+const save = (name, blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); beep(1250); };
+const csv = rows => new Blob(["\ufeff" + rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${String(c).replace(/"/g, '""')}"` : c).join(",")).join("\r\n")], { type: "text/csv" });
+const cum = a => { let t = 0; return a.map(v => t += v); }, wkD = D.weeks.map(w => w.week);
+const MS = {
+  pump: { unit: "p", name: "Pump price, pence per litre", dates: S.dates, s: [["Diesel", "#4d45ff", S.diesel], ["Petrol", "#ff8754", S.petrol]] },
+  weekly: { unit: "£m", name: "Extra spent each week, £ million", dates: wkD, s: [["Diesel", "#4d45ff", D.weeks.map(w => w.diesel.premium)], ["Petrol", "#ff8754", D.weeks.map(w => w.petrol.premium)]] },
+  total: { unit: "£m", name: "Extra spent since 2 March 2026, running total, £ million", dates: wkD, s: [["Diesel", "#4d45ff", cum(D.weeks.map(w => w.diesel.premium))], ["Petrol", "#ff8754", cum(D.weeks.map(w => w.petrol.premium))]] },
+  mile: { unit: "p", name: "Fuel or electricity cost per mile, average car, pence", dates: D.ppm_series.dates, s: [["Diesel", "#4d45ff", D.ppm_series.diesel], ["Petrol", "#ff8754", D.ppm_series.petrol], ["BEV charged at home", "#039961", D.ppm_series.bev_home]] } };
+let exM = "pump";
+function ex(resetRange) { const M = MS[exM], n = M.dates.length, F = $("exFrom"), To = $("exTo");
+  if (resetRange) { F.max = To.max = n - 1; F.value = 0; To.value = n - 1; }
+  let a = Math.min(+F.value, +To.value - 1), b = Math.max(+To.value, a + 1); a = Math.max(0, a);
+  const short = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const fv = v => M.unit === "p" ? f1(v) + "p" : "£" + f0(v) + "m";
+  $("exFromL").textContent = short(M.dates[a]); $("exToL").textContent = short(M.dates[b]);
+  const W = 1000, H = 440, m = { l: 62, r: 132, t: 16, b: 54 }, vals = M.s.flatMap(q => q[2].slice(a, b + 1)), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * .08 || 1, lo = lo0 < 0 || M.unit === "£m" ? Math.min(0, lo0 - pad) : lo0 - pad, hi = hi0 + pad;
+  const x = i => m.l + (W - m.l - m.r) * (i - a) / (b - a), y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  const stepv = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(q => (hi - lo) / q <= 6); let g = "";
+  for (let v = Math.ceil(lo / stepv) * stepv; v <= hi; v += stepv) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e7ddd4"/><text x="${m.l - 8}" y="${y(v) + 5}" text-anchor="end" font-size="14" fill="#8a8282">${M.unit === "p" ? v + "p" : "£" + f0(v) + "m"}</text>`;
+  let tx = "", last = ""; const byMonth = b - a < 80; for (let i = a; i <= b; i++) { const d = M.dates[i], key = byMonth ? d.slice(0, 7) : d.slice(0, 4); if (key !== last && i > a) tx += `<text x="${x(i)}" y="${H - 30}" text-anchor="middle" font-size="14" fill="#8a8282">${byMonth ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { month: "short", year: "2-digit" }) : key}</text>`; last = key; }
+  /* labels at the end of each line, nudged apart */
+  const ends = M.s.map(([nm, col, arr]) => ({ nm, col, v: arr[b], y: y(arr[b]) })).sort((p1, p2) => p1.y - p2.y);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 40) ends[k].y = ends[k - 1].y + 40;
+  $("chEx").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Figtree, Arial, sans-serif" role="img" aria-label="${M.name}"><rect width="${W}" height="${H}" fill="#fff"/>${g}${tx}<text x="${m.l}" y="${H - 6}" font-size="13" font-weight="600" fill="#8a8282">Source: T&amp;E UK fuel price tracker</text>` +
+    M.s.map(([nm, col, arr]) => `<path d="M${arr.slice(a, b + 1).map((v, k) => `${x(a + k).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(b)}" cy="${y(arr[b])}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/>`).join("") +
+    ends.map(q => `<text x="${x(b) + 12}" y="${q.y - 2}" font-size="19" font-weight="800" fill="${q.col}">${fv(q.v)}</text><text x="${x(b) + 12}" y="${q.y + 15}" font-size="13" font-weight="600" fill="${q.col}">${q.nm.replace(" charged at home", ", home")}</text>`).join("") +
+    `<g id="exHov" visibility="hidden"><line id="exL" y1="${m.t}" y2="${H - m.b}" stroke="#1c1c1c"/>${M.s.map((q, k) => `<circle class="exD" r="6" fill="${q[1]}" stroke="#fff" stroke-width="2"/>`).join("")}<rect id="exB" y="${m.t}" width="230" height="${34 + 20 * M.s.length}" rx="8" fill="#1c1c1c"/><text id="exT" font-size="14" fill="#fff"></text></g></svg>`;
+  const svg = $("chEx").firstChild, hov = svg.querySelector("#exHov"), dots = [...svg.querySelectorAll(".exD")];
+  svg.addEventListener("pointermove", ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W, i = Math.max(a, Math.min(b, Math.round(a + (px - m.l) / (W - m.l - m.r) * (b - a)))), X = x(i), bx = X > W - m.r - 250 ? X - 242 : X + 12;
+    hov.setAttribute("visibility", "visible"); svg.querySelector("#exL").setAttribute("x1", X); svg.querySelector("#exL").setAttribute("x2", X);
+    dots.forEach((d, k) => { d.setAttribute("cx", X); d.setAttribute("cy", y(M.s[k][2][i])); }); svg.querySelector("#exB").setAttribute("x", bx);
+    svg.querySelector("#exT").innerHTML = `<tspan x="${bx + 12}" y="${m.t + 22}" font-weight="800">Week of ${short(M.dates[i])}</tspan>` + M.s.map((q, k) => `<tspan x="${bx + 12}" y="${m.t + 44 + 20 * k}">${q[0]}: ${fv(q[2][i])}</tspan>`).join(""); });
+  svg.addEventListener("pointerleave", () => hov.setAttribute("visibility", "hidden"));
+  $("exLeg").innerHTML = `<b style="color:var(--ink)">${M.name}</b><span>Move over the chart to read any week.</span>`;
+  ex.cur = { M, a, b }; }
+pressed($("exM"), v => { exM = v; ex(true); }); $("exFrom").addEventListener("input", () => ex()); $("exTo").addEventListener("input", () => ex()); ex(true);
+$("exCsv").addEventListener("click", () => { const { M, a, b } = ex.cur; save(`TE_fuel_tracker_${exM}.csv`, csv([["Week beginning", ...M.s.map(q => q[0] + " (" + M.unit + ")")], ...M.dates.slice(a, b + 1).map((d, k) => [d, ...M.s.map(q => (+q[2][a + k]).toFixed(2))]), [], ["Source: T&E UK fuel price tracker (DESNZ, HMRC, ONS, Ofgem). " + M.name]])); });
+$("exPng").addEventListener("click", () => { $("chEx").querySelector("#exHov").setAttribute("visibility", "hidden"); const svg = $("chEx").innerHTML, img = new Image(); img.onload = () => { const cv = document.createElement("canvas"); cv.width = 2000; cv.height = 900; const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, 2000, 900); c.drawImage(img, 0, 60, 2000, 800);
+    c.fillStyle = "#1c1c1c"; c.font = "800 34px Figtree, Arial"; c.fillText(ex.cur.M.name, 40, 46); c.font = "500 24px Figtree, Arial"; c.fillStyle = "#8a8282"; c.fillText("Source: T&E UK fuel price tracker", 40, 888); cv.toBlob(bl => save(`TE_fuel_tracker_${exM}.png`, bl)); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+
+/* council table */
+const COLS = [["Council area", a => a.name], ["Cars", a => a.cars], ["BEVs", a => a.bevs], ["BEV share", a => a.share], ["Saved today, a year", a => today(a) ], ["More if all switched, a year", a => (1 - a.share) * a.cars * saveYear / 1e6]];
+let tbSort = 3, tbAsc = false, tbAll = false;
+function tb() { const q = $("tbQ").value.trim().toLowerCase(), all = [...A].sort((p1, p2) => { const v1 = COLS[tbSort][1](p1), v2 = COLS[tbSort][1](p2); return (v1 > v2 ? 1 : v1 < v2 ? -1 : 0) * (tbAsc ? 1 : -1); });
+  const rows = all.map((a, k) => [a, k + 1]).filter(([a]) => !q || a.name.toLowerCase().includes(q)), mx = Math.max(...A.map(a => a.share));
+  const cell = [(a, k) => `<span class="rk">${k}</span>${a.name}`, a => f0(a.cars), a => f0(a.bevs), a => `<span class="sb"><i style="width:${a.share / mx * 100}%"></i></span>${f1(a.share * 100)}%`, a => `<b>£${f1(today(a))}m</b>`, a => `<b>£${f1((1 - a.share) * a.cars * saveYear / 1e6)}m</b>`];
+  $("tb").innerHTML = `<thead><tr>${COLS.map((c, i) => `<th data-i="${i}" ${i === tbSort ? `aria-sort="${tbAsc ? "ascending" : "descending"}"` : ""}>${c[0]}</th>`).join("")}</tr></thead><tbody>` +
+    rows.slice(0, tbAll || q ? 999 : 10).map(([a, k]) => `<tr>${cell.map(fn => `<td>${fn(a, k)}</td>`).join("")}</tr>`).join("") + `</tbody>`;
+  $("tbAll").textContent = tbAll ? "Show top 10" : `Show all ${A.length}`; }
+$("tb").addEventListener("click", ev => { const th = ev.target.closest("th"); if (!th) return; const i = +th.dataset.i; tbAsc = i === tbSort ? !tbAsc : i === 0; tbSort = i; tb(); });
+$("tbQ").addEventListener("input", tb); $("tbAll").addEventListener("click", () => { tbAll = !tbAll; tb(); }); tb();
+$("tbCsv").addEventListener("click", () => save("TE_fuel_tracker_council_areas.csv", csv([["ONS code", "Council area", "Country", "Cars", "BEVs", "BEV share (%)", "Saved today (£m a year)", "More if all switched (£m a year)"], ...A.map(a => [a.code, a.name, a.country, a.cars, a.bevs, (a.share * 100).toFixed(2), today(a).toFixed(2), ((1 - a.share) * a.cars * saveYear / 1e6).toFixed(2)]), [], [`Source: T&E UK fuel price tracker. DfT VEH0105 and VEH0142, ${D.la_q}. £${f0(saveYear)} a year saved per car at ${f0(MI)} miles, week of ${dmy(P.latest)}.`]])));
+
+/* the embeddable widget: the tracker on its own, or with one council's line */
+$("wgLa").innerHTML = `<option value="">Tracker only</option>` + [...A].sort((p1, p2) => p1.name.localeCompare(p2.name)).map(a => `<option value="${a.code}">${a.name}</option>`).join("");
+const wg = () => { const code = $("wgLa").value, h = code ? 430 : 340; $("wgFrame").style.height = h + "px"; $("wgFrame").src = location.pathname + "?widget=" + code;
+  $("wgCode").value = `<iframe src="${D.public_url}?widget=${code}" title="T&E UK fuel price tracker" style="width:100%;max-width:600px;height:${h}px;border:0;border-radius:16px" loading="lazy"></iframe>`; };
+$("wgLa").addEventListener("change", wg); wg();
+$("wgCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("wgCode").value); } catch (e) { $("wgCode").select(); document.execCommand("copy"); } $("wgCopy").textContent = "Copied"; beep(1250); setTimeout(() => $("wgCopy").textContent = "Copy embed code", 1600); });
+$("footP").innerHTML = `Updated every Tuesday with the government's weekly fuel prices. Last update: week of ${dmy(P.latest)}.<br>Figures for an average car assume ${f0(MI)} miles a year.`;
+
+/* header dots */
+const secs = [...document.querySelectorAll("section[id]")];
+$("dots").innerHTML = secs.map(x => `<a href="#${x.id}" aria-label="${x.id}"></a>`).join("");
+const dots = [...document.querySelectorAll(".dots a")];
+const dio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) dots.forEach((d, i) => d.classList.toggle("on", secs[i] === en.target)); }), { rootMargin: "-50% 0px -50% 0px" });
+secs.forEach(s => dio.observe(s));
+}
+/* widget (?widget=COUNCILCODE) and link-preview card (?card=1) */
+function small(kind) { const f0 = x => Math.round(x).toLocaleString("en-GB"), f1 = x => x.toFixed(1), T = D.totals, P = D.prices;
+  const wk = new Date(P.latest + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const brand = `<span class="brand"><span class="stripes"><i></i><i></i><i></i></span><span class="te grad">T&amp;E</span><span class="uk">UK</span></span>`;
+  document.body.className = kind;
+  if (kind === "card") { document.body.innerHTML = `<div class="cd"><p class="eyebrow">UK fuel price tracker · week of ${wk}</p><h1>Since the oil shock, UK drivers have paid an extra</h1>
+    <div class="n">£${(T.all.total / 1000).toFixed(2)}<span>bn</span></div><div class="b"><span>Unleaded ${f1(P.now.petrol.pump)}p · Diesel ${f1(P.now.diesel.pump)}p a litre</span>${brand}</div></div>`; return; }
+  const MI = 7000, km = MI * 1.609344, BB = D.bev_basis, kwhMi = D.running.kwh_km * D.running_km_per_mile, save = D.running.l100.petrol * km / 100 * P.now.petrol.pump / 100 - MI * (BB.home_share * BB.night_rate / BB.mi_per_kwh + (1 - BB.home_share) * D.ppm.public.slow_fast * kwhMi) / 100;
+  const a = D.areas.find(x => x[0] === MODE.get("widget")), perSec = T.all.per_day * 1e6 / 86400, t0 = Date.now();
+  document.body.innerHTML = `<div class="wg"><p class="eyebrow">UK fuel price tracker</p><div class="n"><span id="wn"></span><small>extra spent on road fuel since the oil shock began on 2 March 2026</small></div>
+    <div class="pp"><div>Unleaded<b>${f1(P.now.petrol.pump)}p</b></div><div>Diesel<b>${f1(P.now.diesel.pump)}p</b></div><div style="font-weight:500;align-self:end">week of ${wk}</div></div>
+    ${a ? `<div class="la"><b>${a[1]}:</b> ${(a[4] / a[3] * 100).toFixed(1)}% of cars are BEVs. If every car switched, drivers there would save <b>£${f0((a[3] - a[4]) * save / 1e6)}m a year</b>.</div>` : ""}
+    <div class="by">Transport &amp; Environment UK · <a href="${location.pathname}" target="_blank" rel="noopener">See the full tracker</a></div></div>`;
+  const tick = () => document.getElementById("wn").textContent = "£" + f0(T.all.total * 1e6 + perSec * (Date.now() - t0) / 1000); tick(); setInterval(tick, 1000); }
+if (MODE.has("card")) small("card"); else if (MODE.has("widget")) small("widget"); else main();
+</script>
+</body>
+</html>

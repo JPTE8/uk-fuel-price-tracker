@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UK fuel price tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,900&family=Oswald:wght@500;600&display=swap">
+<style>
+/* T&E UK visual language, as in the Fleet Transition Monitor: warm paper, ink type, electric indigo,
+   berry / orange / burgundy as brand colours, road-sign section labels, pill toggles. Light only, by design.
+   Signature object: a forecourt price sign (UK pumps: green = unleaded, black = diesel). Figtree stands in for Effra. */
+:root {
+  color-scheme: light;
+  --paper: #fbf5f0; --paper-2: #f4ebe3; --white: #ffffff; --ink: #1c1c1c; --ink-2: #4b4646; --muted: #8a8282;
+  --line: #e7ddd4; --line-2: #d6cbc1; --indigo: #4d45ff; --indigo-deep: #2b23b8; --indigo-soft: #e9e7ff;
+  --berry: #c2447a; --orange: #ff8754; --burgundy: #59152c; --burgundy-2: #6e1d39; --pump-green: #039961;
+  --diesel: #4d45ff; --petrol: #ff8754; --duty: #b4d8f4; --vat: #75a1f4; --van: #c2447a; --good: #039961; --bev: #039961; --bev-2: #73d68a;
+  --font: "Figtree", "Effra", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sign-font: "Oswald", "Arial Narrow", sans-serif;
+  --radius: 14px; --max: 1240px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--font); font-variant-numeric: tabular-nums; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--white); }
+a { color: var(--indigo); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; letter-spacing: -0.02em; line-height: 1.05; font-weight: 800; }
+p { margin: 0; }
+.container { max-width: var(--max); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* header */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.bar .in { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); flex: none; }
+.stripes { display: grid; gap: 3px; margin-right: 4px; }
+.stripes i { display: block; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--berry), var(--orange)); }
+.stripes i:nth-child(1), .stripes i:nth-child(3) { width: 12px; } .stripes i:nth-child(2) { width: 16px; }
+.te { font-weight: 900; font-style: italic; font-size: 24px; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--berry), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.uk { font-weight: 800; font-size: 14px; color: var(--burgundy); margin-left: 2px; }
+.tool { font-weight: 700; font-size: 15px; padding-left: 14px; margin-left: 10px; border-left: 1px solid var(--line-2); }
+.bar nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.bar nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+.bar nav a:hover { background: var(--indigo-soft); color: var(--indigo-deep); }
+.preview { font-size: 12px; font-weight: 700; color: var(--berry); background: #f8e1eb; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 1080px) { .tool { display: none; } }
+@media (max-width: 760px) { .bar nav { display: none; } .preview { margin-left: auto; } }
+
+/* road-sign section labels */
+.kicker { --sign: var(--berry); --sign-ink: #fff; display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-size: 13.5px; font-weight: 800; letter-spacing: .02em; color: var(--sign-ink); background: var(--sign); padding: 7px 13px 7px 12px; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 3.5px var(--sign-ink); }
+.kicker::after { content: ""; width: 14px; height: 10px; flex: none; background: var(--sign-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 4h9V0l5 5-5 5V6H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 4h9V0l5 5-5 5V6H0z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.kicker.local { --sign: #fff; --sign-ink: var(--ink); }
+.kicker.motorway { --sign: #1d5aa6; --sign-ink: #fff; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 62ch; }
+.key { font-weight: 700; padding: 1px 7px; border-radius: 6px; white-space: nowrap; }
+.key-indigo { background: var(--indigo-soft); color: var(--indigo-deep); }
+.key-orange { background: #ffe6da; color: #a8411a; }
+.key-berry { background: #f8e1eb; color: #8e2554; }
+
+/* pills */
+.pills { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: var(--white); border-radius: 999px; box-shadow: 0 1px 0 var(--line), 0 6px 20px rgba(89,21,44,.06); }
+.pill { font: 600 14.5px/1 var(--font); border: 0; background: transparent; color: var(--ink-2); padding: 10px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; white-space: nowrap; }
+.pill:hover { background: var(--indigo-soft); color: var(--indigo-deep); }
+.pill[aria-pressed="true"] { background: var(--indigo); color: var(--white); }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 13.5px/1 var(--font); border: 1.5px solid var(--indigo); color: var(--indigo); background: transparent; padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--indigo); color: var(--white); }
+
+/* hero */
+.hero { background: radial-gradient(1100px 600px at 0% 0%, #f8e7ea 0%, rgba(248,231,234,0) 60%), var(--paper); padding-block: 48px 56px; }
+.hero .grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+@media (max-width: 980px) { .hero .grid { grid-template-columns: 1fr; gap: 36px; } }
+.hero h1 { font-size: clamp(42px, 5.6vw, 76px); margin: 22px 0 22px; line-height: 1.0; }
+.hero .lead { margin-bottom: 30px; }
+.hero .rule { border-top: 2px solid var(--ink); padding-top: 22px; }
+.hero .rule .l { font-size: 17px; color: var(--ink-2); margin-bottom: 12px; }
+.hero .after { font-size: 17px; color: var(--ink-2); margin-top: 14px; max-width: 46ch; }
+
+/* forecourt price sign */
+.sign { display: inline-grid; gap: 8px; background: var(--ink); border-radius: 12px; padding: 14px 16px; box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px #fff, 0 10px 30px rgba(28,28,28,.18); min-width: min(100%, 340px); }
+.sign .row { display: grid; grid-template-columns: 112px auto; align-items: center; gap: 14px; }
+.sign .grade { font: 700 13.5px/1 var(--font); letter-spacing: .04em; text-transform: uppercase; color: #fff; padding: 9px 10px; border-radius: 6px; text-align: center; }
+.sign .grade.unl { background: var(--pump-green); }
+.sign .grade.dsl { background: #000; box-shadow: inset 0 0 0 1.5px #fff; }
+.sign .px { font: 600 clamp(46px, 5vw, 60px)/1 var(--sign-font); color: #fff; letter-spacing: .04em; display: flex; align-items: baseline; gap: 4px; }
+.sign .px small { font-size: .38em; letter-spacing: 0; color: #d8d2cd; }
+.sign .cap { font-size: 12px; color: #b9b1ab; padding-top: 2px; border-top: 1px solid #3a3636; }
+
+/* hero chart card */
+.card { background: var(--white); border-radius: var(--radius); box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(89,21,44,.06); padding: 24px; min-width: 0; }
+@media (max-width: 560px) { .card { padding: 18px 14px; } }
+.card h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.card .sub { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+.card .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 18px; }
+.big-num { font-size: clamp(44px, 5vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--indigo); }
+.big-num small { font-size: .4em; font-weight: 700; color: var(--ink-2); letter-spacing: 0; margin-left: 4px; }
+.hero .chart-lab { font-size: 15px; color: var(--ink-2); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-2); margin: 14px 0 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend i.sq { border-radius: 3px; width: 13px; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font: 500 12px var(--font); fill: var(--muted); }
+.chart .gl { stroke: var(--line); }
+.chart .base { stroke: var(--line-2); }
+.note { font-size: 13.5px; color: var(--muted); margin-top: 12px; line-height: 1.5; max-width: 90ch; }
+.tip { position: absolute; pointer-events: none; z-index: 20; background: var(--ink); color: var(--white); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,.18); min-width: 160px; white-space: nowrap; }
+.tip strong { font-weight: 700; display: block; margin-bottom: 3px; }
+.tip .row { display: flex; justify-content: space-between; gap: 16px; }
+.tip .row span:first-child { color: #c9c3c3; }
+.tip .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+
+/* facts strip */
+.facts { background: #29262a; color: #fff; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.facts .in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact { padding: 34px 26px 30px; border-left: 1px solid #47424a; min-width: 0; }
+.fact:first-child { border-left: 0; padding-left: 0; }
+.fact .n { font-size: clamp(38px, 4vw, 56px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.fact .t { font-size: 16px; color: #e4dede; margin-top: 12px; line-height: 1.45; }
+.fact .s { font-size: 12.5px; color: #9b9399; margin-top: 12px; font-weight: 600; }
+.fact .est { color: #ffc2a6; font-weight: 700; }
+@media (max-width: 900px) { .facts .in { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact:nth-child(3) { border-left: 0; padding-left: 0; } .fact:nth-child(n+3) { border-top: 1px solid #47424a; } }
+@media (max-width: 480px) { .facts .in { grid-template-columns: 1fr; } .fact { border-left: 0; padding-left: 0; } .fact + .fact { border-top: 1px solid #47424a; } }
+
+/* sections */
+section.band { padding-block: 72px; }
+section.band.white { background: var(--white); }
+section.band.paper { background: var(--paper); }
+section.band h2 { font-size: clamp(34px, 4.2vw, 54px); margin: 18px 0 16px; max-width: 20ch; }
+section.band .lead { margin-bottom: 30px; }
+.stack { display: grid; gap: 20px; }
+.two { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+.warm { background: var(--paper); border-radius: var(--radius); padding: 18px 22px; font-size: 15.5px; color: var(--ink-2); line-height: 1.55; }
+.warm strong { color: var(--ink); }
+section.band.white .warm { background: var(--paper); }
+section.band.paper .card .warm { background: var(--paper); }
+
+/* tables */
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: right; padding: 13px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 13px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line-2); }
+td.ex { color: var(--muted); text-align: left; font-size: 13.5px; }
+.barcell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+.barcell .track { flex: 1; height: 10px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+.barcell .fill { height: 100%; border-radius: 999px; }
+.barcell b { min-width: 74px; text-align: right; }
+@media (max-width: 560px) { #mileTbl .track { display: none; } #mileTbl .barcell { min-width: 0; } #mileTbl .barcell b { min-width: 0; } #mileTbl td:first-child { white-space: normal; } #mileTbl th, #mileTbl td { padding: 11px 6px; } }
+
+/* burgundy feature */
+section.feature { background: radial-gradient(900px 500px at 100% 0%, #7d2747 0%, rgba(125,39,71,0) 60%), var(--burgundy); color: #fff; padding-block: 76px; }
+section.feature h2 { font-size: clamp(34px, 4.2vw, 54px); margin: 18px 0 16px; max-width: 22ch; color: #fff; }
+section.feature .lead { color: #ead9df; margin-bottom: 34px; }
+section.feature .lead b { color: #fff; }
+.stats3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 34px; }
+.stats3 > div { border-top: 2px solid rgba(255,255,255,.28); padding-top: 18px; min-width: 0; }
+.stats3 > div.hl { border-top-color: #b4d8f4; }
+.stats3 .n { font-size: clamp(44px, 5.4vw, 76px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.stats3 .hl .n { color: #b4d8f4; }
+.stats3 .t { font-size: 16px; color: #ead9df; margin-top: 12px; }
+@media (max-width: 760px) { .stats3 { grid-template-columns: 1fr; } }
+section.feature .card { color: var(--ink); }
+
+/* method */
+.method { display: grid; gap: 10px 44px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); font-size: 15.5px; color: var(--ink-2); }
+.method h4 { font-size: 16px; color: var(--ink); margin: 0 0 6px; letter-spacing: -0.01em; line-height: 1.3; }
+.method p, .method ul { margin: 0 0 18px; }
+.method ul { padding-left: 18px; }
+footer { background: var(--ink); color: #d8d2cd; font-size: 14px; padding-block: 28px 34px; }
+footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+footer .te { font-size: 20px; }
+
+/* icons */
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+
+/* equivalents tiles (cost) */
+.eq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .eq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.eq > div { background: var(--paper); border-radius: var(--radius); padding: 18px 18px 16px; display: grid; gap: 6px; min-width: 0; }
+.eq .ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--indigo-soft); color: var(--indigo-deep); }
+.eq .ico .ic { width: 22px; height: 22px; }
+.eq .n { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-top: 6px; }
+.eq .t { font-size: 14.5px; color: var(--ink-2); line-height: 1.4; }
+
+/* fuel sections */
+.fuel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.grade-badge { display: inline-flex; align-items: center; gap: 8px; font: 800 14px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; color: #fff; padding: 10px 14px; border-radius: 8px; }
+.grade-badge.dsl { background: #000; box-shadow: inset 0 0 0 2px #000, inset 0 0 0 3.5px #fff; }
+.grade-badge.unl { background: var(--pump-green); box-shadow: inset 0 0 0 2px var(--pump-green), inset 0 0 0 3.5px #fff; }
+.fuel-tag { font-size: 14.5px; color: var(--muted); font-weight: 600; }
+.fuel-sec h2 { margin-top: 20px; }
+.minis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+@media (max-width: 1100px) { .minis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mini { background: var(--white); border-radius: var(--radius); padding: 16px 18px; box-shadow: 0 0 0 1px var(--line); display: grid; gap: 4px; min-width: 0; }
+section.band.white .mini { background: var(--paper); box-shadow: none; }
+.mini .h { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.mini .h .ic { width: 18px; height: 18px; color: var(--fc, var(--indigo)); }
+.mini .n { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.mini .t { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
+.mini .est { color: #a8411a; font-weight: 700; }
+#diesel { --fc: var(--diesel); }
+#petrol { --fc: #d4602e; }
+
+/* car type picker */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; margin-bottom: 22px; }
+.tile { --hub: #7d2747; font: inherit; text-align: left; cursor: pointer; border: 0; border-radius: 12px; padding: 12px 12px 12px; background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); display: grid; gap: 4px; transition: background .2s, box-shadow .2s; min-width: 0; }
+.tile:hover { background: rgba(255,255,255,.16); }
+.tile[aria-pressed="true"] { --hub: #fff; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px #b4d8f4; }
+.tile svg { width: 64px; height: 32px; color: #f0dccd; }
+.tile[aria-pressed="true"] svg { color: var(--burgundy); }
+.tile b { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.tile small { font-size: 12px; opacity: .72; line-height: 1.3; }
+.seg-card { padding: 28px; }
+@media (max-width: 560px) { .seg-card { padding: 20px 14px; } }
+.seg-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.seg-top svg { width: 112px; height: 56px; color: var(--burgundy); --hub: #fff; flex: none; }
+.seg-top h3 { font-size: clamp(22px, 2.4vw, 28px); }
+.seg-top .sub { margin-top: 4px; }
+.seg-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+@media (max-width: 760px) { .seg-stats { grid-template-columns: 1fr; } }
+.seg-stats > div { border-top: 3px solid var(--sc, var(--petrol)); padding-top: 12px; min-width: 0; }
+.seg-stats .n { font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.seg-stats .t { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.45; }
+.seg-bev { margin-top: 20px; display: flex; gap: 14px; align-items: flex-start; background: #e6f5ec; border-radius: 12px; padding: 16px 18px; font-size: 15.5px; color: var(--ink-2); line-height: 1.5; }
+.seg-bev .ic { width: 26px; height: 26px; color: var(--bev); margin-top: 1px; }
+.seg-bev b { color: var(--ink); }
+
+.vt { display: inline-flex; align-items: center; gap: 10px; }
+@media (max-width: 560px) {
+  #fillTblD th:nth-child(n+6), #fillTblD td:nth-child(n+6), #fillTblP th:nth-child(n+6), #fillTblP td:nth-child(n+6),
+  #fillTblD th:nth-child(2), #fillTblD td:nth-child(2), #fillTblP th:nth-child(2), #fillTblP td:nth-child(2) { display: none; }
+  #fillTblD .track, #fillTblP .track, #fillTblD .vic, #fillTblP .vic { display: none; }
+  #fillTblD .barcell, #fillTblP .barcell, #fillTblD .barcell b, #fillTblP .barcell b { min-width: 0; }
+  #fillTblD th, #fillTblD td, #fillTblP th, #fillTblP td { padding: 11px 6px; }
+}
+.vic { width: 40px; height: 20px; color: var(--ink-2); --hub: #fff; flex: none; }
+
+/* your area */
+.ar-ctl { display: grid; gap: 10px; }
+.ar-lab { font-weight: 700; font-size: 15px; }
+.ar-lab b { color: var(--indigo); font-size: 20px; }
+#arSlider { width: 100%; accent-color: var(--indigo); }
+.ar-tot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.ar-tot > div, .ar-num { border-top: 3px solid var(--indigo); padding-top: 10px; display: grid; gap: 4px; min-width: 0; }
+.ar-tot .n { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.ar-tot .t, .ar-num .t { font-size: 14.5px; color: var(--ink-2); }
+.ar-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .ar-grid, .ar-tot { grid-template-columns: 1fr; } }
+.ar-mapbox { max-width: 460px; width: 100%; justify-self: center; position: relative; }
+.ar-mapbox path:hover { opacity: .8; cursor: pointer; }
+.ar-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+.ar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ar-legend i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.ar-legend .cap { color: var(--muted); }
+#arSearch { width: 100%; font: 500 15px var(--font); padding: 10px 12px; border: 1.5px solid var(--line-2); border-radius: 10px; margin: 6px 0 14px; background: var(--white); color: var(--ink); }
+.ar-card { background: var(--paper); border-radius: 12px; padding: 16px 18px; display: grid; gap: 12px; }
+.ar-num .n { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- vehicle silhouettes, 64 x 32, filled with currentColor; hubs use --hub -->
+  <symbol id="v-city" viewBox="0 0 64 32"><path fill="currentColor" d="M11 25V17q0-3.2 3.2-4L20 7.6Q22 6 25.5 6H38q4 0 6 3l4 5q6 .8 6 5V25Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M21.5 9.2H30v4.5H17.8zM32 9.2h5.5q2.2 0 3.3 1.7l1.9 2.8H32z"/><circle fill="currentColor" cx="19" cy="25" r="5"/><circle fill="currentColor" cx="46" cy="25" r="5"/><circle fill="var(--hub,#fff)" cx="19" cy="25" r="1.9"/><circle fill="var(--hub,#fff)" cx="46" cy="25" r="1.9"/></symbol>
+  <symbol id="v-hatch" viewBox="0 0 64 32"><path fill="currentColor" d="M6 25v-7.5q0-4 4-4.8L20 7.2Q22 6 26 6h14q4 0 6.8 3l5 4.2 4 .8q3 .6 3 3.8V25Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M22 9.2h9.5v4.6H15zM33.5 9.2H40q2.6 0 4.3 1.8l2.7 2.8H33.5z"/><circle fill="currentColor" cx="16" cy="25" r="5"/><circle fill="currentColor" cx="48" cy="25" r="5"/><circle fill="var(--hub,#fff)" cx="16" cy="25" r="1.9"/><circle fill="var(--hub,#fff)" cx="48" cy="25" r="1.9"/></symbol>
+  <symbol id="v-saloon" viewBox="0 0 64 32"><path fill="currentColor" d="M4 25v-6.5q0-3.4 4-4L18 13l6-5.5Q26 6 30 6h9q3 0 5 2l5 5 8 1q3 .5 3 3.5V25Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M26 9h7.5v4.3H21.3zM35.5 9H39q2 0 3.3 1.3l3 3H35.5z"/><circle fill="currentColor" cx="15" cy="25" r="5"/><circle fill="currentColor" cx="50" cy="25" r="5"/><circle fill="var(--hub,#fff)" cx="15" cy="25" r="1.9"/><circle fill="var(--hub,#fff)" cx="50" cy="25" r="1.9"/></symbol>
+  <symbol id="v-sports" viewBox="0 0 64 32"><path fill="currentColor" d="M3 25v-5.5q0-3 4-3.5L20 14l7-4.6Q29 8.5 32 8.5h7q3 0 5 2l4 3.5 10 1.6q3 .5 3 3.5V25Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M29 11.2h6v3.3h-11zM37 11.2h2.3q2 0 3.2 1.1l2.4 2.2H37z"/><circle fill="currentColor" cx="15" cy="25" r="5"/><circle fill="currentColor" cx="50" cy="25" r="5"/><circle fill="var(--hub,#fff)" cx="15" cy="25" r="1.9"/><circle fill="var(--hub,#fff)" cx="50" cy="25" r="1.9"/></symbol>
+  <symbol id="v-suv" viewBox="0 0 64 32"><path fill="currentColor" d="M5 25V14q0-3 3-3.5L13 5q1-1 3-1h28q2 0 3.5 1.5L53 11l4 1q2 .5 2 3V25Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M16.5 7H29v4.6H11.8zM31.5 7h12q1.3 0 2.2 1l3.4 3.6H31.5z"/><circle fill="currentColor" cx="16" cy="25" r="5.4"/><circle fill="currentColor" cx="48" cy="25" r="5.4"/><circle fill="var(--hub,#fff)" cx="16" cy="25" r="2"/><circle fill="var(--hub,#fff)" cx="48" cy="25" r="2"/></symbol>
+  <symbol id="v-mpv" viewBox="0 0 64 32"><path fill="currentColor" d="M5 25V15q0-3 3-4l10-6.5Q19.5 3.5 22 3.5h30q4 0 5 3.5l2 7V25Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M21 6.6h10v5.2H13.5zM33 6.6h9v5.2h-9zM44 6.6h7.5q2 0 2.6 1.8l1.1 3.4H44z"/><circle fill="currentColor" cx="16" cy="25" r="5"/><circle fill="currentColor" cx="49" cy="25" r="5"/><circle fill="var(--hub,#fff)" cx="16" cy="25" r="1.9"/><circle fill="var(--hub,#fff)" cx="49" cy="25" r="1.9"/></symbol>
+  <symbol id="v-van" viewBox="0 0 64 32"><path fill="currentColor" d="M3 25V7q0-3 3-3h36v5h8q3 0 5 3l5 5q1 1 1 3v5Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M44 11.5h5.5q2 0 3.2 1.4l3 3.6H44z"/><circle fill="currentColor" cx="14" cy="25" r="5"/><circle fill="currentColor" cx="50" cy="25" r="5"/><circle fill="var(--hub,#fff)" cx="14" cy="25" r="1.9"/><circle fill="var(--hub,#fff)" cx="50" cy="25" r="1.9"/></symbol>
+  <symbol id="v-hgv" viewBox="0 0 64 32"><path fill="currentColor" d="M1 23V3h43v20zM46 23V9q0-2 2-2h7q3 0 4 3l3.5 6V23Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M49 9.6h5.5q1.6 0 2.3 1.4l2.3 4.4H49z"/><circle fill="currentColor" cx="9" cy="25" r="4.3"/><circle fill="currentColor" cx="19" cy="25" r="4.3"/><circle fill="currentColor" cx="54" cy="25" r="4.3"/><circle fill="var(--hub,#fff)" cx="9" cy="25" r="1.6"/><circle fill="var(--hub,#fff)" cx="19" cy="25" r="1.6"/><circle fill="var(--hub,#fff)" cx="54" cy="25" r="1.6"/></symbol>
+  <symbol id="v-bus" viewBox="0 0 64 32"><path fill="currentColor" d="M2 24V6q0-3 3-3h54q3 0 3 3v18Z"/><path fill="var(--hub,#fff)" opacity=".9" d="M5.5 6.5h9v7h-9zM17 6.5h9v7h-9zM28.5 6.5h9v7h-9zM40 6.5h9v7h-9zM51.5 6.5h7v12h-7z"/><circle fill="currentColor" cx="14" cy="25" r="5"/><circle fill="currentColor" cx="50" cy="25" r="5"/><circle fill="var(--hub,#fff)" cx="14" cy="25" r="1.9"/><circle fill="var(--hub,#fff)" cx="50" cy="25" r="1.9"/></symbol>
+  <!-- line icons, 24 x 24, stroke currentColor -->
+  <symbol id="i-pump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M6.5 8h6M15 10h2a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 0 3 0V8l-3-3"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-peak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8zM9 4v3"/></symbol>
+  <symbol id="i-pound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 8.6a2.8 2.8 0 0 0-5 1.7V16M8.2 12.6h4.6M8.2 16h7.6"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21 9 3M19 21 15 3M12 5v2M12 11v2M12 17v2"/></symbol>
+</svg>
+<header class="bar"><div class="container in">
+  <a class="brand" href="#top" aria-label="T&amp;E UK fuel price tracker, top">
+    <span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span><span class="te">T&amp;E</span><span class="uk">UK</span><span class="tool">Fuel Price Tracker</span>
+  </a>
+  <nav aria-label="Sections"><a href="#prices">Prices</a><a href="#cost">Cost</a><a href="#diesel">Diesel</a><a href="#petrol">Petrol</a><a href="#cars">Your car</a><a href="#areas">Your area</a><a href="#mile">Per mile</a><a href="#method">Method</a></nav>
+  <span class="preview">Updated every Tuesday</span>
+</div></header>
+
+<section class="hero" id="top"><div class="container grid">
+  <div>
+    <span class="kicker">Fuel Price Tracker · United Kingdom</span>
+    <h1>What is the oil shock costing UK drivers?</h1>
+    <p class="lead" id="heroLead"></p>
+    <div class="rule">
+      <p class="l" id="signLabel"></p>
+      <div class="sign" role="img" id="sign"></div>
+      <p class="after" id="signAfter"></p>
+    </div>
+  </div>
+  <div id="prices">
+    <p class="chart-lab">Average UK pump price of diesel, week of <span id="latestShort"></span></p>
+    <div class="top" style="margin-top:4px">
+      <div class="big-num" id="heroNum"></div>
+      <div class="pills" role="group" aria-label="Period" id="rangeOpts">
+        <button class="pill" type="button" id="rg-2024" data-v="2024-01-01" aria-pressed="true">Since 2024</button>
+        <button class="pill" type="button" id="rg-2025" data-v="2025-01-01" aria-pressed="false">Since 2025</button>
+        <button class="pill" type="button" id="rg-2026" data-v="2026-01-05" aria-pressed="false">2026</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="top"><div><h3>Pump prices, pence per litre</h3><p class="sub">Weekly UK average, including duty and VAT</p></div><button class="btn" type="button" id="copyPrices">Copy data</button></div>
+      <div class="legend"><span><i style="background:var(--diesel)"></i>Diesel</span><span><i style="background:var(--petrol)"></i>Petrol (unleaded)</span></div>
+      <div class="chart" id="chPrices"></div>
+    </div>
+    <p class="note">DESNZ weekly road fuel prices (Monday prices). The dashed line is 2 March 2026, the first week of the oil shock. Hover for any week.</p>
+  </div>
+</div></section>
+
+<div class="facts"><div class="container in" id="facts"></div></div>
+
+<section class="band white" id="cost"><div class="container">
+  <span class="kicker">Cost to road users</span>
+  <h2 id="costH"></h2>
+  <p class="lead" id="costLead"></p>
+  <div class="stack">
+    <div class="eq" id="eqTiles"></div>
+    <div class="warm" id="estBox"></div>
+    <div class="card" style="box-shadow:0 0 0 1px var(--line)">
+      <div class="top">
+        <div><h3 id="costTitle"></h3><p class="sub" id="costSub"></p></div>
+        <button class="btn" type="button" id="copyWeekly">Copy data</button>
+      </div>
+      <div class="ctl">
+        <div class="pills" role="group" aria-label="View" id="viewOpts">
+          <button class="pill" type="button" data-v="total" aria-pressed="true">Running total</button>
+          <button class="pill" type="button" data-v="weekly" aria-pressed="false">Each week</button>
+          <button class="pill" type="button" data-v="day" aria-pressed="false">Per day</button>
+        </div>
+        <div class="pills" role="group" aria-label="Fuel" id="fuelOpts">
+          <button class="pill" type="button" data-v="both" aria-pressed="true">Both</button>
+          <button class="pill" type="button" data-v="diesel" aria-pressed="false">Diesel</button>
+          <button class="pill" type="button" data-v="petrol" aria-pressed="false">Petrol</button>
+        </div>
+        <div class="pills" role="group" aria-label="Unit" id="unitOpts">
+          <button class="pill" type="button" data-v="m" aria-pressed="true">£ million</button>
+          <button class="pill" type="button" data-v="pp" aria-pressed="false">£ per person</button>
+        </div>
+      </div>
+      <div class="legend" id="costLegend"></div>
+      <div class="chart" id="chCost"></div>
+      <p class="note" id="weeklyNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band paper fuel-sec" id="diesel"><div class="container">
+  <div class="fuel-head"><span class="grade-badge dsl"><svg class="ic"><use href="#i-pump"/></svg>Diesel</span><span class="fuel-tag">Cars, vans, HGVs and buses</span></div>
+  <h2 id="dH"></h2>
+  <p class="lead" id="dLead"></p>
+  <div class="minis" id="dStats"></div>
+  <div class="stack">
+    <div class="card">
+      <div class="top"><div><h3>Extra spent on road diesel, running total since 2 March</h3><p class="sub">£ million, compared with the same weeks of 2025, excluding duty and VAT, in 2026 prices</p></div></div>
+      <div class="legend"><span><i class="sq" style="background:var(--diesel)"></i>On measured fuel volumes</span><span><i class="sq hatch-d"></i>On estimated fuel volumes</span></div>
+      <div class="chart" id="chCumD"></div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Who burns the diesel</h3>
+        <p class="sub" id="splitSub"></p>
+        <div class="legend"><span><i class="sq" style="background:var(--diesel)"></i>Measured volumes</span><span><i class="sq hatch-d"></i>Estimated volumes</span></div>
+        <div class="chart" id="chSplit"></div>
+        <p class="note">Split by each vehicle type's 2023 share of road diesel (DESNZ Energy Consumption in the UK 2025, Table C8: cars 8.5 Mt, vans 5.5 Mt, HGVs 5.6 Mt, buses and coaches 0.7 Mt), applied to the total. A fixed share, not a weekly measurement; it probably overstates cars, whose drivers cut back more when prices rise.</p>
+      </div>
+      <div class="card">
+        <h3>What you pay for in a litre of diesel</h3>
+        <p class="sub">Pence: before the shock (week of 23 February 2026), a year ago, and the latest week</p>
+        <div class="legend"><span><i class="sq" style="background:var(--duty)"></i>Fuel duty</span><span><i class="sq" style="background:var(--vat)"></i>VAT</span><span><i class="sq" style="background:var(--diesel)"></i>Fuel and retail margin</span></div>
+        <div class="chart" id="chLitreD"></div>
+        <p class="note" id="litreNoteD"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="fillTitleD"></h3>
+      <p class="sub">Cost of a full tank at the latest pump price, against the same week a year earlier</p>
+      <div class="tbl" style="margin-top:10px"><table id="fillTblD"></table></div>
+      <p class="note">Prices as paid at the pump, including duty and VAT, not adjusted for inflation. Tank sizes from manufacturer and specification pages, one example model per size; the medium car is T&amp;E's standard 50-litre fill. VAT-registered businesses reclaim the VAT on vans.</p>
+    </div>
+    <div class="card">
+      <h3>Extra fuel cost per vehicle since 2 March, by size</h3>
+      <p class="sub">£ per vehicle, against the same weeks of 2025, in 2026 prices. Cars include VAT; vans exclude it (businesses reclaim it).</p>
+      <div class="legend"><span><i class="sq" style="background:var(--diesel)"></i>Diesel cars</span><span><i class="sq" style="background:var(--van)"></i>Diesel vans</span></div>
+      <div class="chart" id="chSizeD"></div>
+      <p class="note" id="sizeNoteD"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band white fuel-sec" id="petrol"><div class="container">
+  <div class="fuel-head"><span class="grade-badge unl"><svg class="ic"><use href="#i-pump"/></svg>Unleaded</span><span class="fuel-tag">Petrol: almost all of it burned by cars</span></div>
+  <h2 id="pH"></h2>
+  <p class="lead" id="pLead"></p>
+  <div class="minis" id="pStats"></div>
+  <div class="stack">
+    <div class="card" style="box-shadow:0 0 0 1px var(--line)">
+      <div class="top"><div><h3>Extra spent on petrol, running total since 2 March</h3><p class="sub">£ million, compared with the same weeks of 2025, excluding duty and VAT, in 2026 prices</p></div></div>
+      <div class="legend"><span><i class="sq" style="background:var(--petrol)"></i>On measured fuel volumes</span><span><i class="sq hatch-p"></i>On estimated fuel volumes</span></div>
+      <div class="chart" id="chCumP"></div>
+    </div>
+    <div class="two">
+      <div class="card" style="box-shadow:0 0 0 1px var(--line)">
+        <h3>What you pay for in a litre of petrol</h3>
+        <p class="sub">Pence: before the shock (week of 23 February 2026), a year ago, and the latest week</p>
+        <div class="legend"><span><i class="sq" style="background:var(--duty)"></i>Fuel duty</span><span><i class="sq" style="background:var(--vat)"></i>VAT</span><span><i class="sq" style="background:var(--petrol)"></i>Fuel and retail margin</span></div>
+        <div class="chart" id="chLitreP"></div>
+        <p class="note" id="litreNoteP"></p>
+      </div>
+      <div class="card" style="box-shadow:0 0 0 1px var(--line)">
+        <h3>Extra fuel cost per petrol car since 2 March</h3>
+        <p class="sub">£ per car by engine size, against the same weeks of 2025, in 2026 prices, including VAT</p>
+        <div class="chart" id="chSizeP"></div>
+        <p class="note" id="sizeNoteP"></p>
+      </div>
+    </div>
+    <div class="card" style="box-shadow:0 0 0 1px var(--line)">
+      <h3 id="fillTitleP"></h3>
+      <p class="sub">Cost of a full tank at the latest pump price, against the same week a year earlier</p>
+      <div class="tbl" style="margin-top:10px"><table id="fillTblP"></table></div>
+      <p class="note">Prices as paid at the pump, including duty and VAT, not adjusted for inflation. Same tank sizes as for diesel.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="feature" id="cars"><div class="container">
+  <span class="kicker local">Your car</span>
+  <h2>What the shock costs, by type of car</h2>
+  <p class="lead" id="carsLead"></p>
+  <div class="ctl" style="margin-bottom:22px">
+    <div class="pills" role="group" aria-label="Fuel" id="segFuelOpts">
+      <button class="pill" type="button" data-v="petrol" aria-pressed="true">Petrol</button>
+      <button class="pill" type="button" data-v="diesel" aria-pressed="false">Diesel</button>
+    </div>
+  </div>
+  <div class="tiles" role="group" aria-label="Type of car" id="segTiles"></div>
+  <div class="card seg-card">
+    <div class="seg-top" id="segHead"></div>
+    <div class="seg-stats" id="segStats"></div>
+    <div class="seg-bev" id="segBev"></div>
+    <h3 style="margin-top:26px" id="segChartTitle"></h3>
+    <p class="sub">£ per car since 2 March, against the same weeks of 2025, in 2026 prices, including VAT. Tap a bar to pick that car.</p>
+    <div class="chart" id="chSeg" style="margin-top:12px"></div>
+    <p class="note" id="segNote"></p>
+  </div>
+</div></section>
+
+<section class="band paper" id="areas"><div class="container">
+  <span class="kicker">Your area</span>
+  <h2 id="arH">Growth in every postcode: what switching to BEVs saves each area</h2>
+  <p class="lead" id="arLead"></p>
+  <div class="card">
+    <div class="pills" role="group" aria-label="View" id="arView" style="margin-bottom:14px">
+      <button class="pill" type="button" data-v="now" aria-pressed="true">Saving today</button>
+      <button class="pill" type="button" data-v="share" aria-pressed="false">If more cars were BEVs</button>
+    </div>
+    <div class="ar-ctl">
+      <label for="arSlider" id="arSliderLab" class="ar-lab">Share of cars that are BEVs: <b id="arPct"></b></label>
+      <input type="range" id="arSlider" min="0" max="100" step="1" value="50">
+      <div class="pills" role="group" aria-label="Preset" id="arPresets"></div>
+      <div class="pills" role="group" aria-label="Which cars" id="arBasis">
+        <button class="pill" type="button" data-v="shared" aria-pressed="false">All cars (company cars shared out by area)</button>
+        <button class="pill" type="button" data-v="registered" aria-pressed="true">All cars (as DVLA registers them)</button>
+        <button class="pill" type="button" data-v="private" aria-pressed="false">Privately kept cars only</button>
+      </div>
+      <p class="note" id="arBasisNote" style="margin-top:0"></p>
+    </div>
+    <div class="ar-tot" id="arTot"></div>
+    <div class="ar-grid">
+      <div class="ar-mapbox">
+        <div class="chart" id="chMap"></div>
+        <div class="ar-legend" id="arLegend"></div>
+      </div>
+      <div class="ar-side">
+        <label for="arSearch" class="ar-lab">Find an area</label>
+        <input id="arSearch" list="arList" placeholder="Type a council, e.g. Wigan" autocomplete="off">
+        <datalist id="arList"></datalist>
+        <div class="ar-card" id="arCard"></div>
+        <h3 style="margin-top:20px" id="arTopH">Saving most today, per car</h3>
+        <div class="tbl"><table id="arTop"></table></div>
+      </div>
+    </div>
+    <p class="note" id="arNote"></p>
+  </div>
+</div></section>
+
+<section class="band white" id="mile"><div class="container">
+  <span class="kicker">Running costs</span>
+  <h2 id="mileH"></h2>
+  <p class="lead" id="mileLead"></p>
+  <div class="stack">
+    <div class="card" style="box-shadow:0 0 0 1px var(--line)">
+      <div class="top"><div><h3>Fuel or electricity cost per mile, pence</h3><p class="sub">Average car, at each week's pump price and the Ofgem price cap for home charging</p></div><button class="btn" type="button" id="copyMile">Copy data</button></div>
+      <div class="legend"><span><i style="background:var(--petrol)"></i>Petrol car</span><span><i style="background:var(--diesel)"></i>Diesel car</span><span><i style="background:var(--bev)"></i>BEV charged at home</span></div>
+      <div class="chart" id="chMile"></div>
+      <p class="note" id="mileNote"></p>
+    </div>
+    <div class="two">
+      <div class="card" style="box-shadow:0 0 0 1px var(--line)">
+        <h3>Pence per mile, now and a year ago</h3>
+        <p class="sub" id="mileTblSub"></p>
+        <div class="tbl" style="margin-top:10px"><table id="mileTbl"></table></div>
+        <p class="note" id="publicNote"></p>
+      </div>
+      <div class="card" style="box-shadow:0 0 0 1px var(--line)">
+        <h3>Price of electricity at home, pence per kWh</h3>
+        <p class="sub">Ofgem price cap, GB average unit rate, Direct Debit, by quarter</p>
+        <div class="legend"><span><i class="sq" style="background:var(--bev)"></i>Electricity, before VAT</span><span><i class="sq" style="background:var(--vat)"></i>VAT</span></div>
+        <div class="chart" id="chElec"></div>
+        <p class="note" id="elecNote"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band paper" id="method"><div class="container">
+  <span class="kicker motorway">How we measure</span>
+  <h2>Sources and method</h2>
+  <div class="method" id="methodBody" style="margin-top:26px"></div>
+</div></section>
+
+<footer><div class="container in"><span><span class="te">T&amp;E</span> <span class="uk" style="color:#fff">UK</span> · Transport &amp; Environment</span><span>Contains public sector information licensed under the Open Government Licence v3.0</span></div></footer>
+
+<script>
+const D = /*__DATA__*/;
+const $ = id => document.getElementById(id);
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y, m-1, d)); };
+const fd = (s, yr=true) => { const d = pd(s); return d.getUTCDate() + " " + MON[d.getUTCMonth()] + (yr ? " " + d.getUTCFullYear() : ""); };
+const fdl = s => { const d = pd(s); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
+const f1 = x => x.toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const f0 = x => Math.round(x).toLocaleString("en-GB");
+const gbp = x => "£" + (Math.abs(x) >= 1000 ? (x/1000).toLocaleString("en-GB",{minimumFractionDigits:2, maximumFractionDigits:2}) + "bn" : f0(x) + "m");
+const sgn = x => (x >= 0 ? "+" : "−") + f1(Math.abs(x));
+const money = x => (x >= 0 ? "+" : "−") + "£" + Math.abs(x).toFixed(2);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const W = D.window, T = D.totals, P = D.prices, now = P.now, yago = P.then, pre = P.pre, R = D.running, PP = D.per_person;
+const FN = {diesel: "Diesel", petrol: "Petrol"};
+const isoMinus364 = s => new Date(pd(s).getTime() - 364 * 864e5).toISOString().slice(0, 10);
+const HATCH = c => `repeating-linear-gradient(45deg, ${c} 0 2.5px, #ffffff 2.5px 5px)`;
+document.querySelectorAll(".hatch").forEach(el => { el.style.background = HATCH("var(--diesel)"); el.style.boxShadow = "inset 0 0 0 1px var(--diesel)"; });
+const relRelease = s => /^\d{2}-\d{2}-\d{4}$/.test(s) ? fdl(s.split("-").reverse().join("-")) : s;
+
+// ---------------------------------------------------------------- hero, sign, facts
+const dD = now.diesel.pump - yago.diesel.pump, dP = now.petrol.pump - yago.petrol.pump;
+$("heroLead").textContent = `Weekly pump prices from the government's fuel price survey, and what UK road users have paid on top since the oil shock began on 2 March 2026. Updated every Tuesday; last updated ${fdl(D.meta.built.slice(0,10))}.`;
+$("signLabel").textContent = `At the pump, week of ${fdl(P.latest)}`;
+$("sign").setAttribute("aria-label", `Diesel ${f1(now.diesel.pump)}p, unleaded ${f1(now.petrol.pump)}p a litre`);
+$("sign").innerHTML = `<div class="row"><span class="grade unl">Unleaded</span><span class="px">${f1(now.petrol.pump)}<small>p/litre</small></span></div>
+  <div class="row"><span class="grade dsl">Diesel</span><span class="px">${f1(now.diesel.pump)}<small>p/litre</small></span></div>
+  <div class="cap">UK average, DESNZ</div>`;
+$("signAfter").innerHTML = `Diesel is <span class="key key-indigo">${sgn(dD)}p</span> and petrol <span class="key key-orange">${sgn(dP)}p</span> on the same week last year.`;
+$("latestShort").textContent = fd(P.latest);
+$("heroNum").innerHTML = `${f1(now.diesel.pump)}<small>p</small>`;
+const fifty = D.fills.find(r => r.fuel === "diesel" && r.litres === 50);
+const avD = D.sizes.find(r => r.label === "Average diesel car");
+$("facts").innerHTML = `
+  <div class="fact"><div class="n">${gbp(T.all.total)}</div><div class="t">extra spent on road fuel since 2 March, <span class="est">${gbp(T.all.estimated)} of it estimated</span></div><div class="s">DESNZ, HMRC, ONS · to ${fd(W.end_day)}</div></div>
+  ${PP ? `<div class="fact"><div class="n">£${f0(PP.total)}</div><div class="t">for every person in the UK, <span class="est">£${f0(PP.estimated)} of it estimated</span></div><div class="s">£${f0(T.all.per_day)}m a day · ONS population ${esc(PP.label)}</div></div>`
+         : `<div class="fact"><div class="n">£${f0(T.all.per_day)}m</div><div class="t">a day, on average, excluding duty and VAT</div><div class="s">${W.weeks} weeks since the shock</div></div>`}
+  <div class="fact"><div class="n">£${fifty.now.toFixed(0)}</div><div class="t">to fill a 50-litre diesel tank, ${money(fifty.extra_year)} on a year ago</div><div class="s">DESNZ, week of ${fd(P.latest)}</div></div>
+  <div class="fact"><div class="n">£${f0(avD.gbp)}</div><div class="t">extra to run an average diesel car since 2 March</div><div class="s">10,000 km a year · DESNZ factors</div></div>`;
+
+// ---------------------------------------------------------------- copy helper
+function copyText(text, btn) {
+  const done = ok => { const t = btn.textContent; btn.textContent = ok ? "Copied" : "Select and copy"; setTimeout(() => { btn.textContent = t; }, 1600); };
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); done(ok); };
+  try { navigator.clipboard.writeText(text).then(() => done(true), fallback); } catch (e) { fallback(); }
+}
+
+// ---------------------------------------------------------------- chart helpers
+function svg(w, h, inner) {
+  const hatch = (id, c) => `<pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#ffffff"/><rect width="2.5" height="5" fill="var(${c})"/></pattern>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" xmlns="http://www.w3.org/2000/svg"><defs>${hatch("hd", "--diesel")}${hatch("hp", "--petrol")}<linearGradient id="gd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--diesel)" stop-opacity=".16"/><stop offset="1" stop-color="var(--diesel)" stop-opacity=".02"/></linearGradient></defs>${inner}</svg>`;
+}
+function ticks(lo, hi, n=5) {
+  const span = hi - lo, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s*mag).find(s => span/s <= n) || 10*mag;
+  const t = []; for (let v = Math.ceil(lo/step)*step; v <= hi + 1e-9; v += step) t.push(+v.toFixed(6));
+  return t;
+}
+function tipper(box) {
+  let tip = box.querySelector(".tip");
+  if (!tip) { tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; box.appendChild(tip); }
+  return { show(html, x, y) { tip.innerHTML = html; tip.hidden = false; const bw = box.clientWidth, tw = tip.offsetWidth;
+             tip.style.left = Math.max(0, Math.min(bw - tw, x - tw/2)) + "px"; tip.style.top = Math.max(-60, y - tip.offsetHeight - 14) + "px"; },
+           hide() { tip.hidden = true; } };
+}
+function bindTips(box) {
+  const tp = tipper(box);
+  box.querySelectorAll("[data-t]").forEach(el => {
+    const show = ev => { const r = box.getBoundingClientRect(); tp.show(el.getAttribute("data-t"), ev.clientX - r.left, ev.clientY - r.top); };
+    el.addEventListener("pointermove", show); el.addEventListener("pointerdown", show); el.addEventListener("pointerleave", () => tp.hide());
+  });
+}
+const row = (sw, k, v) => `<div class="row"><span>${sw ? `<i class="sw" style="background:${sw}"></i>` : ""}${k}</span><b>${v}</b></div>`;
+const yAxis = (ys, x0, x1, fmt) => ys.map(([v, y]) => `<line class="gl" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/><text x="${x0 - 8}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`).join("");
+
+// ---------------------------------------------------------------- 1 prices (hero chart)
+let range = "2024-01-01";
+function drawPrices() {
+  const box = $("chPrices"), w = Math.max(280, box.clientWidth), narrow = w < 520, h = narrow ? 250 : 320;
+  const m = {l: 42, r: narrow ? 48 : 58, t: 20, b: 26};
+  const S = P.series, idx = S.dates.map((d, i) => i).filter(i => S.dates[i] >= range);
+  const xs = idx.map(i => pd(S.dates[i]).getTime());
+  const vals = idx.flatMap(i => [S.diesel[i], S.petrol[i]]);
+  const lo = Math.floor((Math.min(...vals) - 6) / 10) * 10, hi = Math.ceil((Math.max(...vals) + 4) / 10) * 10;
+  const X = t => m.l + (t - xs[0]) / (xs[xs.length-1] - xs[0]) * (w - m.l - m.r);
+  const Y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
+  let g = yAxis(ticks(lo, hi, 4).map(v => [v, Y(v)]), m.l, w - m.r, v => v + "p");
+  const span = (xs[xs.length-1] - xs[0]) / 864e5, every = span > 500 ? 6 : span > 250 ? (narrow ? 6 : 3) : (narrow ? 3 : 2);
+  let d = pd(S.dates[idx[0]]); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+  while (d.getTime() <= xs[xs.length-1]) {
+    if (d.getUTCMonth() % every === 0) g += `<text x="${X(d.getTime())}" y="${h - 6}" text-anchor="middle">${MON[d.getUTCMonth()]}${d.getUTCMonth() === 0 ? " " + d.getUTCFullYear() : ""}</text>`;
+    d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+  }
+  const sx = X(pd(W.start).getTime());
+  if (sx > m.l + 10) g += `<rect x="${sx}" y="${m.t}" width="${w - m.r - sx}" height="${h - m.t - m.b}" fill="var(--paper)" opacity=".7"/><line x1="${sx}" x2="${sx}" y1="${m.t - 8}" y2="${h - m.b}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${sx + 6}" y="${m.t + 4}" style="fill:var(--ink-2);font-weight:700">Oil shock</text>`;
+  const pts = f => idx.map((i, k) => `${X(xs[k]).toFixed(1)},${Y(S[f][i]).toFixed(1)}`);
+  const dp = pts("diesel");
+  g += `<polygon points="${dp.join(" ")} ${X(xs[xs.length-1])},${h - m.b} ${X(xs[0])},${h - m.b}" fill="url(#gd)"/>`;
+  for (const f of ["petrol", "diesel"]) {
+    g += `<polyline points="${pts(f).join(" ")}" fill="none" stroke="var(--${f})" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const lx = X(xs[xs.length-1]), ly = Y(S[f][idx[idx.length-1]]);
+    g += `<circle cx="${lx}" cy="${ly}" r="4.5" fill="var(--${f})" stroke="#fff" stroke-width="2"/><text x="${lx + 8}" y="${ly + 4}" style="fill:var(--ink);font-weight:700">${f1(S[f][idx[idx.length-1]])}</text>`;
+  }
+  g += `<line class="base" x1="${m.l}" x2="${w - m.r}" y1="${h - m.b}" y2="${h - m.b}"/><line id="hair" x1="0" x2="0" y1="${m.t}" y2="${h - m.b}" stroke="var(--line-2)" visibility="hidden"/><g id="dots"></g>`;
+  g += `<rect x="${m.l}" y="${m.t}" width="${w - m.l - m.r}" height="${h - m.t - m.b}" fill="transparent" id="hit"/>`;
+  box.innerHTML = svg(w, h, g);
+  const tp = tipper(box), hit = box.querySelector("#hit"), hair = box.querySelector("#hair"), dots = box.querySelector("#dots");
+  const move = ev => {
+    const r = box.querySelector("svg").getBoundingClientRect(), sc = w / r.width, x = (ev.clientX - r.left) * sc;
+    let k = 0, best = 1e18; xs.forEach((t, j) => { const dd = Math.abs(X(t) - x); if (dd < best) { best = dd; k = j; } });
+    const i = idx[k], xx = X(xs[k]), ya = S.dates.indexOf(isoMinus364(S.dates[i]));
+    hair.setAttribute("x1", xx); hair.setAttribute("x2", xx); hair.setAttribute("visibility", "visible");
+    dots.innerHTML = ["diesel", "petrol"].map(f => `<circle cx="${xx}" cy="${Y(S[f][i])}" r="4.5" fill="var(--${f})" stroke="#fff" stroke-width="2"/>`).join("");
+    tp.show(`<strong>Week of ${fd(S.dates[i])}</strong>` + row("#4d45ff", "Diesel", f1(S.diesel[i]) + "p") + row("#ff8754", "Petrol", f1(S.petrol[i]) + "p") +
+      (ya >= 0 ? row("", "Diesel vs a year earlier", sgn(S.diesel[i] - S.diesel[ya]) + "p") : ""), xx / sc, Y(Math.max(S.diesel[i], S.petrol[i])) / sc);
+  };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { tp.hide(); hair.setAttribute("visibility", "hidden"); dots.innerHTML = ""; });
+}
+$("copyPrices").addEventListener("click", ev => {
+  const S = P.series, lines = ["Week commencing\tDiesel p/litre\tPetrol p/litre\tDuty p/litre"];
+  S.dates.forEach((d, i) => lines.push(`${d}\t${S.diesel[i]}\t${S.petrol[i]}\t${S.diesel_duty[i]}`));
+  copyText(lines.join("\n") + "\nSource: DESNZ, Weekly road fuel prices", ev.currentTarget);
+});
+
+// ---------------------------------------------------------------- 2 cost to road users: views
+const POP = PP ? PP.population : null;
+const est = x => `<span class="est">${x}</span>`;
+const icon = (id, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+$("costH").textContent = `${gbp(T.all.total)} more on fuel since March`;
+$("costLead").innerHTML = `From 2 March to ${fdl(W.end_day)}, UK road users spent <span class="key key-indigo">${gbp(T.diesel.total)} more on diesel</span> and <span class="key key-orange">${gbp(T.petrol.total)} more on petrol</span> than in the same weeks of 2025. That leaves out duty and VAT, so it is the extra paid for the fuel itself: money that left the UK economy, as in T&amp;E's EU analysis.` +
+  (PP ? ` Shared across the UK's ${f1(PP.population / 1e6)} million people, that is <b>£${f0(PP.total)} each</b> (£${f0(PP.measured)} on measured volumes alone). Businesses pay part of it, for vans, HGVs and buses, so it is an average across the population, not what each person paid at the pump.` : "");
+const perSec = T.all.per_day * 1e6 / 86400;
+$("eqTiles").innerHTML = [
+  ["i-cal", gbp(T.all.per_day * 7), "extra a week, on average"],
+  ["i-sun", "£" + f0(T.all.per_day) + "m", "extra a day"],
+  ["i-clock", "£" + f0(perSec), "extra every second"],
+  ...(PP ? [["i-person", "£" + f0(PP.total), "for every person in the UK so far"]] : []),
+].map(([ic, n, t]) => `<div><span class="ico">${icon(ic)}</span><div class="n">${n}</div><div class="t">${t}</div></div>`).join("");
+$("estBox").innerHTML = `<strong>${gbp(T.all.estimated)} of the ${gbp(T.all.total)} (${Math.round(T.all.est_share*100)}%) is an estimate</strong>, and so are the averages above, which are the total spread over ${W.days} days. HMRC fuel volumes stop at ${fdl(W.measured_to)}; the next release (July to December 2026) is due around the end of January 2027. For the ${W.est_weeks} weeks since, T&amp;E takes each month's 2025 volume and applies the average change over March to June 2026 (diesel ${sgn(D.gapfill.diesel*100)}%, petrol ${sgn(D.gapfill.petrol*100)}%). On measured volumes alone the total is <strong>${gbp(T.all.measured)}</strong>.`;
+$("weeklyNote").innerHTML = `T&amp;E analysis of DESNZ weekly road fuel prices, HMRC Hydrocarbon Oils Bulletin, DESNZ DUKES (road transport uses ${f1(D.params.road_share_diesel*100)}% of diesel) and ONS CPI.${PP ? ` Per person: divided by the UK population (ONS, ${esc(PP.label)}).` : ""} Hatched areas and bars rest on estimated volumes. HMRC records fuel when duty is paid, so single weeks swing: quote totals, not weeks.`;
+if (!PP) document.querySelector('#unitOpts').hidden = true;
+
+let view = "total", fuel = "both", unit = "m";
+const fmtV = (v, per) => per ? "£" + (Math.abs(v) >= 100 ? f0(v) : v.toFixed(2)) : (Math.abs(v) >= 1000 ? "£" + (v/1000).toLocaleString("en-GB", {maximumFractionDigits: 2}) + "bn" : "£" + f1(v) + "m");
+const axV = (v, per) => per ? "£" + v : (Math.abs(v) >= 1000 ? "£" + (v/1000) + "bn" : "£" + v + "m");
+
+function drawCost() {
+  const fs = fuel === "both" ? ["diesel", "petrol"] : [fuel], per = unit === "pp" && PP;
+  const what = fuel === "both" ? "road fuel" : (fuel === "diesel" ? "road diesel" : "petrol");
+  $("costTitle").textContent = view === "total" ? `Extra spent on ${what}, running total since 2 March`
+    : view === "day" ? `The ${what} premium per day` : `Extra spent on ${what} each week`;
+  $("costSub").textContent = view === "day"
+    ? `${per ? "Pence a day per person in the UK" : "£ million a day"}: each week's extra divided by 7 (bars) and the average since 2 March (line), compared with the same weeks of 2025, excluding duty and VAT, in 2026 prices`
+    : `${per ? "£ per person in the UK" : "£ million"}, compared with the same week${view === "total" ? "s" : ""} of 2025, excluding duty and VAT, in 2026 prices`;
+  $("costLegend").innerHTML = fs.map(f => `<span><i class="sq" style="background:var(--${f})"></i>${FN[f]}</span>`).join("") + `<span><i class="sq" style="background:${HATCH("var(--ink-2)")};box-shadow:inset 0 0 0 1px var(--ink-2)"></i>Estimated volumes</span>`;
+  if (view === "day") $("costLegend").innerHTML += `<span><i style="background:var(--ink);width:16px;height:3px;border-radius:2px"></i>Average since 2 March</span>`;
+  if (view === "total") drawCum("chCost", fs, per); else if (view === "day") drawPerDay("chCost", fs, per); else drawWeekly("chCost", fs, per);
+}
+
+// the premium per day: each week's extra / 7 (stacked bars) and the running average since 2 March (line)
+function drawPerDay(boxId, fs, per) {
+  const sc = per ? 1e6 / POP * 100 : 1;   // £m -> pence per person
+  const fmt = v => per ? f1(v) + "p" : "£" + f1(v) + "m", ax = v => per ? v + "p" : "£" + v + "m";
+  const box = $(boxId), w = Math.max(280, box.clientWidth), narrow = w < 560, h = narrow ? 260 : 330;
+  const m = {l: 54, r: narrow ? 70 : 132, t: 28, b: 26}, wk = D.weeks, n = wk.length;
+  const day = wk.map(r => Object.fromEntries(fs.map(f => [f, r[f] / 7 * sc])));
+  let run = 0; const avg = wk.map((r, i) => (run += fs.reduce((a, f) => a + r[f], 0)) / (7 * (i + 1)) * sc);
+  const ups = day.map(d => fs.reduce((a, f) => a + Math.max(0, d[f]), 0)), dns = day.map(d => fs.reduce((a, f) => a + Math.min(0, d[f]), 0));
+  const hi = Math.max(...ups, ...avg) * 1.08, lo = Math.min(0, ...dns, ...avg) * 1.1;
+  const Y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b), bw = (w - m.l - m.r) / n, X = i => m.l + i * bw;
+  let g = yAxis(ticks(lo, hi, 4).map(v => [v, Y(v)]), m.l, w - m.r, ax);
+  const fe = wk.findIndex(r => r.estimated);
+  if (fe >= 0) g += `<rect x="${X(fe)}" y="${m.t - 20}" width="${w - m.r - X(fe)}" height="${h - m.b - m.t + 20}" fill="var(--paper)" opacity=".8" rx="8"/><text x="${X(fe) + 8}" y="${m.t - 6}" style="fill:var(--ink-2);font-weight:700">${narrow ? "Estimated" : `Estimated volumes, from ${fd(wk[fe].week, false)}`}</text>`;
+  wk.forEach((r, i) => {
+    let up = 0, dn = 0;
+    for (const f of fs) {
+      const v = day[i][f], y0 = v >= 0 ? Y(up + v) : Y(dn), hh = Math.abs(Y(v) - Y(0));
+      g += `<rect x="${X(i) + bw*0.14}" y="${y0}" width="${bw*0.72}" height="${hh}" rx="${Math.min(3, bw*0.2)}" fill="${r.estimated ? `url(#h${f[0]})` : `var(--${f})`}" opacity="${r.estimated ? 1 : .85}" ${r.estimated ? `stroke="var(--${f})" stroke-width=".9"` : ""}/>`;
+      if (v >= 0) up += v; else dn += v;
+    }
+    g += `<rect x="${X(i)}" y="${m.t}" width="${bw}" height="${h - m.t - m.b}" fill="transparent" data-t="${esc(`<strong>Week of ${fd(r.week)}</strong>` + fs.map(f => row(f === "diesel" ? "#4d45ff" : "#ff8754", FN[f] + " a day", fmt(day[i][f]))).join("") + row("", "Average since 2 March", fmt(avg[i])) + (r.estimated ? row("", "Volumes", "estimated") : ""))}"/>`;
+    const d = pd(r.week);
+    if (d.getUTCDate() <= 7 && (!narrow || d.getUTCMonth() % 2 === 0)) g += `<text x="${X(i) + bw/2}" y="${h - 6}" text-anchor="middle">${MON[d.getUTCMonth()]}</text>`;
+  });
+  g += `<line class="base" x1="${m.l}" x2="${w - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  g += `<polyline points="${avg.map((v, i) => `${(X(i) + bw/2).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" style="pointer-events:none"/>`;
+  const ex = X(n - 1) + bw/2, ey = Y(avg[n - 1]);
+  g += `<circle cx="${ex}" cy="${ey}" r="4.5" fill="var(--ink)" stroke="#fff" stroke-width="2"/><text x="${ex + 9}" y="${ey - 2}" style="fill:var(--ink);font-weight:800;font-size:14px">${fmt(avg[n - 1])}</text><text x="${ex + 9}" y="${ey + 13}" style="font-size:11.5px">${narrow ? "a day" : "a day on average"}</text>`;
+  box.innerHTML = svg(w, h, g); bindTips(box);
+}
+
+function drawWeekly(boxId, fs, per) {
+  const sc = per ? 1e6 / POP : 1;
+  const box = $(boxId), w = Math.max(280, box.clientWidth), narrow = w < 560, h = narrow ? 250 : 320, m = {l: 54, r: 4, t: 28, b: 26};
+  const wk = D.weeks, n = wk.length;
+  const ups = wk.map(r => fs.reduce((a, f) => a + Math.max(0, r[f] * sc), 0)), dns = wk.map(r => fs.reduce((a, f) => a + Math.min(0, r[f] * sc), 0));
+  const hi = Math.max(...ups) * 1.06, lo = Math.min(0, ...dns) * 1.1;
+  const Y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
+  const bw = (w - m.l - m.r) / n, X = i => m.l + i * bw;
+  let g = yAxis(ticks(lo, hi, 4).map(v => [v, Y(v)]), m.l, w - m.r, v => axV(v, per));
+  const fe = wk.findIndex(r => r.estimated);
+  if (fe >= 0) g += `<rect x="${X(fe)}" y="${m.t - 20}" width="${w - m.r - X(fe)}" height="${h - m.b - m.t + 20}" fill="var(--paper)" opacity=".8" rx="8"/><text x="${X(fe) + 8}" y="${m.t - 6}" style="fill:var(--ink-2);font-weight:700">${narrow ? "Estimated" : `Estimated volumes, from ${fd(wk[fe].week, false)}`}</text>`;
+  wk.forEach((r, i) => {
+    let up = 0, dn = 0;
+    for (const f of fs) {
+      const v = r[f] * sc, y0 = v >= 0 ? Y(up + v) : Y(dn), hh = Math.abs(Y(v) - Y(0));
+      g += `<rect x="${X(i) + bw*0.12}" y="${y0}" width="${bw*0.76}" height="${hh}" rx="${Math.min(3, bw*0.2)}" fill="${r.estimated ? `url(#h${f[0]})` : `var(--${f})`}" ${r.estimated ? `stroke="var(--${f})" stroke-width=".9"` : ""}/>`;
+      if (v >= 0) up += v; else dn += v;
+    }
+    g += `<rect x="${X(i)}" y="${m.t}" width="${bw}" height="${h - m.t - m.b}" fill="transparent" data-t="${esc(`<strong>Week of ${fd(r.week)}</strong>` + fs.map(f => row(f === "diesel" ? "#4d45ff" : "#ff8754", FN[f], fmtV(r[f] * sc, per))).join("") + (r.estimated ? row("", "Volumes", "estimated") : ""))}"/>`;
+    const d = pd(r.week);
+    if (d.getUTCDate() <= 7 && (!narrow || d.getUTCMonth() % 2 === 0)) g += `<text x="${X(i) + bw/2}" y="${h - 6}" text-anchor="middle">${MON[d.getUTCMonth()]}</text>`;
+  });
+  g += `<line class="base" x1="${m.l}" x2="${w - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  box.innerHTML = svg(w, h, g); bindTips(box);
+}
+
+// running total: stacked areas, solid on measured weeks, hatched on estimated weeks
+function drawCum(boxId, fs, per, compact) {
+  const sc = per ? 1e6 / POP : 1;
+  const box = $(boxId), w = Math.max(280, box.clientWidth), narrow = w < 560, h = compact ? (narrow ? 220 : 260) : (narrow ? 260 : 330);
+  const m = {l: 58, r: narrow ? 64 : 92, t: 28, b: 26}, wk = D.weeks, n = wk.length;
+  const cum = {}, layers = []; let base = new Array(n).fill(0);
+  for (const f of fs) { let c = 0; cum[f] = wk.map(r => (c += r[f] * sc)); const top = cum[f].map((v, i) => base[i] + v); layers.push({f, lo: base, hi: top}); base = top; }
+  const all = layers.flatMap(L => [...L.hi, ...L.lo]);
+  const hi = Math.max(0, ...all) * 1.08, lo = Math.min(0, ...all) * 1.15;
+  const X = i => m.l + i / (n - 1) * (w - m.l - m.r), Y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
+  let g = yAxis(ticks(lo, hi, 4).map(v => [v, Y(v)]), m.l, w - m.r, v => axV(v, per));
+  const fe = wk.findIndex(r => r.estimated), split = fe < 0 ? n - 1 : Math.max(0, fe - 1);
+  if (fe >= 0) g += `<rect x="${X(split)}" y="${m.t - 20}" width="${w - m.r - X(split)}" height="${h - m.b - m.t + 20}" fill="var(--paper)" opacity=".8" rx="8"/><text x="${X(split) + 8}" y="${m.t - 6}" style="fill:var(--ink-2);font-weight:700">${narrow ? "Estimated" : `Estimated volumes, from ${fd(wk[fe].week, false)}`}</text>`;
+  const poly = (L, a, b) => { const top = [], bot = []; for (let i = a; i <= b; i++) { top.push(`${X(i).toFixed(1)},${Y(L.hi[i]).toFixed(1)}`); bot.unshift(`${X(i).toFixed(1)},${Y(L.lo[i]).toFixed(1)}`); } return top.concat(bot).join(" "); };
+  for (const L of layers) {
+    g += `<polygon points="${poly(L, 0, split)}" fill="var(--${L.f})" opacity=".92"/>`;
+    if (fe >= 0) g += `<polygon points="${poly(L, split, n - 1)}" fill="url(#h${L.f[0]})" stroke="var(--${L.f})" stroke-width=".9"/>`;
+    g += `<polyline points="${L.hi.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--${L.f})" stroke-width="2.2" stroke-linejoin="round"/>`;
+  }
+  // end labels: each fuel's own total, at the middle of its band
+  let lastY = -99;
+  for (const L of [...layers].reverse()) {
+    let y = Y((L.hi[n-1] + L.lo[n-1]) / 2) + 4; if (Math.abs(y - lastY) < 16) y = lastY + 16; lastY = y;
+    g += `<text x="${X(n-1) + 8}" y="${y}" style="fill:var(--ink);font-weight:800;font-size:13px">${fmtV(cum[L.f][n-1], per)}</text>`;
+  }
+  if (layers.length > 1) g += `<text x="${X(n-1) + 8}" y="${Y(base[n-1]) - 8}" style="fill:var(--ink-2);font-weight:700;font-size:12px">Total ${fmtV(base[n-1], per)}</text>`;
+  let d0 = pd(wk[0].week);
+  wk.forEach((r, i) => { const d = pd(r.week); if (d.getUTCDate() <= 7 && (!narrow || d.getUTCMonth() % 2 === 0)) g += `<text x="${X(i)}" y="${h - 6}" text-anchor="middle">${MON[d.getUTCMonth()]}</text>`; });
+  g += `<line class="base" x1="${m.l}" x2="${w - m.r}" y1="${Y(0)}" y2="${Y(0)}"/><line class="hair" x1="0" x2="0" y1="${m.t}" y2="${h - m.b}" stroke="var(--ink-2)" stroke-dasharray="2 3" visibility="hidden"/>`;
+  g += `<rect x="${m.l}" y="${m.t}" width="${w - m.l - m.r}" height="${h - m.t - m.b}" fill="transparent" class="hit"/>`;
+  box.innerHTML = svg(w, h, g);
+  const tp = tipper(box), hit = box.querySelector(".hit"), hair = box.querySelector(".hair");
+  const move = ev => {
+    const r = box.querySelector("svg").getBoundingClientRect(), sc2 = w / r.width, x = (ev.clientX - r.left) * sc2;
+    const i = Math.max(0, Math.min(n - 1, Math.round((x - m.l) / (w - m.l - m.r) * (n - 1)))), xx = X(i);
+    hair.setAttribute("x1", xx); hair.setAttribute("x2", xx); hair.setAttribute("visibility", "visible");
+    tp.show(`<strong>2 March to ${fd(isoPlus(wk[i].week, 6))}</strong>` + fs.map(f => row(f === "diesel" ? "#4d45ff" : "#ff8754", FN[f], fmtV(cum[f][i], per))).join("") +
+      (fs.length > 1 ? row("", "Total", fmtV(base[i], per)) : "") + (wk[i].estimated ? row("", "Volumes", "partly estimated") : ""), xx / sc2, Y(base[i]) / sc2);
+  };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { tp.hide(); hair.setAttribute("visibility", "hidden"); });
+}
+const isoPlus = (s, k) => new Date(pd(s).getTime() + k * 864e5).toISOString().slice(0, 10);
+
+$("copyWeekly").addEventListener("click", ev => {
+  const lines = ["Week commencing\tDiesel £m\tPetrol £m\tDiesel £m a day\tPetrol £m a day\tDiesel running total £m\tPetrol running total £m\tVolumes"];
+  let cd = 0, cp = 0;
+  D.weeks.forEach(r => { cd += r.diesel; cp += r.petrol; lines.push(`${r.week}\t${r.diesel}\t${r.petrol}\t${(r.diesel / 7).toFixed(4)}\t${(r.petrol / 7).toFixed(4)}\t${cd.toFixed(4)}\t${cp.toFixed(4)}\t${r.estimated ? "Estimated (T&E)" : "Measured (HMRC)"}`); });
+  copyText(lines.join("\n") + "\nExtra spent vs the same week of 2025, excluding duty and VAT, 2026 prices. Source: T&E analysis of DESNZ, HMRC, DUKES, ONS." + (PP ? ` UK population ${PP.population} (ONS, ${PP.label}).` : ""), ev.currentTarget);
+});
+
+// ---------------------------------------------------------------- 3 diesel and petrol sections
+const hatchKey = (cls, c) => document.querySelectorAll(cls).forEach(el => { el.style.background = HATCH(c); el.style.boxShadow = `inset 0 0 0 1px ${c}`; });
+hatchKey(".hatch-d", "var(--diesel)"); hatchKey(".hatch-p", "var(--petrol)");
+function fuelSection(f, k) {
+  const t = T[f], n = now[f], y = yago[f], pk = P.peak[f], fifty = D.fills.find(r => r.fuel === f && r.litres === 50);
+  $(k + "H").textContent = `${FN[f]}: ${gbp(t.total)} more since March`;
+  $(k + "Lead").innerHTML = f === "diesel"
+    ? `Diesel is ${f1(n.pump)}p a litre, ${sgn(n.pump - y.pump)}p on a year ago. Road users have paid <b>${gbp(t.total)}</b> more for it since 2 March (${est(gbp(t.estimated) + " estimated")}), about ${gbp(t.per_day)} a day. Diesel also runs most vans, HGVs and buses, so the rise lands on businesses as well as drivers.`
+    : `Unleaded is ${f1(n.pump)}p a litre, ${sgn(n.pump - y.pump)}p on a year ago. Drivers have paid <b>${gbp(t.total)}</b> more for petrol since 2 March (${est(gbp(t.estimated) + " estimated")}), about ${gbp(t.per_day)} a day. Almost all petrol goes into cars.`;
+  $(k + "Stats").innerHTML = [
+    ["i-pump", "Pump price", `${f1(n.pump)}p`, `a litre, week of ${fd(P.latest)}`],
+    ["i-up", "On a year ago", `${sgn(n.pump - y.pump)}p`, `from ${f1(y.pump)}p a litre (${sgn((n.pump / y.pump - 1) * 100)}%)`],
+    ["i-sun", "Premium a day", `£${f1(t.per_day)}m`, `on average since 2 March, excluding duty and VAT (${Math.round(t.est_share * 100)}% estimated)`],
+    ["i-peak", "Peak since March", `${f1(pk[0])}p`, `week of ${fd(pk[1])}`],
+    ["i-drop", "50-litre tank", `£${fifty.now.toFixed(2)}`, `${money(fifty.extra_year)} on a year ago`],
+  ].map(([ic, hd, nn, tt]) => `<div class="mini"><span class="h">${icon(ic)}${hd}</span><span class="n">${nn}</span><span class="t">${tt}</span></div>`).join("");
+  const nb = n, pb = pre[f];
+  $("litreNote" + k[0].toUpperCase()).innerHTML = `${n.duty === pb.duty ? `Fuel duty has not changed (${f1(n.duty)}p), so the rise is the cost of the fuel and the retail margin, plus the VAT on top.` : `Fuel duty is ${f1(n.duty)}p a litre, against ${f1(pb.duty)}p before the shock.`} VAT is charged on the duty as well as the fuel, so it is one-sixth of the pump price.`;
+  $("fillTitle" + k[0].toUpperCase()).textContent = `Filling up with ${f}: ${f1(n.pump)}p a litre, against ${f1(y.pump)}p a year earlier`;
+}
+fuelSection("diesel", "d"); fuelSection("petrol", "p");
+$("splitSub").textContent = `£ million since 2 March. Total ${gbp(T.diesel.total)}, of which ${gbp(T.diesel.estimated)} on estimated volumes.`;
+
+function drawSplit() {
+  const box = $("chSplit"), w = Math.max(260, box.clientWidth), narrow = w < 480;
+  const ICON = {"Cars": "v-hatch", "Vans (LGVs)": "v-van", "HGVs": "v-hgv", "Buses and coaches": "v-bus"};
+  const rows = D.split, iw = 52, lw = iw + (narrow ? 64 : 138), rh = 34, gap = 16, h = rows.length * (rh + gap);
+  const max = Math.max(...rows.map(r => r.total)) * 1.25, X = v => lw + v / max * (w - lw - 6);
+  let g = "";
+  rows.forEach((r, i) => {
+    const y = i * (rh + gap), lab = narrow ? r.label.replace("Buses and coaches", "Buses").replace(" (LGVs)", "") : r.label;
+    g += `<use href="#${ICON[r.label]}" x="0" y="${y + 3}" width="${iw}" height="${iw / 2}" style="color:var(--ink);--hub:#fff"/>`;
+    g += `<text x="${iw + 8}" y="${y + rh/2 - 2}" style="fill:var(--ink);font-weight:700;font-size:14px">${lab}</text><text x="${iw + 8}" y="${y + rh/2 + 13}" style="font-size:12px">${Math.round(r.share * 100)}% of road diesel</text>`;
+    g += `<rect x="${lw}" y="${y}" width="${X(r.total) - lw}" height="${rh}" rx="6" fill="url(#hd)" stroke="var(--diesel)" stroke-width=".9" data-t="${esc(`<strong>${r.label}</strong>` + row("#4d45ff", "Measured volumes", "£" + f0(r.measured) + "m") + row("", "Estimated volumes", "£" + f0(r.estimated) + "m") + row("", "Total", "£" + f0(r.total) + "m"))}"/>`;
+    g += `<rect x="${lw}" y="${y}" width="${X(r.measured) - lw}" height="${rh}" rx="6" fill="var(--diesel)" style="pointer-events:none"/>`;
+    g += `<text x="${X(r.total) + 8}" y="${y + rh/2 + 5}" style="fill:var(--ink);font-weight:800;font-size:14px">${gbp(r.total)}</text>`;
+  });
+  box.innerHTML = svg(w, h, g); bindTips(box);
+}
+
+function drawLitre(f, boxId) {
+  const box = $(boxId), w = Math.max(260, box.clientWidth), narrow = w < 480;
+  const rows = [["Before the shock", P.pre_crisis, pre[f]], ["A year ago", P.year_ago, yago[f]], ["Latest week", P.latest, now[f]]];
+  const lw = narrow ? 70 : 128, rh = 34, gap = 12, h = 3 * (rh + gap) + 22;
+  const max = Math.ceil(Math.max(...["diesel", "petrol"].flatMap(ff => [pre[ff].pump, yago[ff].pump, now[ff].pump])) / 20) * 20;
+  const X = v => lw + v / max * (w - lw - 50);
+  let g = ticks(0, max, narrow ? 4 : 5).map(v => `<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="0" y2="${h - 22}"/><text x="${X(v)}" y="${h - 6}" text-anchor="middle">${v}p</text>`).join("");
+  rows.forEach(([lab, wk, b], i) => {
+    const y = i * (rh + gap);
+    g += `<text x="0" y="${y + rh/2 - 1}" style="fill:var(--ink);font-weight:${i === 2 ? 800 : 600};font-size:13.5px">${narrow ? lab.replace("Before the shock", "Pre-shock").replace("Latest week", "Latest") : lab}</text><text x="0" y="${y + rh/2 + 13}" style="font-size:11.5px">${fd(wk)}</text>`;
+    let x0 = 0;
+    for (const [kk, col, name, txt] of [["duty", "var(--duty)", "Fuel duty", "#1c1c1c"], ["vat", "var(--vat)", "VAT", "#1c1c1c"], ["rest", `var(--${f})`, "Fuel and retail margin", f === "diesel" ? "#ffffff" : "#1c1c1c"]]) {
+      const x = X(x0), ww = X(x0 + b[kk]) - x;
+      g += `<rect x="${x}" y="${y}" width="${Math.max(0, ww - 2)}" height="${rh}" rx="5" fill="${col}" data-t="${esc(`<strong>${FN[f]}, week of ${fd(wk)}</strong>` + row("", name, f1(b[kk]) + "p") + row("", "Pump price", f1(b.pump) + "p"))}"/>`;
+      if (ww > 36) g += `<text x="${x + ww/2 - 1}" y="${y + rh/2 + 4.5}" text-anchor="middle" style="fill:${txt};font-weight:700;pointer-events:none">${f1(b[kk])}</text>`;
+      x0 += b[kk];
+    }
+    g += `<text x="${X(b.pump) + 6}" y="${y + rh/2 + 4.5}" style="fill:var(--ink);font-weight:800">${f1(b.pump)}p</text>`;
+  });
+  box.innerHTML = svg(w, h, g); bindTips(box);
+}
+
+function drawFill(f, tblId) {
+  const rows = D.fills.filter(r => r.fuel === f), maxE = Math.max(...D.fills.map(r => Math.abs(r.extra_year)));
+  const ic = l => l.includes("van") ? "v-van" : l.includes("SUV") ? "v-suv" : l.startsWith("Small") ? "v-city" : "v-hatch";
+  $(tblId).innerHTML = `<thead><tr><th>Vehicle</th><th>Tank</th><th>A year ago</th><th>Now</th><th style="text-align:left">Extra on a year ago</th><th>Since before the shock</th><th style="text-align:left">Example</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td><span class="vt"><svg class="vic" aria-hidden="true"><use href="#${ic(r.label)}"/></svg><b>${r.label}</b></span></td><td>${r.litres} litres</td><td>£${r.year_ago.toFixed(2)}</td><td><b>£${r.now.toFixed(2)}</b></td><td><div class="barcell"><div class="track"><div class="fill" style="width:${(Math.abs(r.extra_year) / maxE * 100).toFixed(1)}%;background:var(--${f})"></div></div><b>${money(r.extra_year)}</b></div></td><td>${money(r.extra_pre)}</td><td class="ex">${esc(r.example)}</td></tr>`).join("") + "</tbody>";
+}
+
+const av = n => D.sizes.find(r => r.label === n);
+const sizeNote = `Cars drive ${f0(D.params.car_km)} km a year (T&amp;E's EU assumption); vans ${f0(D.params.van_km)} km (DfT road traffic 2025: 58.8bn van-miles across 4.88m licensed vans). Real-world fuel use by size from the DESNZ 2026 greenhouse gas conversion factors; car sizes by engine size, van classes by weight. Pump prices only, so none of this rests on estimated volumes. 2025 prices adjusted to 2026 with ONS CPI.`;
+$("sizeNoteD").innerHTML = sizeNote; $("sizeNoteP").innerHTML = sizeNote;
+function drawSize(f, boxId) {
+  const box = $(boxId), w = Math.max(260, box.clientWidth), narrow = w < 560;
+  const groups = f === "diesel" ? [["diesel", "Car", "Diesel cars", "var(--diesel)", "v-hatch"], ["diesel", "Van", "Diesel vans", "var(--van)", "v-van"]] : [["petrol", "Car", "Petrol cars", "var(--petrol)", "v-hatch"]];
+  const list = D.sizes.filter(r => r.fuel === f);
+  const lw = narrow ? 80 : 250, rh = 26, gap = 8, ghead = 34;
+  const h = groups.length * ghead + list.length * (rh + gap) + (groups.length - 1) * 12;
+  const max = Math.max(...D.sizes.map(r => r.gbp)) * 1.14, X = v => lw + Math.max(0, v) / max * (w - lw - 6);
+  let g = "", y = 0;
+  groups.forEach(([ff, t, title, col, ic]) => {
+    g += `<use href="#${ic}" x="0" y="${y + 3}" width="40" height="20" style="color:${col};--hub:#fff"/><text x="48" y="${y + 19}" style="fill:var(--ink);font-weight:800;font-size:15px">${title}</text>`; y += ghead;
+    D.sizes.filter(r => r.fuel === ff && r.type === t).forEach(r => {
+      const name = r.average ? "Average" : r.label.replace(" car", "").replace(" van", "");
+      g += `<text x="0" y="${y + rh/2 + 4.5}" style="fill:var(--ink);font-weight:${r.average ? 800 : 500};font-size:13.5px">${name}${narrow || r.average ? "" : `<tspan style="fill:var(--muted);font-weight:500"> · ${esc(r.size)}</tspan>`}</text>`;
+      const tip = `<strong>${esc(r.label)}</strong>${row("", "Extra since 2 March", "£" + f0(r.gbp))}${row("", "Per week", "£" + f1(r.per_week))}${row("", "Fuel use", f1(r.l100) + " L/100 km")}${row("", "Distance", f0(r.km) + " km a year")}${row("", "Average rise", f1(r.avg_p) + "p a litre")}${r.common ? row("", "How common", esc(r.common)) : ""}`;
+      g += `<rect x="${lw}" y="${y}" width="${X(r.gbp) - lw}" height="${rh}" rx="6" fill="${col}" opacity="${r.average ? 1 : .55}" data-t="${esc(tip)}"/>`;
+      g += `<text x="${X(r.gbp) + 8}" y="${y + rh/2 + 5}" style="fill:var(--ink);font-weight:800;font-size:14px">£${f0(r.gbp)}</text>`;
+      y += rh + gap;
+    });
+    y += 12;
+  });
+  box.innerHTML = svg(w, h, g); bindTips(box);
+}
+
+// ---------------------------------------------------------------- 4 your car (DESNZ market segments)
+const SEGS = D.segments || [];
+let segKey = "Lower medium", segFuel = "petrol";
+if (!SEGS.length) { $("cars").hidden = true; document.querySelector('.bar nav a[href="#cars"]').hidden = true; }
+const carSvg = (ic, cls = "") => `<svg class="${cls}" viewBox="0 0 64 32" aria-hidden="true"><use href="#v-${ic}"/></svg>`;
+$("carsLead").innerHTML = `Pick a type of car to see what the shock has added to its fuel bill, what a year's fuel costs now, and what the same type of car would cost to run as a BEV charged at home. Fuel use by type is from the DESNZ 2026 greenhouse gas conversion factors (SMMT market segments); every car drives ${f0(D.params.car_km)} km (${f0(D.params.car_km / 1.609344)} miles) a year.`;
+function drawSegTiles() {
+  $("segTiles").innerHTML = SEGS.map(s => `<button class="tile" type="button" data-k="${esc(s.key)}" aria-pressed="${s.key === segKey}">${carSvg(s.icon)}<b>${esc(s.label)}</b><small>e.g. ${esc(s.example)}</small></button>`).join("");
+}
+$("segTiles").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; segKey = b.dataset.k; drawSegAll(); });
+function drawSegDetail() {
+  const s = SEGS.find(x => x.key === segKey), F = s[segFuel], col = `var(--${segFuel})`;
+  $("segHead").innerHTML = `${carSvg(s.icon)}<div><h3>${esc(s.label)}, ${segFuel}</h3><p class="sub">e.g. ${esc(s.example)} · ${f1(F.l100)} litres per 100 km (${f0(F.mpg)} mpg) · DESNZ segment “${esc(s.key)}”</p></div>`;
+  $("segStats").style.setProperty("--sc", col);
+  $("segStats").innerHTML = `
+    <div><div class="n">£${f0(F.gbp)}</div><div class="t">extra on fuel since 2 March (about £${f1(F.per_week)} a week), against the same weeks of 2025</div></div>
+    <div><div class="n">£${f0(F.year_now)}</div><div class="t">for a year's ${segFuel} at this week's price, against £${f0(F.year_then)} at last year's: <b>${F.year_now >= F.year_then ? "+" : "−"}£${f0(Math.abs(F.year_now - F.year_then))}</b></div></div>
+    <div><div class="n">${f1(F.ppm_now)}p</div><div class="t">a mile in fuel, against ${f1(F.ppm_then)}p a year ago</div></div>`;
+  $("segBev").hidden = !s.bev;
+  if (s.bev) $("segBev").innerHTML = `${icon("i-plug")}<div>The same type of car as a <b>BEV charged at home</b> costs <b>${f1(s.bev.ppm_now)}p a mile</b> on the Ofgem price cap: <b>£${f0(s.bev.year_now)} a year</b> in electricity, <b>£${f0(F.year_now - s.bev.year_now)} less</b> than ${segFuel} at today's price. A year ago it was ${f1(s.bev.ppm_then)}p a mile. Public rapid charging costs more (see Per mile below).</div>`;
+  $("segChartTitle").textContent = `Extra spent on ${segFuel} since 2 March, by type of car`;
+  $("segNote").innerHTML = `Each car drives ${f0(D.params.car_km)} km a year; real-world fuel use from the DESNZ 2026 greenhouse gas conversion factors by SMMT market segment (BEV: kWh per km for the same segment). A year's fuel = ${f0(D.params.car_km)} km at this week's pump price (or the Ofgem cap for the BEV), not adjusted for inflation; the extra since 2 March compares each week with the same week of 2025 in 2026 prices. Example models are illustrations of each segment.`;
+}
+function drawSeg() {
+  const box = $("chSeg"), w = Math.max(260, box.clientWidth), narrow = w < 560;
+  const iw = narrow ? 0 : 48, lw = iw + (narrow ? 112 : 150), rh = 28, gap = 8, h = SEGS.length * (rh + gap);
+  const max = Math.max(...SEGS.flatMap(s => [s.petrol.gbp, s.diesel.gbp])) * 1.14, X = v => lw + Math.max(0, v) / max * (w - lw - 6);
+  let g = "";
+  SEGS.forEach((s, i) => {
+    const y = i * (rh + gap), F = s[segFuel], on = s.key === segKey;
+    if (iw) g += `<use href="#v-${s.icon}" x="0" y="${y + 3}" width="${iw - 8}" height="${(iw - 8) / 2}" style="color:${on ? "var(--burgundy)" : "var(--muted)"};--hub:#fff"/>`;
+    g += `<text x="${iw}" y="${y + rh/2 + 5}" style="fill:var(--ink);font-weight:${on ? 800 : 500};font-size:13.5px">${esc(s.label)}</text>`;
+    g += `<rect x="${lw}" y="${y}" width="${X(F.gbp) - lw}" height="${rh}" rx="6" fill="var(--${segFuel})" opacity="${on ? 1 : .45}" style="cursor:pointer" data-k="${esc(s.key)}" data-t="${esc(`<strong>${esc(s.label)}, ${segFuel}</strong>` + row("", "Extra since 2 March", "£" + f0(F.gbp)) + row("", "A year's fuel now", "£" + f0(F.year_now)) + row("", "Per mile now", f1(F.ppm_now) + "p") + (s.bev ? row("", "As a BEV, per mile", f1(s.bev.ppm_now) + "p") : ""))}"/>`;
+    g += `<text x="${X(F.gbp) + 8}" y="${y + rh/2 + 5}" style="fill:var(--ink);font-weight:800;font-size:14px">£${f0(F.gbp)}</text>`;
+  });
+  box.innerHTML = svg(w, h, g); bindTips(box);
+  box.querySelectorAll("rect[data-k]").forEach(el => el.addEventListener("click", () => { segKey = el.getAttribute("data-k"); drawSegAll(); }));
+}
+function drawSegAll() { if (!SEGS.length) return; drawSegTiles(); drawSegDetail(); drawSeg(); }
+
+// ---------------------------------------------------------------- 6 per mile (running costs)
+const MILE = [["petrol", "Petrol car", "var(--petrol)", "#ff8754"], ["diesel", "Diesel car", "var(--diesel)", "#4d45ff"], ["bev_home", "BEV charged at home", "var(--bev)", "#039961"]];
+const pp = x => f1(x) + "p";
+const monthYear = s => MONTHS[pd(s).getUTCMonth()] + " " + pd(s).getUTCFullYear();
+if (!R) { $("mile").hidden = true; document.querySelector('.bar nav a[href="#mile"]').hidden = true; }
+else {
+  const N = R.now, Y0 = R.year_ago, en = R.elec_now, ey = R.elec_year_ago;
+  $("mileH").textContent = `A BEV charged at home costs ${pp(N.bev_home)} a mile; a petrol car ${pp(N.petrol)}`;
+  $("mileLead").innerHTML = `What an average car costs to run per mile in the week of ${fdl(P.latest)}. Petrol is up <span class="key key-orange">${sgn(N.petrol - Y0.petrol)}p a mile</span> and diesel <span class="key key-indigo">${sgn(N.diesel - Y0.diesel)}p</span> on a year ago. A BEV charged at home on the price cap costs ${pp(N.bev_home)}, ${Math.abs(N.bev_home - Y0.bev_home) < 0.05 ? "the same as" : (N.bev_home > Y0.bev_home ? sgn(N.bev_home - Y0.bev_home) + "p on" : sgn(N.bev_home - Y0.bev_home) + "p on")} a year ago.`;
+  $("mileNote").innerHTML = `Fuel and electricity only, including duty and VAT where charged; not adjusted for inflation. Average car from the DESNZ 2026 greenhouse gas conversion factors: petrol ${f1(R.l100.petrol)} L/100 km (${f1(282.481 / R.l100.petrol)} mpg), diesel ${f1(R.l100.diesel)} L/100 km (${f1(282.481 / R.l100.diesel)} mpg), BEV ${f1(R.kwh_km * R.km_per_mile * 100)} kWh per 100 miles. Home charging at the Ofgem price cap in force each week; a cheaper overnight tariff would cost less. The series starts in January 2025.`;
+  $("mileTblSub").textContent = `Week of ${fd(P.latest)} against the same week of ${pd(P.year_ago).getUTCFullYear()}`;
+  const rows = [["Petrol car", N.petrol, Y0.petrol, "var(--petrol)"], ["Diesel car", N.diesel, Y0.diesel, "var(--diesel)"],
+    ["BEV, charged at home", N.bev_home, Y0.bev_home, "var(--bev)"],
+    ["BEV, public slow or fast charger", N.bev_slow_fast, null, "var(--bev-2)"], ["BEV, public rapid charger", N.bev_rapid, null, "var(--bev-2)"]];
+  const mx = Math.max(...rows.map(r => r[1]));
+  $("mileTbl").innerHTML = `<thead><tr><th>Car</th><th>A year ago</th><th style="text-align:left">Now</th><th>Change</th></tr></thead><tbody>` +
+    rows.map(([lab, n, y, col]) => `<tr><td><b>${lab}</b></td><td>${y == null ? "–" : pp(y)}</td><td><div class="barcell"><div class="track"><div class="fill" style="width:${(n / mx * 100).toFixed(1)}%;background:${col}"></div></div><b>${pp(n)}</b></div></td><td>${y == null ? "–" : sgn(n - y) + "p"}</td></tr>`).join("") + "</tbody>";
+  $("publicNote").innerHTML = `Public charging at ${esc(R.public.source)} pay-as-you-go averages for ${monthYear(R.public.month)}: ${f0(R.public.slow_fast)}p per kWh on slow and fast chargers, ${f0(R.public.rapid)}p on rapid and ultra-rapid chargers. Rapid charging can cost more per mile than petrol; most BEV charging happens at home or work. Zapmap's average leaves out subscriptions and off-peak deals, so drivers often pay less.`;
+  const exUp = (en.ex_vat / ey.ex_vat - 1) * 100;
+  $("elecNote").innerHTML = `${en.vat === 0 ? `The government removed VAT from electricity from 1 October 2026 to 31 March 2027. ` : ""}Households pay ${en.rate.toFixed(2)}p per kWh from ${fdl(en.start)}, against ${ey.rate.toFixed(2)}p a year earlier; before VAT the price is ${exUp >= 0 ? "up" : "down"} ${f1(Math.abs(exUp))}%.${R.cap_stale ? ` <b>The cap from ${fdl(R.cap_next)} has not been added yet; the latest weeks use the previous rate.</b>` : ""} Standing charges are left out: households pay them whether or not they charge a car.`;
+
+  function drawMile() {
+    const box = $("chMile"), w = Math.max(280, box.clientWidth), narrow = w < 520, h = narrow ? 250 : 320;
+    const m = {l: 42, r: narrow ? 48 : 58, t: 20, b: 26}, S = R.series, n = S.dates.length;
+    const xs = S.dates.map(d => pd(d).getTime());
+    const hi = Math.ceil(Math.max(...S.petrol, ...S.diesel) / 5) * 5 + 1, lo = 0;
+    const X = t => m.l + (t - xs[0]) / (xs[n-1] - xs[0]) * (w - m.l - m.r);
+    const Yv = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
+    let g = yAxis(ticks(lo, hi, 4).map(v => [v, Yv(v)]), m.l, w - m.r, v => v + "p");
+    let d = pd(S.dates[0]); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+    const every = narrow ? 6 : 3;
+    while (d.getTime() <= xs[n-1]) {
+      if (d.getUTCMonth() % every === 0) g += `<text x="${X(d.getTime())}" y="${h - 6}" text-anchor="middle">${MON[d.getUTCMonth()]}${d.getUTCMonth() === 0 ? " " + d.getUTCFullYear() : ""}</text>`;
+      d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+    }
+    const sx = X(pd(W.start).getTime());
+    g += `<rect x="${sx}" y="${m.t}" width="${w - m.r - sx}" height="${h - m.t - m.b}" fill="var(--paper)" opacity=".7"/><line x1="${sx}" x2="${sx}" y1="${m.t - 8}" y2="${h - m.b}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${sx + 6}" y="${m.t + 4}" style="fill:var(--ink-2);font-weight:700">Oil shock</text>`;
+    for (const [k, , col] of MILE) {
+      const pts = S[k].map((v, i) => `${X(xs[i]).toFixed(1)},${Yv(v).toFixed(1)}`);
+      g += `<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const ly = Yv(S[k][n-1]);
+      g += `<circle cx="${X(xs[n-1])}" cy="${ly}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${X(xs[n-1]) + 8}" y="${ly + (k === "diesel" ? 12 : k === "petrol" ? -2 : 4)}" style="fill:var(--ink);font-weight:700">${f1(S[k][n-1])}</text>`;
+    }
+    g += `<line class="base" x1="${m.l}" x2="${w - m.r}" y1="${h - m.b}" y2="${h - m.b}"/><line id="mhair" x1="0" x2="0" y1="${m.t}" y2="${h - m.b}" stroke="var(--line-2)" visibility="hidden"/><g id="mdots"></g>`;
+    g += `<rect x="${m.l}" y="${m.t}" width="${w - m.l - m.r}" height="${h - m.t - m.b}" fill="transparent" id="mhit"/>`;
+    box.innerHTML = svg(w, h, g);
+    const tp = tipper(box), hit = box.querySelector("#mhit"), hair = box.querySelector("#mhair"), dots = box.querySelector("#mdots");
+    const move = ev => {
+      const r = box.querySelector("svg").getBoundingClientRect(), sc = w / r.width, x = (ev.clientX - r.left) * sc;
+      let i = 0, best = 1e18; xs.forEach((t, j) => { const dd = Math.abs(X(t) - x); if (dd < best) { best = dd; i = j; } });
+      const xx = X(xs[i]);
+      hair.setAttribute("x1", xx); hair.setAttribute("x2", xx); hair.setAttribute("visibility", "visible");
+      dots.innerHTML = MILE.map(([k, , col]) => `<circle cx="${xx}" cy="${Yv(S[k][i])}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/>`).join("");
+      tp.show(`<strong>Week of ${fd(S.dates[i])}</strong>` + MILE.map(([k, lab, , hex]) => row(hex, lab, pp(S[k][i]))).join("") + row("", "Electricity (price cap)", S.elec[i].toFixed(2) + "p/kWh"),
+        xx / sc, Yv(Math.max(S.petrol[i], S.diesel[i])) / sc);
+    };
+    hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+    hit.addEventListener("pointerleave", () => { tp.hide(); hair.setAttribute("visibility", "hidden"); dots.innerHTML = ""; });
+  }
+  $("copyMile").addEventListener("click", ev => {
+    const S = R.series, lines = ["Week commencing\tPetrol car p/mile\tDiesel car p/mile\tBEV at home p/mile\tElectricity p/kWh (Ofgem cap)"];
+    S.dates.forEach((d, i) => lines.push(`${d}\t${S.petrol[i].toFixed(2)}\t${S.diesel[i].toFixed(2)}\t${S.bev_home[i].toFixed(2)}\t${S.elec[i]}`));
+    copyText(lines.join("\n") + `\nAverage car, DESNZ 2026 GHG factors (petrol ${f1(R.l100.petrol)} L/100km, diesel ${f1(R.l100.diesel)} L/100km, BEV ${R.kwh_km.toFixed(3)} kWh/km). Sources: DESNZ weekly road fuel prices, Ofgem price cap.`, ev.currentTarget);
+  });
+  function drawElec() {
+    const box = $("chElec"), w = Math.max(260, box.clientWidth), narrow = w < 460, h = 250, m = {l: 34, r: 4, t: 22, b: 40};
+    const C = R.caps.filter(c => c.start <= P.latest), n = C.length;
+    const hi = Math.ceil(Math.max(...C.map(c => c.rate)) / 5) * 5 + 2;
+    const Yv = v => m.t + (hi - v) / hi * (h - m.t - m.b), bw = (w - m.l - m.r) / n;
+    let g = yAxis(ticks(0, hi, 4).map(v => [v, Yv(v)]), m.l, w - m.r, v => v + "p");
+    C.forEach((c, i) => {
+      const x = m.l + i * bw + bw * 0.14, ww = bw * 0.72, vat = c.rate - c.ex_vat, mo = pd(c.start);
+      const tip = esc(`<strong>${MON[mo.getUTCMonth()]} to ${MON[(mo.getUTCMonth() + 2) % 12]} ${mo.getUTCFullYear()}</strong>` + row("#039961", "Before VAT", c.ex_vat.toFixed(2) + "p") + row("#75a1f4", `VAT (${c.vat}%)`, vat.toFixed(2) + "p") + row("", "As paid", c.rate.toFixed(2) + "p"));
+      g += `<rect x="${x}" y="${Yv(c.ex_vat)}" width="${ww}" height="${Yv(0) - Yv(c.ex_vat)}" rx="4" fill="var(--bev)" data-t="${tip}"/>`;
+      if (vat > 0.005) g += `<rect x="${x}" y="${Yv(c.rate)}" width="${ww}" height="${Yv(c.ex_vat) - Yv(c.rate) - 1}" rx="3" fill="var(--vat)" data-t="${tip}"/>`;
+      g += `<text x="${x + ww/2}" y="${Yv(c.rate) - 6}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:${narrow ? 9.5 : 12}px">${c.rate.toFixed(2)}</text>`;
+      g += `<text x="${x + ww/2}" y="${h - 22}" text-anchor="middle" style="font-size:${narrow ? 10.5 : 12}px">${MON[mo.getUTCMonth()]}</text>`;
+      if (mo.getUTCMonth() === 0 || i === 0) g += `<text x="${x + ww/2}" y="${h - 6}" text-anchor="middle" style="fill:var(--ink-2);font-weight:700;font-size:12px">${mo.getUTCFullYear()}</text>`;
+    });
+    g += `<line class="base" x1="${m.l}" x2="${w - m.r}" y1="${Yv(0)}" y2="${Yv(0)}"/>`;
+    box.innerHTML = svg(w, h, g); bindTips(box);
+  }
+  window.drawRunning = () => { drawMile(); drawElec(); };
+}
+
+// ---------------------------------------------------------------- 5 your area (councils, DfT VEH0105/VEH0142 + ONS boundaries)
+const LA = /*__LA__*/;
+let arShare = 50, arSel = "Westminster", arBasis = "registered", arView = "now", drawAreas = () => {};
+if (!R || !LA || !LA.areas) { $("areas").hidden = true; document.querySelector('.bar nav a[href="#areas"]').hidden = true; }
+else {
+  const km = D.params.car_km, pPet = km * R.l100.petrol / 100 * now.petrol.pump / 100, pBev = km * R.kwh_km * R.elec_now.rate / 100, sv = pPet - pBev;
+  const RAW = LA.areas.map(([code, name, country, pc, pb, path, tc, tb]) => ({ code, name, country, pc, pb, path, tc, tb }));
+  const sumPc = RAW.reduce((x, a) => x + a.pc, 0), sumPb = RAW.reduce((x, a) => x + a.pb, 0);
+  const coCars = RAW.reduce((x, a) => x + a.tc - a.pc, 0), coBev = RAW.reduce((x, a) => x + a.tb - a.pb, 0);
+  const A = RAW.map(a => ({ ...a }));
+  const BASIS_NOTE = {
+    shared: `Every car counts, including ${f0(coCars)} company cars (${f0(coBev)} of them BEVs). DVLA records company cars at the leasing company's address, so they are shared out across areas in proportion to each area's privately kept cars, and company BEVs the same way. An allocation, not a local count.`,
+    registered: `Every car at the address DVLA holds. Company cars sit where the leasing company is registered, so areas such as Windsor and Maidenhead, Milton Keynes, Peterborough and Stockport carry fleets that are driven all over the country.`,
+    private: `Only cars kept by households, where they live. Company cars are left out (they are about a tenth of cars but half of all BEVs).`};
+  const setBasis = b => {
+    arBasis = b;
+    for (const a of A) {
+      if (b === "private") { a.cars = a.pc; a.bev = a.pb; }
+      else if (b === "registered") { a.cars = a.tc; a.bev = a.tb; }
+      else { a.cars = a.pc + coCars * a.pc / sumPc; a.bev = a.pb + coBev * a.pc / sumPc; }
+      a.share = a.cars ? a.bev / a.cars : 0;
+    }
+    $("arBasisNote").textContent = BASIS_NOTE[b];
+  };
+  setBasis(arBasis);
+  const todayShare = () => A.reduce((x, a) => x + a.bev, 0) / A.reduce((x, a) => x + a.cars, 0) * 100;
+  const today = todayShare();
+  const gbm = v => Math.abs(v) >= 1000 ? "£" + (v / 1000).toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "bn" : "£" + (v >= 10 ? f0(v) : f1(v)) + "m";
+  const save = (a, s) => a.cars * s / 100 * sv / 1e6;                                    // £m a year vs every car on petrol
+  const extra = (a, s) => a.cars * Math.max(0, s / 100 - a.share) * sv / 1e6;            // £m a year more than today
+  $("arLead").innerHTML = `What every council area's drivers would keep in fuel each year if more of their cars were BEVs charged at home. At this week's prices a BEV saves about <b>£${f0(sv)} a year</b>: £${f0(pPet)} of petrol against £${f0(pBev)} of home electricity, over ${f0(km)} km. Today <b>${f1(today)}%</b> of the UK's cars are BEVs (${f1(sumPb / sumPc * 100)}% of privately kept cars). Move the slider: the money stays in local pockets, in every postcode.`;
+  $("arPresets").innerHTML = [["Today", Math.round(today)], ["25%", 25], ["50%", 50], ["80% (2030 ZEV target)", 80], ["100%", 100]]
+    .map(([l, v]) => `<button class="pill" type="button" data-v="${v}" aria-pressed="${v === arShare}">${l}</button>`).join("");
+  $("arList").innerHTML = A.map(a => `<option value="${esc(a.name)}">`).join("");
+  $("arNote").innerHTML = `Licensed cars in each council area, end of June ${LA.q.slice(0, 4)} (DfT VEH0105 and VEH0142); the switch above sets how company cars are counted. Every car drives ${f0(km)} km a year; petrol at this week's pump price, BEVs charged at home on the Ofgem price cap. "Extra" is the saving on top of what today's BEVs already save. An illustration of running costs at today's prices, not a forecast. Boundaries: ONS Local Authority Districts (May 2024). Contains OS data © Crown copyright and database right 2024. Northern Ireland is shown but sits outside the GB ZEV mandate.`;
+  const COL = ["#b4d8f4", "#75a1f4", "#4d45ff", "#c2447a"];
+  const nice = v => { const m = Math.pow(10, Math.floor(Math.log10(v))); return Math.round(v / m * 2) / 2 * m; };
+  drawAreas = () => {
+    const nowV = arView === "now";
+    ["arSlider", "arSliderLab", "arPresets"].forEach(id => { $(id).hidden = nowV; });
+    if (nowV) return drawToday();
+    const s = arShare;
+    $("arPct").textContent = s + "%";
+    $("arSlider").value = s;
+    const tot = A.reduce((x, a) => x + save(a, s), 0), ext = A.reduce((x, a) => x + extra(a, s), 0);
+    $("arTot").innerHTML = `<div><span class="n">${gbm(tot)}</span><span class="t">a year kept by drivers across the UK's ${A.length} council areas if ${s}% of their ${arBasis === "private" ? "privately kept " : ""}cars were BEVs (${f1(todayShare())}% today)</span></div>
+      <div><span class="n">${gbm(ext)}</span><span class="t">a year more than today's BEVs already save (${gbm(A.reduce((x, a) => x + a.bev, 0) * sv / 1e6)})</span></div>`;
+    const vals = A.map(a => extra(a, s)).filter(v => v > 0).sort((p, q) => p - q);
+    const br = vals.length ? [0.25, 0.5, 0.75].map(q => nice(vals[Math.floor(q * (vals.length - 1))] || 1)) : [1, 2, 3];
+    const cls = v => v <= 0 ? null : v < br[0] ? 0 : v < br[1] ? 1 : v < br[2] ? 2 : 3;
+    const box = $("chMap");
+    let g = "";
+    for (const a of A) {
+      const v = extra(a, s), c = cls(v);
+      g += `<path d="${a.path}" fill="${c === null ? "#f4ebe3" : COL[c]}" stroke="#ffffff" stroke-width=".35" data-k="${esc(a.name)}" data-t="${esc(`<strong>${esc(a.name)}</strong>` + row("", "Cars", f0(a.cars)) + row("", "BEVs today", f1(a.share * 100) + "%") + row("", `Kept a year at ${s}%`, gbm(save(a, s))) + row("", "More than today", gbm(v)))}"/>`;
+    }
+    const sel = A.find(a => a.name === arSel);
+    if (sel) g += `<path d="${sel.path}" fill="none" stroke="#1c1c1c" stroke-width="1.6" style="pointer-events:none"/>`;
+    box.innerHTML = `<svg viewBox="0 0 ${LA.w} ${LA.h}" role="img" aria-label="Map of council areas coloured by extra fuel saving a year" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">${g}</svg>`;
+    bindTips(box);
+    box.querySelectorAll("path[data-k]").forEach(el => el.addEventListener("click", () => { arSel = el.getAttribute("data-k"); $("arSearch").value = arSel; drawAreas(); }));
+    const lab = v => gbm(v);
+    $("arLegend").innerHTML = `<span><i style="background:#f4ebe3"></i>Already there</span><span><i style="background:${COL[0]}"></i>under ${lab(br[0])}</span><span><i style="background:${COL[1]}"></i>${lab(br[0])}-${lab(br[1])}</span><span><i style="background:${COL[2]}"></i>${lab(br[1])}-${lab(br[2])}</span><span><i style="background:${COL[3]}"></i>${lab(br[2])}+</span><span class="cap">extra a year</span>`;
+    if (sel) $("arCard").innerHTML = `<h3>${esc(sel.name)}</h3><p class="sub">${esc(sel.country)} · ${f0(sel.cars)} ${arBasis === "private" ? "privately kept " : ""}cars · ${f0(sel.bev)} BEVs today (${f1(sel.share * 100)}%)${arBasis === "shared" ? " · company cars shared out" : ""}</p>
+      <div class="ar-num"><span class="n">${gbm(save(sel, s))}</span><span class="t">a year kept by local drivers if ${s}% of cars were BEVs</span></div>
+      <div class="ar-num"><span class="n">${gbm(sel.bev * sv / 1e6)}</span><span class="t">a year saved already by today's BEVs</span></div>
+      <div class="ar-num"><span class="n">${gbm(extra(sel, s))}</span><span class="t">a year more than today${sel.share * 100 >= s ? " (already past this share)" : ""}</span></div>
+      <div class="ar-num"><span class="n">${gbm(sel.cars * sv / 1e6)}</span><span class="t">a year if every car were a BEV</span></div>`;
+    const top = [...A].sort((p, q) => extra(q, s) - extra(p, s)).slice(0, 10);
+    $("arTop").innerHTML = `<thead><tr><th>Area</th><th>Cars</th><th>More than today, a year</th></tr></thead><tbody>` +
+      top.map(a => `<tr><td><b>${esc(a.name)}</b></td><td>${f0(a.cars)}</td><td><b>${gbm(extra(a, s))}</b></td></tr>`).join("") + "</tbody>";
+  };
+  // saving today: every area's BEVs x the yearly saving; ranked by saving per car (= BEV share)
+  function drawToday() {
+    const tot = A.reduce((x, a) => x + a.bev, 0) * sv / 1e6;
+    const vals = A.map(a => a.share * sv).sort((p, q) => p - q);
+    const br = [0.5, 0.75, 0.95].map(q => vals[Math.floor(q * (vals.length - 1))]);
+    const cls = v => v < br[0] ? 0 : v < br[1] ? 1 : v < br[2] ? 2 : 3;
+    $("arTot").innerHTML = `<div><span class="n">${gbm(tot)}</span><span class="t">a year saved already by today's ${f0(A.reduce((x, a) => x + a.bev, 0))} BEVs across the UK's ${A.length} council areas, at this week's prices</span></div>
+      <div><span class="n">£${f0(sv)}</span><span class="t">a year saved by each BEV charged at home instead of a petrol car</span></div>`;
+    let g = "";
+    for (const a of A) g += `<path d="${a.path}" fill="${COL[cls(a.share * sv)]}" stroke="#ffffff" stroke-width=".35" data-k="${esc(a.name)}" data-t="${esc(`<strong>${esc(a.name)}</strong>` + row("", "Cars", f0(a.cars)) + row("", "BEVs today", f0(a.bev) + " (" + f1(a.share * 100) + "%)") + row("", "Saved a year today", gbm(a.bev * sv / 1e6)) + row("", "Per car in the area", "£" + f0(a.share * sv)))}"/>`;
+    const sel = A.find(a => a.name === arSel);
+    if (sel) g += `<path d="${sel.path}" fill="none" stroke="#1c1c1c" stroke-width="1.6" style="pointer-events:none"/>`;
+    const box = $("chMap");
+    box.innerHTML = `<svg viewBox="0 0 ${LA.w} ${LA.h}" role="img" aria-label="Map of council areas coloured by fuel saved today per car" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">${g}</svg>`;
+    bindTips(box);
+    box.querySelectorAll("path[data-k]").forEach(el => el.addEventListener("click", () => { arSel = el.getAttribute("data-k"); $("arSearch").value = arSel; drawAreas(); }));
+    $("arLegend").innerHTML = `<span><i style="background:${COL[0]}"></i>under £${f0(br[0])}</span><span><i style="background:${COL[1]}"></i>£${f0(br[0])}-£${f0(br[1])}</span><span><i style="background:${COL[2]}"></i>£${f0(br[1])}-£${f0(br[2])}</span><span><i style="background:${COL[3]}"></i>£${f0(br[2])}+</span><span class="cap">saved a year per car in the area</span>`;
+    if (sel) $("arCard").innerHTML = `<h3>${esc(sel.name)}</h3><p class="sub">${esc(sel.country)} · ${f0(sel.cars)} cars · ${f0(sel.bev)} BEVs today (${f1(sel.share * 100)}%)</p>
+      <div class="ar-num"><span class="n">${gbm(sel.bev * sv / 1e6)}</span><span class="t">a year saved already by the area's BEVs</span></div>
+      <div class="ar-num"><span class="n">£${f0(sel.share * sv)}</span><span class="t">a year per car in the area, on average</span></div>
+      <div class="ar-num"><span class="n">${gbm((sel.cars - sel.bev) * sv / 1e6)}</span><span class="t">a year more if every other car switched</span></div>`;
+    const top = [...A].sort((p, q) => q.share - p.share).slice(0, 10);
+    $("arTopH").textContent = "Saving most today, per car";
+    $("arTop").innerHTML = `<thead><tr><th>Area</th><th>BEV share</th><th>Saved a year</th><th>Per car</th></tr></thead><tbody>` +
+      top.map(a => `<tr><td><b>${esc(a.name)}</b></td><td>${f1(a.share * 100)}%</td><td>${gbm(a.bev * sv / 1e6)}</td><td><b>£${f0(a.share * sv)}</b></td></tr>`).join("") + "</tbody>";
+  }
+  pills("arView", v => { arView = v; if (v === "share") $("arTopH").textContent = "Biggest savings at this share"; drawAreas(); });
+  $("arSlider").addEventListener("input", e => { arShare = +e.target.value; $("arPresets").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === arShare ? "true" : "false")); drawAreas(); });
+  pills("arPresets", v => { arShare = +v; drawAreas(); });
+  pills("arBasis", v => { setBasis(v); drawAreas(); });
+  $("arSearch").addEventListener("change", e => { const m = A.find(a => a.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (m) { arSel = m.name; drawAreas(); } });
+}
+
+// ---------------------------------------------------------------- method
+$("methodBody").innerHTML = `
+<div><h4>What the cost figure measures</h4><p>For each week since 2 March 2026: litres of road fuel × the price excluding duty and VAT, minus the same week of 2025 at 2025 prices adjusted for inflation. It measures the change in what road users paid for the fuel itself; taxes are left out, as in T&amp;E's EU briefing <i>A continent squeezed</i> (September 2026). If people buy less fuel in 2026, the figure goes down.</p>
+<h4>Estimated weeks</h4><p>HMRC publishes fuel volumes every six months. For weeks after ${fdl(W.measured_to)}, T&amp;E takes the 2025 volume for the same month and applies the average year-on-year change over the war months HMRC has published (${MONTHS[pd(D.gapfill.from).getUTCMonth()]} to ${MONTHS[pd(D.gapfill.to).getUTCMonth()]} 2026: diesel ${sgn(D.gapfill.diesel*100)}%, petrol ${sgn(D.gapfill.petrol*100)}%). This is an estimate, not data; when HMRC publishes new months the estimated share shrinks.</p></div>
+<div><h4>Sources</h4><ul>
+<li>Pump prices, duty and VAT: DESNZ <i>Weekly road fuel prices</i>, published every Tuesday</li>
+<li>Fuel volumes: HMRC <i>Hydrocarbon Oils Bulletin</i>, Table 2c (${esc(D.meta.hmrc_file)}), spread evenly over each month's days; biofuels excluded</li>
+<li>Road share: DESNZ DUKES Table 3.2 (${D.params.dukes_year}). Road transport uses ${f1(D.params.road_share_diesel*100)}% of full-duty diesel; construction and other off-road uses take the rest. All petrol is road fuel.</li>
+<li>Inflation: ONS CPI (D7BT), released ${esc(relRelease(D.meta.cpi_release))}</li>
+<li>Per vehicle: DESNZ 2026 greenhouse gas conversion factors; DfT road traffic and vehicle licensing statistics</li>
+<li>Types of car: DESNZ 2026 greenhouse gas conversion factors, cars by market segment (SMMT segments), petrol, diesel and BEV; example models are illustrations</li>
+<li>Vehicle split: DESNZ Energy Consumption in the UK 2025, Table C8</li>${R ? `
+<li>Population: ${esc(PP.source)} (${f1(PP.population / 1e6)} million)</li>
+<li>Electricity: Ofgem energy price cap, GB average unit rate for Direct Debit customers, as households pay it (5% VAT included to September 2026; no VAT on electricity from 1 October 2026 to 31 March 2027). Updated by hand each quarter.</li>
+<li>Public charging: ${esc(R.public.source)}, pay-as-you-go average for ${MONTHS[pd(R.public.month).getUTCMonth()]} ${pd(R.public.month).getUTCFullYear()}. Updated by hand.</li>
+<li>Cost per mile: DESNZ 2026 greenhouse gas conversion factors, average car (petrol ${f1(R.l100.petrol)} and diesel ${f1(R.l100.diesel)} litres per 100 km; BEV ${R.kwh_km.toFixed(3)} kWh per km)</li>` : ""}</ul></div>
+<div><h4>How it updates</h4><p>Every Tuesday, after DESNZ publishes, the tracker downloads the new prices and the latest CPI and checks for a new HMRC bulletin. It recalculates every figure and republishes only if all its checks pass. Last updated ${fdl(D.meta.built.slice(0,10))}.</p>
+<h4>Using these figures</h4><ul>
+<li>Quote a total together with its estimated part ("${gbp(T.all.total)}, of which ${gbp(T.all.estimated)} is estimated"), or the measured-only figure.</li>
+<li>Don't quote single weeks: the volume data swings from month to month.</li>
+<li>Per-vehicle and per-mile figures depend on the stated mileage and fuel use.</li>
+<li>The per-person figure is the total divided by the UK population, not what each person paid.</li>
+<li>Don't combine these figures with Dataforce or New AutoMotive registration data.</li></ul></div>`;
+
+// ---------------------------------------------------------------- controls
+function pills(id, set) {
+  const el = $(id);
+  el.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+    el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); set(b.dataset.v); });
+}
+pills("rangeOpts", v => { range = v; drawPrices(); });
+pills("viewOpts", v => { view = v; drawCost(); });
+pills("fuelOpts", v => { fuel = v; drawCost(); });
+pills("unitOpts", v => { unit = v; drawCost(); });
+pills("segFuelOpts", v => { segFuel = v; drawSegAll(); });
+function drawAll() {
+  drawPrices(); drawCost(); drawCum("chCumD", ["diesel"], false, true); drawCum("chCumP", ["petrol"], false, true); drawSplit();
+  drawLitre("diesel", "chLitreD"); drawLitre("petrol", "chLitreP"); drawFill("diesel", "fillTblD"); drawFill("petrol", "fillTblP");
+  drawSize("diesel", "chSizeD"); drawSize("petrol", "chSizeP"); drawSegAll(); drawAreas(); if (window.drawRunning) window.drawRunning();
+}
+drawAll();
+let rz, lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(drawAll, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+</script>
+</body>
+</html>

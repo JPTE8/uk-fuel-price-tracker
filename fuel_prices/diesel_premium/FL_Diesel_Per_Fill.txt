@@ -1,0 +1,7 @@
+Vehicle	Full tank, Oct 2025 (142.8p a litre)	Extra in Oct 2026 (+56.5p a litre)	Cost of a fill now (£)	Example	Tank (litres)	Extra vs before the crisis (£)	Extra excl. VAT (£)	Tank size source
+Small car	58.55	23.18	81.73	Vauxhall Corsa 1.5 diesel	41	23.73		Top Gear spec page
+Medium car	71.41	28.26	99.67	T&E's standard fill	50	28.93		T&E, A continent squeezed (workbook Params C10)
+Large SUV	114.25	45.21	159.46	BMW X5 30d	80	46.30		Autocar India / auto-data spec pages
+Small van	71.41	28.26	99.67	Citroën Berlingo 1.5 diesel	50	28.93	23.55	fastcarcheck spec page (3rd gen)
+Medium van	78.55	31.08	109.63	Ford Transit Custom 2.0 EcoBlue (2024 on)	55	31.83	25.91	Top Gear spec pages
+Large van	99.97	39.56	139.53	Ford Transit 2.0 EcoBlue	70	40.51	32.97	leasing spec sheet / used listing

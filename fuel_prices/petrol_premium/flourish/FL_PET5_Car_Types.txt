@@ -1,0 +1,10 @@
+Type of car	Petrol: a year now (£)	Same car as a BEV (£)	Extra petrol since 2 March (£)
+City car	1084	444	87
+Small hatchback	1184	504	95
+Family hatchback	1333	504	107
+Large family car	1539	573	123
+Executive car	1653	493	133
+Luxury car	2527	650	203
+Sports car	1935	836	155
+SUV or 4x4	1591	559	128
+People carrier	1479	598	119

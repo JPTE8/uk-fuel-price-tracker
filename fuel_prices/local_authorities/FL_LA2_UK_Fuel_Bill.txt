@@ -1,0 +1,4 @@
+Case	£bn a year	Note
+If every car ran on petrol	46.9	34.9 million cars x £1,345 of petrol a year
+Today (5.8% BEVs)	45.3	2,016,968 BEVs, the rest as petrol
+If every car were a BEV	18.7	34.9 million cars x £536 of home electricity a year

@@ -1,0 +1,38 @@
+<!-- The three-lane race that the Land's End map replaced in #s3 (2026-11-11). -->
+
+<!-- ===== CSS: the three-lane race ===== -->
+.race { margin-top: clamp(30px, 6vh, 60px); display: grid; gap: clamp(16px, 3vh, 30px); }
+.lane .lab { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: clamp(15px, 1.3vw, 18px); }
+.lane .lab small { font-weight: 600; color: var(--muted); font-size: 14px; }
+.lane .rd { position: relative; height: clamp(54px, 7vw, 84px); border-bottom: 3px solid var(--ink); margin-top: 2px; }
+.lane .trail { position: absolute; left: 0; bottom: -3px; height: 3px; width: 0; transition: width 2s cubic-bezier(.2,.8,.2,1); }
+.lane .car { position: absolute; bottom: -1px; left: 0; height: 100%; aspect-ratio: 200 / 80; transform: translateX(-100%); transition: left 2s cubic-bezier(.2,.8,.2,1), transform 2s cubic-bezier(.2,.8,.2,1); }
+.lane .car svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 600px) { .lane .mi small { display: none; } }
+.lane .mi { position: absolute; bottom: 12%; left: 0; padding-left: 14px; font: 600 clamp(22px, 3vw, 40px)/1 var(--sign); white-space: nowrap; transition: left 2s cubic-bezier(.2,.8,.2,1); }
+.lane .mi small { font: 600 14px var(--font); color: var(--muted); margin-left: 6px; }
+
+<!-- ===== HTML: #s3 with the three-lane race ===== -->
+<section class="s3" id="s3"><div class="wrap">
+  <p class="eyebrow" style="color:var(--berry)">Per mile</p>
+  <h2 id="raceH"></h2>
+  <p class="sub">The same money, three ways to fuel an average car.</p>
+  <div class="amt" role="group" aria-label="Amount" id="amt"><button data-v="10" aria-pressed="true">£10</button><button data-v="20" aria-pressed="false">£20</button><button data-v="50" aria-pressed="false">£50</button></div>
+  <div class="race" id="race"></div>
+  <p class="note" id="raceNote"></p>
+</div></section>
+
+<!-- ===== JS: the three-lane race ===== -->
+const N = D.ppm.now, LANES = [
+  ["BEV, mostly charged at home", D.bev_basis.home_share * D.bev_basis.night_rate / D.bev_basis.mi_per_kwh + (1 - D.bev_basis.home_share) * D.ppm.public.slow_fast * D.running.kwh_km * D.running_km_per_mile, "#039961", 1], ["Diesel car", N.diesel, "#4d45ff", 0],
+  ["Petrol car", N.petrol, "#ff8754", 0]];
+let amt = 10, seen = false;
+function race() { const best = Math.min(...LANES.map(l => l[1]));
+  $("raceH").innerHTML = `How far does <span class="grad">£${amt}</span> take you?`;
+  $("race").innerHTML = LANES.map(([who, p, col, bev]) => `<div class="lane"><div class="lab">${who}<small>${f1(p)}p a mile</small></div><div class="rd"><div class="trail" style="background:${col}" data-w="${best / p * 80}"></div><div class="car" data-w="${best / p * 80}">${carSvg(col, bev)}</div><div class="mi" data-w="${best / p * 80}">${f0(amt * 100 / p)}<small>miles</small></div></div></div>`).join("");
+  if (seen) requestAnimationFrame(() => requestAnimationFrame(go)); }
+function go() { document.querySelectorAll("#race [data-w]").forEach(el => { const v = `max(${el.dataset.w}%, ${Math.round(document.querySelector("#race .car").offsetWidth) + 4}px)`; if (el.classList.contains("trail")) el.style.width = v; else { el.style.left = v; if (el.classList.contains("car")) el.style.transform = "translateX(-100%)"; } }); }
+$("amt").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; $("amt").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); amt = +b.dataset.v; race(); });
+race();
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { seen = true; go(); o.disconnect(); } }, { threshold: .3 }).observe($("race"));
+$("raceNote").textContent = `Average car: petrol ${f1(D.running.l100.petrol)} L and diesel ${f1(D.running.l100.diesel)} L per 100 km, BEV ${f2(D.running.kwh_km)} kWh per km (DESNZ 2026). BEV charged ${Math.round(D.bev_basis.home_share * 100)}% at home overnight at ${D.bev_basis.night_rate}p per kWh and ${Math.round((1 - D.bev_basis.home_share) * 100)}% on public chargers.`;

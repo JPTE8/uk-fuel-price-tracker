@@ -1,0 +1,1020 @@
+BodyType,CO2_Band,YearFirstReg,Keepership,Number
+Cars,B: 1 to 50,2005,Private,1
+Cars,B: 1 to 50,2007,Private,1
+Cars,B: 1 to 50,2010,Private,2
+Cars,B: 1 to 50,2012,Private,2
+Cars,B: 1 to 50,2013,Private,1
+Cars,B: 1 to 50,2017,Private,2
+Cars,B: 1 to 50,2018,Private,1
+Cars,B: 1 to 50,2020,Private,1
+Cars,B: 1 to 50,2021,Company,2
+Cars,B: 1 to 50,2021,Private,1
+Cars,B: 1 to 50,2022,Private,1
+Cars,B: 1 to 50,2023,Company,1
+Cars,B: 1 to 50,2024,Company,3
+Cars,B: 1 to 50,2026,Company,1
+Cars,C: 51 to 75,2009,Private,1
+Cars,C: 51 to 75,2013,Private,1
+Cars,C: 51 to 75,2018,Private,1
+Cars,C: 51 to 75,2025,Company,2
+Cars,D: 76 to 90,2002,Company,2
+Cars,D: 76 to 90,2002,Private,22
+Cars,D: 76 to 90,2003,Private,5
+Cars,D: 76 to 90,2004,Private,1
+Cars,D: 76 to 90,2005,Private,1
+Cars,D: 76 to 90,2007,Private,3
+Cars,D: 76 to 90,2008,Private,2
+Cars,D: 76 to 90,2009,Company,53
+Cars,D: 76 to 90,2009,Private,1077
+Cars,D: 76 to 90,2010,Company,66
+Cars,D: 76 to 90,2010,Private,1173
+Cars,D: 76 to 90,2011,Company,51
+Cars,D: 76 to 90,2011,Private,1137
+Cars,D: 76 to 90,2012,Company,106
+Cars,D: 76 to 90,2012,Private,7056
+Cars,D: 76 to 90,2013,Company,255
+Cars,D: 76 to 90,2013,Private,14825
+Cars,D: 76 to 90,2014,Company,340
+Cars,D: 76 to 90,2014,Private,31954
+Cars,D: 76 to 90,2015,Company,608
+Cars,D: 76 to 90,2015,Private,40186
+Cars,D: 76 to 90,2016,Company,923
+Cars,D: 76 to 90,2016,Private,37800
+Cars,D: 76 to 90,2017,Company,876
+Cars,D: 76 to 90,2017,Private,21759
+Cars,D: 76 to 90,2018,Company,509
+Cars,D: 76 to 90,2018,Private,8282
+Cars,D: 76 to 90,2019,Company,263
+Cars,D: 76 to 90,2019,Private,1523
+Cars,D: 76 to 90,2020,Company,43
+Cars,D: 76 to 90,2020,Private,732
+Cars,D: 76 to 90,2021,Private,13
+Cars,D: 76 to 90,2022,Company,1
+Cars,D: 76 to 90,2022,Private,12
+Cars,D: 76 to 90,2023,Private,14
+Cars,D: 76 to 90,2024,Private,3
+Cars,D: 76 to 90,2025,Private,1
+Cars,D: 76 to 90,2026,Private,1
+Cars,E: 91 to 100,2007,Private,13
+Cars,E: 91 to 100,2008,Company,25
+Cars,E: 91 to 100,2008,Private,1068
+Cars,E: 91 to 100,2009,Company,41
+Cars,E: 91 to 100,2009,Private,2186
+Cars,E: 91 to 100,2010,Company,139
+Cars,E: 91 to 100,2010,Private,8290
+Cars,E: 91 to 100,2011,Company,284
+Cars,E: 91 to 100,2011,Private,22478
+Cars,E: 91 to 100,2012,Company,535
+Cars,E: 91 to 100,2012,Private,47440
+Cars,E: 91 to 100,2013,Company,1295
+Cars,E: 91 to 100,2013,Private,104345
+Cars,E: 91 to 100,2014,Company,1793
+Cars,E: 91 to 100,2014,Private,155379
+Cars,E: 91 to 100,2015,Company,2578
+Cars,E: 91 to 100,2015,Private,183585
+Cars,E: 91 to 100,2016,Company,2978
+Cars,E: 91 to 100,2016,Private,153809
+Cars,E: 91 to 100,2017,Company,2393
+Cars,E: 91 to 100,2017,Private,104037
+Cars,E: 91 to 100,2018,Company,1591
+Cars,E: 91 to 100,2018,Private,48518
+Cars,E: 91 to 100,2019,Company,1010
+Cars,E: 91 to 100,2019,Private,22911
+Cars,E: 91 to 100,2020,Company,372
+Cars,E: 91 to 100,2020,Private,5841
+Cars,E: 91 to 100,2021,Company,1
+Cars,E: 91 to 100,2021,Private,60
+Cars,E: 91 to 100,2022,Private,40
+Cars,E: 91 to 100,2023,Company,2
+Cars,E: 91 to 100,2023,Private,43
+Cars,E: 91 to 100,2024,Company,1
+Cars,E: 91 to 100,2024,Private,35
+Cars,E: 91 to 100,2025,Company,1
+Cars,E: 91 to 100,2025,Private,31
+Cars,E: 91 to 100,2026,Private,14
+Cars,F: 101 to 110,2002,Company,6
+Cars,F: 101 to 110,2002,Private,112
+Cars,F: 101 to 110,2003,Company,6
+Cars,F: 101 to 110,2003,Private,159
+Cars,F: 101 to 110,2004,Company,15
+Cars,F: 101 to 110,2004,Private,290
+Cars,F: 101 to 110,2005,Company,6
+Cars,F: 101 to 110,2005,Private,287
+Cars,F: 101 to 110,2006,Company,11
+Cars,F: 101 to 110,2006,Private,236
+Cars,F: 101 to 110,2007,Company,13
+Cars,F: 101 to 110,2007,Private,1059
+Cars,F: 101 to 110,2008,Company,124
+Cars,F: 101 to 110,2008,Private,5407
+Cars,F: 101 to 110,2009,Company,326
+Cars,F: 101 to 110,2009,Private,18893
+Cars,F: 101 to 110,2010,Company,515
+Cars,F: 101 to 110,2010,Private,36913
+Cars,F: 101 to 110,2011,Company,944
+Cars,F: 101 to 110,2011,Private,70951
+Cars,F: 101 to 110,2012,Company,1238
+Cars,F: 101 to 110,2012,Private,94810
+Cars,F: 101 to 110,2013,Company,1498
+Cars,F: 101 to 110,2013,Private,123176
+Cars,F: 101 to 110,2014,Company,2072
+Cars,F: 101 to 110,2014,Private,174773
+Cars,F: 101 to 110,2015,Company,2640
+Cars,F: 101 to 110,2015,Private,221331
+Cars,F: 101 to 110,2016,Company,3323
+Cars,F: 101 to 110,2016,Private,242645
+Cars,F: 101 to 110,2017,Company,3968
+Cars,F: 101 to 110,2017,Private,177640
+Cars,F: 101 to 110,2018,Company,3059
+Cars,F: 101 to 110,2018,Private,96929
+Cars,F: 101 to 110,2019,Company,2943
+Cars,F: 101 to 110,2019,Private,67556
+Cars,F: 101 to 110,2020,Company,977
+Cars,F: 101 to 110,2020,Private,14883
+Cars,F: 101 to 110,2021,Company,253
+Cars,F: 101 to 110,2021,Private,1096
+Cars,F: 101 to 110,2022,Company,629
+Cars,F: 101 to 110,2022,Private,1527
+Cars,F: 101 to 110,2023,Company,604
+Cars,F: 101 to 110,2023,Private,383
+Cars,F: 101 to 110,2024,Company,439
+Cars,F: 101 to 110,2024,Private,103
+Cars,F: 101 to 110,2025,Company,2
+Cars,F: 101 to 110,2025,Private,53
+Cars,F: 101 to 110,2026,Company,1
+Cars,F: 101 to 110,2026,Private,28
+Cars,G: 111 to 130,2002,Company,102
+Cars,G: 111 to 130,2002,Private,3587
+Cars,G: 111 to 130,2003,Company,142
+Cars,G: 111 to 130,2003,Private,4537
+Cars,G: 111 to 130,2004,Company,157
+Cars,G: 111 to 130,2004,Private,6730
+Cars,G: 111 to 130,2005,Company,212
+Cars,G: 111 to 130,2005,Private,8706
+Cars,G: 111 to 130,2006,Company,315
+Cars,G: 111 to 130,2006,Private,13031
+Cars,G: 111 to 130,2007,Company,513
+Cars,G: 111 to 130,2007,Private,24854
+Cars,G: 111 to 130,2008,Company,772
+Cars,G: 111 to 130,2008,Private,44014
+Cars,G: 111 to 130,2009,Company,1256
+Cars,G: 111 to 130,2009,Private,77901
+Cars,G: 111 to 130,2010,Company,1722
+Cars,G: 111 to 130,2010,Private,118848
+Cars,G: 111 to 130,2011,Company,1851
+Cars,G: 111 to 130,2011,Private,151549
+Cars,G: 111 to 130,2012,Company,2582
+Cars,G: 111 to 130,2012,Private,212796
+Cars,G: 111 to 130,2013,Company,2782
+Cars,G: 111 to 130,2013,Private,243229
+Cars,G: 111 to 130,2014,Company,3198
+Cars,G: 111 to 130,2014,Private,253501
+Cars,G: 111 to 130,2015,Company,3545
+Cars,G: 111 to 130,2015,Private,267944
+Cars,G: 111 to 130,2016,Company,4781
+Cars,G: 111 to 130,2016,Private,336031
+Cars,G: 111 to 130,2017,Company,5325
+Cars,G: 111 to 130,2017,Private,318908
+Cars,G: 111 to 130,2018,Company,5090
+Cars,G: 111 to 130,2018,Private,220236
+Cars,G: 111 to 130,2019,Company,6304
+Cars,G: 111 to 130,2019,Private,171405
+Cars,G: 111 to 130,2020,Company,2789
+Cars,G: 111 to 130,2020,Private,45852
+Cars,G: 111 to 130,2021,Company,2950
+Cars,G: 111 to 130,2021,Private,29135
+Cars,G: 111 to 130,2022,Company,3864
+Cars,G: 111 to 130,2022,Private,16597
+Cars,G: 111 to 130,2023,Company,6260
+Cars,G: 111 to 130,2023,Private,8761
+Cars,G: 111 to 130,2024,Company,4701
+Cars,G: 111 to 130,2024,Private,4285
+Cars,G: 111 to 130,2025,Company,2725
+Cars,G: 111 to 130,2025,Private,1680
+Cars,G: 111 to 130,2026,Company,1366
+Cars,G: 111 to 130,2026,Private,597
+Cars,H: 131 to 150,2002,Company,229
+Cars,H: 131 to 150,2002,Private,10764
+Cars,H: 131 to 150,2003,Company,210
+Cars,H: 131 to 150,2003,Private,9853
+Cars,H: 131 to 150,2004,Company,210
+Cars,H: 131 to 150,2004,Private,10784
+Cars,H: 131 to 150,2005,Company,298
+Cars,H: 131 to 150,2005,Private,15709
+Cars,H: 131 to 150,2006,Company,402
+Cars,H: 131 to 150,2006,Private,23734
+Cars,H: 131 to 150,2007,Company,570
+Cars,H: 131 to 150,2007,Private,37088
+Cars,H: 131 to 150,2008,Company,794
+Cars,H: 131 to 150,2008,Private,54856
+Cars,H: 131 to 150,2009,Company,890
+Cars,H: 131 to 150,2009,Private,69720
+Cars,H: 131 to 150,2010,Company,1303
+Cars,H: 131 to 150,2010,Private,102877
+Cars,H: 131 to 150,2011,Company,1753
+Cars,H: 131 to 150,2011,Private,133801
+Cars,H: 131 to 150,2012,Company,2127
+Cars,H: 131 to 150,2012,Private,159434
+Cars,H: 131 to 150,2013,Company,2288
+Cars,H: 131 to 150,2013,Private,169166
+Cars,H: 131 to 150,2014,Company,2393
+Cars,H: 131 to 150,2014,Private,179330
+Cars,H: 131 to 150,2015,Company,2675
+Cars,H: 131 to 150,2015,Private,175687
+Cars,H: 131 to 150,2016,Company,3436
+Cars,H: 131 to 150,2016,Private,176757
+Cars,H: 131 to 150,2017,Company,3863
+Cars,H: 131 to 150,2017,Private,163303
+Cars,H: 131 to 150,2018,Company,3316
+Cars,H: 131 to 150,2018,Private,126960
+Cars,H: 131 to 150,2019,Company,4633
+Cars,H: 131 to 150,2019,Private,121481
+Cars,H: 131 to 150,2020,Company,3812
+Cars,H: 131 to 150,2020,Private,67925
+Cars,H: 131 to 150,2021,Company,3560
+Cars,H: 131 to 150,2021,Private,45436
+Cars,H: 131 to 150,2022,Company,5257
+Cars,H: 131 to 150,2022,Private,23811
+Cars,H: 131 to 150,2023,Company,9652
+Cars,H: 131 to 150,2023,Private,19089
+Cars,H: 131 to 150,2024,Company,10489
+Cars,H: 131 to 150,2024,Private,13528
+Cars,H: 131 to 150,2025,Company,11639
+Cars,H: 131 to 150,2025,Private,8600
+Cars,H: 131 to 150,2026,Company,6726
+Cars,H: 131 to 150,2026,Private,2633
+Cars,I: 151 to 170,2002,Company,66
+Cars,I: 151 to 170,2002,Private,3373
+Cars,I: 151 to 170,2003,Company,120
+Cars,I: 151 to 170,2003,Private,5302
+Cars,I: 151 to 170,2004,Company,170
+Cars,I: 151 to 170,2004,Private,9938
+Cars,I: 151 to 170,2005,Company,307
+Cars,I: 151 to 170,2005,Private,17274
+Cars,I: 151 to 170,2006,Company,409
+Cars,I: 151 to 170,2006,Private,27272
+Cars,I: 151 to 170,2007,Company,681
+Cars,I: 151 to 170,2007,Private,41634
+Cars,I: 151 to 170,2008,Company,734
+Cars,I: 151 to 170,2008,Private,46394
+Cars,I: 151 to 170,2009,Company,791
+Cars,I: 151 to 170,2009,Private,51705
+Cars,I: 151 to 170,2010,Company,1112
+Cars,I: 151 to 170,2010,Private,69664
+Cars,I: 151 to 170,2011,Company,1189
+Cars,I: 151 to 170,2011,Private,76296
+Cars,I: 151 to 170,2012,Company,1068
+Cars,I: 151 to 170,2012,Private,65311
+Cars,I: 151 to 170,2013,Company,1315
+Cars,I: 151 to 170,2013,Private,80437
+Cars,I: 151 to 170,2014,Company,1587
+Cars,I: 151 to 170,2014,Private,90569
+Cars,I: 151 to 170,2015,Company,1837
+Cars,I: 151 to 170,2015,Private,75263
+Cars,I: 151 to 170,2016,Company,2156
+Cars,I: 151 to 170,2016,Private,57256
+Cars,I: 151 to 170,2017,Company,3043
+Cars,I: 151 to 170,2017,Private,49779
+Cars,I: 151 to 170,2018,Company,3298
+Cars,I: 151 to 170,2018,Private,71940
+Cars,I: 151 to 170,2019,Company,4071
+Cars,I: 151 to 170,2019,Private,82635
+Cars,I: 151 to 170,2020,Company,3266
+Cars,I: 151 to 170,2020,Private,45131
+Cars,I: 151 to 170,2021,Company,2362
+Cars,I: 151 to 170,2021,Private,24311
+Cars,I: 151 to 170,2022,Company,2696
+Cars,I: 151 to 170,2022,Private,13712
+Cars,I: 151 to 170,2023,Company,3003
+Cars,I: 151 to 170,2023,Private,10971
+Cars,I: 151 to 170,2024,Company,3651
+Cars,I: 151 to 170,2024,Private,10093
+Cars,I: 151 to 170,2025,Company,4041
+Cars,I: 151 to 170,2025,Private,9131
+Cars,I: 151 to 170,2026,Company,2150
+Cars,I: 151 to 170,2026,Private,2660
+Cars,J: 171 to 190,2002,Company,95
+Cars,J: 171 to 190,2002,Private,3232
+Cars,J: 171 to 190,2003,Company,96
+Cars,J: 171 to 190,2003,Private,4630
+Cars,J: 171 to 190,2004,Company,162
+Cars,J: 171 to 190,2004,Private,6200
+Cars,J: 171 to 190,2005,Company,263
+Cars,J: 171 to 190,2005,Private,11976
+Cars,J: 171 to 190,2006,Company,328
+Cars,J: 171 to 190,2006,Private,16062
+Cars,J: 171 to 190,2007,Company,517
+Cars,J: 171 to 190,2007,Private,28681
+Cars,J: 171 to 190,2008,Company,610
+Cars,J: 171 to 190,2008,Private,35375
+Cars,J: 171 to 190,2009,Company,753
+Cars,J: 171 to 190,2009,Private,43443
+Cars,J: 171 to 190,2010,Company,758
+Cars,J: 171 to 190,2010,Private,43864
+Cars,J: 171 to 190,2011,Company,763
+Cars,J: 171 to 190,2011,Private,39616
+Cars,J: 171 to 190,2012,Company,898
+Cars,J: 171 to 190,2012,Private,38409
+Cars,J: 171 to 190,2013,Company,1030
+Cars,J: 171 to 190,2013,Private,35229
+Cars,J: 171 to 190,2014,Company,1060
+Cars,J: 171 to 190,2014,Private,25462
+Cars,J: 171 to 190,2015,Company,1696
+Cars,J: 171 to 190,2015,Private,31219
+Cars,J: 171 to 190,2016,Company,1191
+Cars,J: 171 to 190,2016,Private,26926
+Cars,J: 171 to 190,2017,Company,1633
+Cars,J: 171 to 190,2017,Private,30869
+Cars,J: 171 to 190,2018,Company,2357
+Cars,J: 171 to 190,2018,Private,31573
+Cars,J: 171 to 190,2019,Company,3538
+Cars,J: 171 to 190,2019,Private,25996
+Cars,J: 171 to 190,2020,Company,2067
+Cars,J: 171 to 190,2020,Private,30438
+Cars,J: 171 to 190,2021,Company,1800
+Cars,J: 171 to 190,2021,Private,26462
+Cars,J: 171 to 190,2022,Company,1692
+Cars,J: 171 to 190,2022,Private,15142
+Cars,J: 171 to 190,2023,Company,2321
+Cars,J: 171 to 190,2023,Private,14857
+Cars,J: 171 to 190,2024,Company,5417
+Cars,J: 171 to 190,2024,Private,17715
+Cars,J: 171 to 190,2025,Company,7891
+Cars,J: 171 to 190,2025,Private,7317
+Cars,J: 171 to 190,2026,Company,5998
+Cars,J: 171 to 190,2026,Private,2983
+Cars,K: 191 to 225,2002,Company,67
+Cars,K: 191 to 225,2002,Private,2431
+Cars,K: 191 to 225,2003,Company,104
+Cars,K: 191 to 225,2003,Private,3274
+Cars,K: 191 to 225,2004,Company,155
+Cars,K: 191 to 225,2004,Private,6361
+Cars,K: 191 to 225,2005,Company,257
+Cars,K: 191 to 225,2005,Private,11494
+Cars,K: 191 to 225,2006,Company,412
+Cars,K: 191 to 225,2006,Private,19437
+Cars,K: 191 to 225,2007,Company,812
+Cars,K: 191 to 225,2007,Private,31363
+Cars,K: 191 to 225,2008,Company,858
+Cars,K: 191 to 225,2008,Private,32823
+Cars,K: 191 to 225,2009,Company,688
+Cars,K: 191 to 225,2009,Private,27261
+Cars,K: 191 to 225,2010,Company,815
+Cars,K: 191 to 225,2010,Private,29179
+Cars,K: 191 to 225,2011,Company,778
+Cars,K: 191 to 225,2011,Private,20731
+Cars,K: 191 to 225,2012,Company,780
+Cars,K: 191 to 225,2012,Private,19664
+Cars,K: 191 to 225,2013,Company,959
+Cars,K: 191 to 225,2013,Private,19976
+Cars,K: 191 to 225,2014,Company,1724
+Cars,K: 191 to 225,2014,Private,28741
+Cars,K: 191 to 225,2015,Company,1365
+Cars,K: 191 to 225,2015,Private,16257
+Cars,K: 191 to 225,2016,Company,1352
+Cars,K: 191 to 225,2016,Private,13940
+Cars,K: 191 to 225,2017,Company,763
+Cars,K: 191 to 225,2017,Private,6605
+Cars,K: 191 to 225,2018,Company,1039
+Cars,K: 191 to 225,2018,Private,11288
+Cars,K: 191 to 225,2019,Company,1737
+Cars,K: 191 to 225,2019,Private,16235
+Cars,K: 191 to 225,2020,Company,3190
+Cars,K: 191 to 225,2020,Private,25223
+Cars,K: 191 to 225,2021,Company,4560
+Cars,K: 191 to 225,2021,Private,16860
+Cars,K: 191 to 225,2022,Company,4874
+Cars,K: 191 to 225,2022,Private,11181
+Cars,K: 191 to 225,2023,Company,6525
+Cars,K: 191 to 225,2023,Private,17597
+Cars,K: 191 to 225,2024,Company,7477
+Cars,K: 191 to 225,2024,Private,14603
+Cars,K: 191 to 225,2025,Company,10886
+Cars,K: 191 to 225,2025,Private,13339
+Cars,K: 191 to 225,2026,Company,7406
+Cars,K: 191 to 225,2026,Private,6946
+Cars,L: 226 to 255,2002,Company,75
+Cars,L: 226 to 255,2002,Private,1691
+Cars,L: 226 to 255,2003,Company,90
+Cars,L: 226 to 255,2003,Private,2078
+Cars,L: 226 to 255,2004,Company,200
+Cars,L: 226 to 255,2004,Private,5005
+Cars,L: 226 to 255,2005,Company,376
+Cars,L: 226 to 255,2005,Private,10032
+Cars,L: 226 to 255,2006,Company,393
+Cars,L: 226 to 255,2006,Private,9196
+Cars,L: 226 to 255,2007,Company,351
+Cars,L: 226 to 255,2007,Private,8075
+Cars,L: 226 to 255,2008,Company,247
+Cars,L: 226 to 255,2008,Private,5281
+Cars,L: 226 to 255,2009,Company,352
+Cars,L: 226 to 255,2009,Private,7643
+Cars,L: 226 to 255,2010,Company,549
+Cars,L: 226 to 255,2010,Private,11450
+Cars,L: 226 to 255,2011,Company,661
+Cars,L: 226 to 255,2011,Private,13334
+Cars,L: 226 to 255,2012,Company,703
+Cars,L: 226 to 255,2012,Private,12990
+Cars,L: 226 to 255,2013,Company,568
+Cars,L: 226 to 255,2013,Private,9456
+Cars,L: 226 to 255,2014,Company,271
+Cars,L: 226 to 255,2014,Private,3113
+Cars,L: 226 to 255,2015,Company,237
+Cars,L: 226 to 255,2015,Private,2496
+Cars,L: 226 to 255,2016,Company,143
+Cars,L: 226 to 255,2016,Private,1317
+Cars,L: 226 to 255,2017,Company,108
+Cars,L: 226 to 255,2017,Private,946
+Cars,L: 226 to 255,2018,Company,159
+Cars,L: 226 to 255,2018,Private,1523
+Cars,L: 226 to 255,2019,Company,254
+Cars,L: 226 to 255,2019,Private,2468
+Cars,L: 226 to 255,2020,Company,1772
+Cars,L: 226 to 255,2020,Private,10711
+Cars,L: 226 to 255,2021,Company,1738
+Cars,L: 226 to 255,2021,Private,8938
+Cars,L: 226 to 255,2022,Company,2059
+Cars,L: 226 to 255,2022,Private,7264
+Cars,L: 226 to 255,2023,Company,2694
+Cars,L: 226 to 255,2023,Private,7580
+Cars,L: 226 to 255,2024,Company,2252
+Cars,L: 226 to 255,2024,Private,4420
+Cars,L: 226 to 255,2025,Company,3764
+Cars,L: 226 to 255,2025,Private,4088
+Cars,L: 226 to 255,2026,Company,2388
+Cars,L: 226 to 255,2026,Private,2688
+Cars,M: 256+,2002,Company,370
+Cars,M: 256+,2002,Private,7948
+Cars,M: 256+,2003,Company,370
+Cars,M: 256+,2003,Private,7460
+Cars,M: 256+,2004,Company,430
+Cars,M: 256+,2004,Private,8856
+Cars,M: 256+,2005,Company,500
+Cars,M: 256+,2005,Private,9606
+Cars,M: 256+,2006,Company,613
+Cars,M: 256+,2006,Private,11624
+Cars,M: 256+,2007,Company,730
+Cars,M: 256+,2007,Private,13860
+Cars,M: 256+,2008,Company,579
+Cars,M: 256+,2008,Private,11016
+Cars,M: 256+,2009,Company,395
+Cars,M: 256+,2009,Private,7746
+Cars,M: 256+,2010,Company,198
+Cars,M: 256+,2010,Private,3627
+Cars,M: 256+,2011,Company,31
+Cars,M: 256+,2011,Private,155
+Cars,M: 256+,2012,Company,7
+Cars,M: 256+,2012,Private,92
+Cars,M: 256+,2013,Company,5
+Cars,M: 256+,2013,Private,85
+Cars,M: 256+,2014,Company,12
+Cars,M: 256+,2014,Private,112
+Cars,M: 256+,2015,Company,13
+Cars,M: 256+,2015,Private,112
+Cars,M: 256+,2016,Company,14
+Cars,M: 256+,2016,Private,70
+Cars,M: 256+,2017,Company,12
+Cars,M: 256+,2017,Private,107
+Cars,M: 256+,2018,Company,9
+Cars,M: 256+,2018,Private,75
+Cars,M: 256+,2019,Company,2
+Cars,M: 256+,2019,Private,16
+Cars,M: 256+,2020,Company,144
+Cars,M: 256+,2020,Private,501
+Cars,M: 256+,2021,Company,151
+Cars,M: 256+,2021,Private,235
+Cars,M: 256+,2022,Company,61
+Cars,M: 256+,2022,Private,147
+Cars,M: 256+,2023,Company,202
+Cars,M: 256+,2023,Private,429
+Cars,M: 256+,2024,Company,135
+Cars,M: 256+,2024,Private,414
+Cars,M: 256+,2025,Company,193
+Cars,M: 256+,2025,Private,398
+Cars,M: 256+,2026,Company,53
+Cars,M: 256+,2026,Private,56
+Cars,[x],2002,Company,1175
+Cars,[x],2002,Private,28021
+Cars,[x],2003,Company,56
+Cars,[x],2003,Private,945
+Cars,[x],2004,Company,88
+Cars,[x],2004,Private,1128
+Cars,[x],2005,Company,115
+Cars,[x],2005,Private,1116
+Cars,[x],2006,Company,128
+Cars,[x],2006,Private,1358
+Cars,[x],2007,Company,108
+Cars,[x],2007,Private,1360
+Cars,[x],2008,Company,140
+Cars,[x],2008,Private,945
+Cars,[x],2009,Company,107
+Cars,[x],2009,Private,646
+Cars,[x],2010,Company,87
+Cars,[x],2010,Private,673
+Cars,[x],2011,Company,219
+Cars,[x],2011,Private,605
+Cars,[x],2012,Company,356
+Cars,[x],2012,Private,872
+Cars,[x],2013,Company,340
+Cars,[x],2013,Private,1077
+Cars,[x],2014,Company,261
+Cars,[x],2014,Private,598
+Cars,[x],2015,Company,356
+Cars,[x],2015,Private,648
+Cars,[x],2016,Company,332
+Cars,[x],2016,Private,639
+Cars,[x],2017,Company,198
+Cars,[x],2017,Private,486
+Cars,[x],2018,Company,210
+Cars,[x],2018,Private,535
+Cars,[x],2019,Company,203
+Cars,[x],2019,Private,475
+Cars,[x],2020,Company,199
+Cars,[x],2020,Private,1060
+Cars,[x],2021,Company,190
+Cars,[x],2021,Private,1938
+Cars,[x],2022,Company,169
+Cars,[x],2022,Private,929
+Cars,[x],2023,Company,272
+Cars,[x],2023,Private,1295
+Cars,[x],2024,Company,392
+Cars,[x],2024,Private,2361
+Cars,[x],2025,Company,373
+Cars,[x],2025,Private,1970
+Cars,[x],2026,Company,244
+Cars,[x],2026,Private,931
+Light goods vehicles,B: 1 to 50,2014,Company,1
+Light goods vehicles,B: 1 to 50,2015,Private,1
+Light goods vehicles,B: 1 to 50,2016,Private,1
+Light goods vehicles,B: 1 to 50,2021,Company,32
+Light goods vehicles,B: 1 to 50,2021,Private,1
+Light goods vehicles,B: 1 to 50,2022,Company,136
+Light goods vehicles,B: 1 to 50,2022,Private,4
+Light goods vehicles,B: 1 to 50,2023,Company,12
+Light goods vehicles,B: 1 to 50,2023,Private,1
+Light goods vehicles,B: 1 to 50,2024,Company,3
+Light goods vehicles,B: 1 to 50,2024,Private,1
+Light goods vehicles,B: 1 to 50,2025,Company,8
+Light goods vehicles,B: 1 to 50,2026,Company,4
+Light goods vehicles,C: 51 to 75,2004,Company,1
+Light goods vehicles,C: 51 to 75,2016,Private,1
+Light goods vehicles,C: 51 to 75,2018,Private,1
+Light goods vehicles,C: 51 to 75,2020,Company,2
+Light goods vehicles,C: 51 to 75,2021,Company,1
+Light goods vehicles,C: 51 to 75,2021,Private,1
+Light goods vehicles,C: 51 to 75,2023,Company,1
+Light goods vehicles,C: 51 to 75,2024,Company,5
+Light goods vehicles,C: 51 to 75,2025,Company,2
+Light goods vehicles,C: 51 to 75,2026,Company,1
+Light goods vehicles,D: 76 to 90,2012,Company,63
+Light goods vehicles,D: 76 to 90,2012,Private,74
+Light goods vehicles,D: 76 to 90,2013,Company,418
+Light goods vehicles,D: 76 to 90,2013,Private,539
+Light goods vehicles,D: 76 to 90,2014,Company,572
+Light goods vehicles,D: 76 to 90,2014,Private,631
+Light goods vehicles,D: 76 to 90,2015,Company,751
+Light goods vehicles,D: 76 to 90,2015,Private,633
+Light goods vehicles,D: 76 to 90,2016,Company,1174
+Light goods vehicles,D: 76 to 90,2016,Private,684
+Light goods vehicles,D: 76 to 90,2017,Company,236
+Light goods vehicles,D: 76 to 90,2017,Private,115
+Light goods vehicles,D: 76 to 90,2018,Company,1
+Light goods vehicles,D: 76 to 90,2018,Private,2
+Light goods vehicles,D: 76 to 90,2020,Private,1
+Light goods vehicles,D: 76 to 90,2022,Company,1
+Light goods vehicles,D: 76 to 90,2022,Private,1
+Light goods vehicles,D: 76 to 90,2023,Company,1
+Light goods vehicles,D: 76 to 90,2024,Company,2
+Light goods vehicles,D: 76 to 90,2024,Private,1
+Light goods vehicles,D: 76 to 90,2025,Company,1
+Light goods vehicles,D: 76 to 90,2025,Private,1
+Light goods vehicles,E: 91 to 100,2011,Private,2
+Light goods vehicles,E: 91 to 100,2012,Company,26
+Light goods vehicles,E: 91 to 100,2012,Private,52
+Light goods vehicles,E: 91 to 100,2013,Company,587
+Light goods vehicles,E: 91 to 100,2013,Private,766
+Light goods vehicles,E: 91 to 100,2014,Company,871
+Light goods vehicles,E: 91 to 100,2014,Private,1043
+Light goods vehicles,E: 91 to 100,2015,Company,1456
+Light goods vehicles,E: 91 to 100,2015,Private,1482
+Light goods vehicles,E: 91 to 100,2016,Company,1756
+Light goods vehicles,E: 91 to 100,2016,Private,1397
+Light goods vehicles,E: 91 to 100,2017,Company,1202
+Light goods vehicles,E: 91 to 100,2017,Private,839
+Light goods vehicles,E: 91 to 100,2018,Company,699
+Light goods vehicles,E: 91 to 100,2018,Private,358
+Light goods vehicles,E: 91 to 100,2019,Company,816
+Light goods vehicles,E: 91 to 100,2019,Private,120
+Light goods vehicles,E: 91 to 100,2020,Company,653
+Light goods vehicles,E: 91 to 100,2020,Private,167
+Light goods vehicles,E: 91 to 100,2021,Company,9
+Light goods vehicles,E: 91 to 100,2021,Private,2
+Light goods vehicles,E: 91 to 100,2022,Company,1
+Light goods vehicles,E: 91 to 100,2023,Company,1
+Light goods vehicles,E: 91 to 100,2023,Private,1
+Light goods vehicles,E: 91 to 100,2026,Company,3
+Light goods vehicles,E: 91 to 100,2026,Private,1
+Light goods vehicles,F: 101 to 110,2008,Private,1
+Light goods vehicles,F: 101 to 110,2011,Company,1
+Light goods vehicles,F: 101 to 110,2012,Company,309
+Light goods vehicles,F: 101 to 110,2012,Private,526
+Light goods vehicles,F: 101 to 110,2013,Company,247
+Light goods vehicles,F: 101 to 110,2013,Private,364
+Light goods vehicles,F: 101 to 110,2014,Company,432
+Light goods vehicles,F: 101 to 110,2014,Private,1153
+Light goods vehicles,F: 101 to 110,2015,Company,1281
+Light goods vehicles,F: 101 to 110,2015,Private,3067
+Light goods vehicles,F: 101 to 110,2016,Company,1602
+Light goods vehicles,F: 101 to 110,2016,Private,2642
+Light goods vehicles,F: 101 to 110,2017,Company,2325
+Light goods vehicles,F: 101 to 110,2017,Private,2833
+Light goods vehicles,F: 101 to 110,2018,Company,2110
+Light goods vehicles,F: 101 to 110,2018,Private,2048
+Light goods vehicles,F: 101 to 110,2019,Company,6310
+Light goods vehicles,F: 101 to 110,2019,Private,7420
+Light goods vehicles,F: 101 to 110,2020,Company,9613
+Light goods vehicles,F: 101 to 110,2020,Private,7843
+Light goods vehicles,F: 101 to 110,2021,Company,1074
+Light goods vehicles,F: 101 to 110,2021,Private,808
+Light goods vehicles,F: 101 to 110,2022,Company,3
+Light goods vehicles,F: 101 to 110,2022,Private,2
+Light goods vehicles,F: 101 to 110,2023,Company,6
+Light goods vehicles,F: 101 to 110,2023,Private,1
+Light goods vehicles,F: 101 to 110,2024,Company,9
+Light goods vehicles,F: 101 to 110,2025,Company,1
+Light goods vehicles,G: 111 to 130,2002,Private,1
+Light goods vehicles,G: 111 to 130,2005,Private,3
+Light goods vehicles,G: 111 to 130,2006,Company,1
+Light goods vehicles,G: 111 to 130,2006,Private,2
+Light goods vehicles,G: 111 to 130,2008,Private,2
+Light goods vehicles,G: 111 to 130,2009,Private,3
+Light goods vehicles,G: 111 to 130,2010,Company,1
+Light goods vehicles,G: 111 to 130,2010,Private,10
+Light goods vehicles,G: 111 to 130,2011,Private,9
+Light goods vehicles,G: 111 to 130,2012,Company,554
+Light goods vehicles,G: 111 to 130,2012,Private,2452
+Light goods vehicles,G: 111 to 130,2013,Company,3270
+Light goods vehicles,G: 111 to 130,2013,Private,7922
+Light goods vehicles,G: 111 to 130,2014,Company,5508
+Light goods vehicles,G: 111 to 130,2014,Private,17228
+Light goods vehicles,G: 111 to 130,2015,Company,7119
+Light goods vehicles,G: 111 to 130,2015,Private,19338
+Light goods vehicles,G: 111 to 130,2016,Company,13298
+Light goods vehicles,G: 111 to 130,2016,Private,25836
+Light goods vehicles,G: 111 to 130,2017,Company,19878
+Light goods vehicles,G: 111 to 130,2017,Private,32449
+Light goods vehicles,G: 111 to 130,2018,Company,21000
+Light goods vehicles,G: 111 to 130,2018,Private,28462
+Light goods vehicles,G: 111 to 130,2019,Company,23008
+Light goods vehicles,G: 111 to 130,2019,Private,23950
+Light goods vehicles,G: 111 to 130,2020,Company,13605
+Light goods vehicles,G: 111 to 130,2020,Private,9439
+Light goods vehicles,G: 111 to 130,2021,Company,4735
+Light goods vehicles,G: 111 to 130,2021,Private,2613
+Light goods vehicles,G: 111 to 130,2022,Company,3626
+Light goods vehicles,G: 111 to 130,2022,Private,761
+Light goods vehicles,G: 111 to 130,2023,Company,4418
+Light goods vehicles,G: 111 to 130,2023,Private,551
+Light goods vehicles,G: 111 to 130,2024,Company,1821
+Light goods vehicles,G: 111 to 130,2024,Private,205
+Light goods vehicles,G: 111 to 130,2025,Company,6
+Light goods vehicles,G: 111 to 130,2025,Private,4
+Light goods vehicles,G: 111 to 130,2026,Company,2
+Light goods vehicles,G: 111 to 130,2026,Private,2
+Light goods vehicles,H: 131 to 150,2002,Private,4
+Light goods vehicles,H: 131 to 150,2004,Private,2
+Light goods vehicles,H: 131 to 150,2005,Private,5
+Light goods vehicles,H: 131 to 150,2006,Private,28
+Light goods vehicles,H: 131 to 150,2007,Private,12
+Light goods vehicles,H: 131 to 150,2008,Private,12
+Light goods vehicles,H: 131 to 150,2009,Company,1
+Light goods vehicles,H: 131 to 150,2009,Private,25
+Light goods vehicles,H: 131 to 150,2010,Company,5
+Light goods vehicles,H: 131 to 150,2010,Private,41
+Light goods vehicles,H: 131 to 150,2011,Company,8
+Light goods vehicles,H: 131 to 150,2011,Private,103
+Light goods vehicles,H: 131 to 150,2012,Company,3222
+Light goods vehicles,H: 131 to 150,2012,Private,10870
+Light goods vehicles,H: 131 to 150,2013,Company,6272
+Light goods vehicles,H: 131 to 150,2013,Private,23817
+Light goods vehicles,H: 131 to 150,2014,Company,9065
+Light goods vehicles,H: 131 to 150,2014,Private,26070
+Light goods vehicles,H: 131 to 150,2015,Company,9912
+Light goods vehicles,H: 131 to 150,2015,Private,24631
+Light goods vehicles,H: 131 to 150,2016,Company,6866
+Light goods vehicles,H: 131 to 150,2016,Private,16181
+Light goods vehicles,H: 131 to 150,2017,Company,5818
+Light goods vehicles,H: 131 to 150,2017,Private,10304
+Light goods vehicles,H: 131 to 150,2018,Company,6609
+Light goods vehicles,H: 131 to 150,2018,Private,10207
+Light goods vehicles,H: 131 to 150,2019,Company,12198
+Light goods vehicles,H: 131 to 150,2019,Private,14186
+Light goods vehicles,H: 131 to 150,2020,Company,12781
+Light goods vehicles,H: 131 to 150,2020,Private,12312
+Light goods vehicles,H: 131 to 150,2021,Company,23711
+Light goods vehicles,H: 131 to 150,2021,Private,14562
+Light goods vehicles,H: 131 to 150,2022,Company,18003
+Light goods vehicles,H: 131 to 150,2022,Private,5524
+Light goods vehicles,H: 131 to 150,2023,Company,33462
+Light goods vehicles,H: 131 to 150,2023,Private,3608
+Light goods vehicles,H: 131 to 150,2024,Company,46343
+Light goods vehicles,H: 131 to 150,2024,Private,3292
+Light goods vehicles,H: 131 to 150,2025,Company,42174
+Light goods vehicles,H: 131 to 150,2025,Private,1681
+Light goods vehicles,H: 131 to 150,2026,Company,21828
+Light goods vehicles,H: 131 to 150,2026,Private,789
+Light goods vehicles,I: 151 to 170,2002,Company,1
+Light goods vehicles,I: 151 to 170,2002,Private,7
+Light goods vehicles,I: 151 to 170,2003,Private,8
+Light goods vehicles,I: 151 to 170,2004,Private,12
+Light goods vehicles,I: 151 to 170,2005,Company,1
+Light goods vehicles,I: 151 to 170,2005,Private,30
+Light goods vehicles,I: 151 to 170,2006,Private,26
+Light goods vehicles,I: 151 to 170,2007,Company,2
+Light goods vehicles,I: 151 to 170,2007,Private,60
+Light goods vehicles,I: 151 to 170,2008,Company,8
+Light goods vehicles,I: 151 to 170,2008,Private,128
+Light goods vehicles,I: 151 to 170,2009,Company,16
+Light goods vehicles,I: 151 to 170,2009,Private,153
+Light goods vehicles,I: 151 to 170,2010,Company,17
+Light goods vehicles,I: 151 to 170,2010,Private,119
+Light goods vehicles,I: 151 to 170,2011,Company,6
+Light goods vehicles,I: 151 to 170,2011,Private,77
+Light goods vehicles,I: 151 to 170,2012,Company,451
+Light goods vehicles,I: 151 to 170,2012,Private,2225
+Light goods vehicles,I: 151 to 170,2013,Company,945
+Light goods vehicles,I: 151 to 170,2013,Private,3955
+Light goods vehicles,I: 151 to 170,2014,Company,2078
+Light goods vehicles,I: 151 to 170,2014,Private,7843
+Light goods vehicles,I: 151 to 170,2015,Company,7671
+Light goods vehicles,I: 151 to 170,2015,Private,29220
+Light goods vehicles,I: 151 to 170,2016,Company,15126
+Light goods vehicles,I: 151 to 170,2016,Private,45442
+Light goods vehicles,I: 151 to 170,2017,Company,28268
+Light goods vehicles,I: 151 to 170,2017,Private,64608
+Light goods vehicles,I: 151 to 170,2018,Company,27568
+Light goods vehicles,I: 151 to 170,2018,Private,51122
+Light goods vehicles,I: 151 to 170,2019,Company,25158
+Light goods vehicles,I: 151 to 170,2019,Private,32724
+Light goods vehicles,I: 151 to 170,2020,Company,28285
+Light goods vehicles,I: 151 to 170,2020,Private,28418
+Light goods vehicles,I: 151 to 170,2021,Company,8334
+Light goods vehicles,I: 151 to 170,2021,Private,6204
+Light goods vehicles,I: 151 to 170,2022,Company,2100
+Light goods vehicles,I: 151 to 170,2022,Private,676
+Light goods vehicles,I: 151 to 170,2023,Company,8789
+Light goods vehicles,I: 151 to 170,2023,Private,1160
+Light goods vehicles,I: 151 to 170,2024,Company,8750
+Light goods vehicles,I: 151 to 170,2024,Private,767
+Light goods vehicles,I: 151 to 170,2025,Company,2569
+Light goods vehicles,I: 151 to 170,2025,Private,385
+Light goods vehicles,I: 151 to 170,2026,Company,1373
+Light goods vehicles,I: 151 to 170,2026,Private,83
+Light goods vehicles,J: 171 to 190,2002,Company,2
+Light goods vehicles,J: 171 to 190,2002,Private,22
+Light goods vehicles,J: 171 to 190,2003,Company,5
+Light goods vehicles,J: 171 to 190,2003,Private,48
+Light goods vehicles,J: 171 to 190,2004,Company,7
+Light goods vehicles,J: 171 to 190,2004,Private,79
+Light goods vehicles,J: 171 to 190,2005,Company,5
+Light goods vehicles,J: 171 to 190,2005,Private,83
+Light goods vehicles,J: 171 to 190,2006,Company,4
+Light goods vehicles,J: 171 to 190,2006,Private,66
+Light goods vehicles,J: 171 to 190,2007,Company,9
+Light goods vehicles,J: 171 to 190,2007,Private,66
+Light goods vehicles,J: 171 to 190,2008,Company,6
+Light goods vehicles,J: 171 to 190,2008,Private,44
+Light goods vehicles,J: 171 to 190,2009,Company,2
+Light goods vehicles,J: 171 to 190,2009,Private,42
+Light goods vehicles,J: 171 to 190,2010,Private,16
+Light goods vehicles,J: 171 to 190,2011,Company,1
+Light goods vehicles,J: 171 to 190,2011,Private,26
+Light goods vehicles,J: 171 to 190,2012,Company,1671
+Light goods vehicles,J: 171 to 190,2012,Private,11632
+Light goods vehicles,J: 171 to 190,2013,Company,4109
+Light goods vehicles,J: 171 to 190,2013,Private,24360
+Light goods vehicles,J: 171 to 190,2014,Company,6255
+Light goods vehicles,J: 171 to 190,2014,Private,29376
+Light goods vehicles,J: 171 to 190,2015,Company,10180
+Light goods vehicles,J: 171 to 190,2015,Private,35053
+Light goods vehicles,J: 171 to 190,2016,Company,9158
+Light goods vehicles,J: 171 to 190,2016,Private,28342
+Light goods vehicles,J: 171 to 190,2017,Company,18080
+Light goods vehicles,J: 171 to 190,2017,Private,30312
+Light goods vehicles,J: 171 to 190,2018,Company,29334
+Light goods vehicles,J: 171 to 190,2018,Private,38305
+Light goods vehicles,J: 171 to 190,2019,Company,34776
+Light goods vehicles,J: 171 to 190,2019,Private,33357
+Light goods vehicles,J: 171 to 190,2020,Company,27099
+Light goods vehicles,J: 171 to 190,2020,Private,16679
+Light goods vehicles,J: 171 to 190,2021,Company,35250
+Light goods vehicles,J: 171 to 190,2021,Private,23444
+Light goods vehicles,J: 171 to 190,2022,Company,29370
+Light goods vehicles,J: 171 to 190,2022,Private,12872
+Light goods vehicles,J: 171 to 190,2023,Company,38520
+Light goods vehicles,J: 171 to 190,2023,Private,8118
+Light goods vehicles,J: 171 to 190,2024,Company,63800
+Light goods vehicles,J: 171 to 190,2024,Private,6639
+Light goods vehicles,J: 171 to 190,2025,Company,48270
+Light goods vehicles,J: 171 to 190,2025,Private,2682
+Light goods vehicles,J: 171 to 190,2026,Company,29319
+Light goods vehicles,J: 171 to 190,2026,Private,1610
+Light goods vehicles,K: 191 to 225,2002,Company,19
+Light goods vehicles,K: 191 to 225,2002,Private,1699
+Light goods vehicles,K: 191 to 225,2003,Company,21
+Light goods vehicles,K: 191 to 225,2003,Private,1341
+Light goods vehicles,K: 191 to 225,2004,Company,29
+Light goods vehicles,K: 191 to 225,2004,Private,1222
+Light goods vehicles,K: 191 to 225,2005,Company,37
+Light goods vehicles,K: 191 to 225,2005,Private,1162
+Light goods vehicles,K: 191 to 225,2006,Company,18
+Light goods vehicles,K: 191 to 225,2006,Private,654
+Light goods vehicles,K: 191 to 225,2007,Company,66
+Light goods vehicles,K: 191 to 225,2007,Private,1370
+Light goods vehicles,K: 191 to 225,2008,Company,94
+Light goods vehicles,K: 191 to 225,2008,Private,1267
+Light goods vehicles,K: 191 to 225,2009,Company,37
+Light goods vehicles,K: 191 to 225,2009,Private,764
+Light goods vehicles,K: 191 to 225,2010,Company,17
+Light goods vehicles,K: 191 to 225,2010,Private,378
+Light goods vehicles,K: 191 to 225,2011,Company,17
+Light goods vehicles,K: 191 to 225,2011,Private,282
+Light goods vehicles,K: 191 to 225,2012,Company,4846
+Light goods vehicles,K: 191 to 225,2012,Private,18922
+Light goods vehicles,K: 191 to 225,2013,Company,13692
+Light goods vehicles,K: 191 to 225,2013,Private,47869
+Light goods vehicles,K: 191 to 225,2014,Company,21329
+Light goods vehicles,K: 191 to 225,2014,Private,61066
+Light goods vehicles,K: 191 to 225,2015,Company,30154
+Light goods vehicles,K: 191 to 225,2015,Private,59985
+Light goods vehicles,K: 191 to 225,2016,Company,36801
+Light goods vehicles,K: 191 to 225,2016,Private,57815
+Light goods vehicles,K: 191 to 225,2017,Company,25394
+Light goods vehicles,K: 191 to 225,2017,Private,24210
+Light goods vehicles,K: 191 to 225,2018,Company,30409
+Light goods vehicles,K: 191 to 225,2018,Private,23741
+Light goods vehicles,K: 191 to 225,2019,Company,41331
+Light goods vehicles,K: 191 to 225,2019,Private,28120
+Light goods vehicles,K: 191 to 225,2020,Company,36558
+Light goods vehicles,K: 191 to 225,2020,Private,20524
+Light goods vehicles,K: 191 to 225,2021,Company,43555
+Light goods vehicles,K: 191 to 225,2021,Private,22158
+Light goods vehicles,K: 191 to 225,2022,Company,45162
+Light goods vehicles,K: 191 to 225,2022,Private,14478
+Light goods vehicles,K: 191 to 225,2023,Company,56045
+Light goods vehicles,K: 191 to 225,2023,Private,9905
+Light goods vehicles,K: 191 to 225,2024,Company,48031
+Light goods vehicles,K: 191 to 225,2024,Private,6475
+Light goods vehicles,K: 191 to 225,2025,Company,57289
+Light goods vehicles,K: 191 to 225,2025,Private,3729
+Light goods vehicles,K: 191 to 225,2026,Company,29115
+Light goods vehicles,K: 191 to 225,2026,Private,1793
+Light goods vehicles,L: 226 to 255,2002,Company,5
+Light goods vehicles,L: 226 to 255,2002,Private,252
+Light goods vehicles,L: 226 to 255,2003,Company,3
+Light goods vehicles,L: 226 to 255,2003,Private,130
+Light goods vehicles,L: 226 to 255,2004,Company,17
+Light goods vehicles,L: 226 to 255,2004,Private,238
+Light goods vehicles,L: 226 to 255,2005,Company,51
+Light goods vehicles,L: 226 to 255,2005,Private,952
+Light goods vehicles,L: 226 to 255,2006,Company,49
+Light goods vehicles,L: 226 to 255,2006,Private,856
+Light goods vehicles,L: 226 to 255,2007,Company,21
+Light goods vehicles,L: 226 to 255,2007,Private,302
+Light goods vehicles,L: 226 to 255,2008,Company,23
+Light goods vehicles,L: 226 to 255,2008,Private,222
+Light goods vehicles,L: 226 to 255,2009,Company,18
+Light goods vehicles,L: 226 to 255,2009,Private,116
+Light goods vehicles,L: 226 to 255,2010,Company,3
+Light goods vehicles,L: 226 to 255,2010,Private,21
+Light goods vehicles,L: 226 to 255,2011,Company,5
+Light goods vehicles,L: 226 to 255,2011,Private,25
+Light goods vehicles,L: 226 to 255,2012,Company,2401
+Light goods vehicles,L: 226 to 255,2012,Private,6628
+Light goods vehicles,L: 226 to 255,2013,Company,4264
+Light goods vehicles,L: 226 to 255,2013,Private,10814
+Light goods vehicles,L: 226 to 255,2014,Company,3973
+Light goods vehicles,L: 226 to 255,2014,Private,8663
+Light goods vehicles,L: 226 to 255,2015,Company,3907
+Light goods vehicles,L: 226 to 255,2015,Private,6139
+Light goods vehicles,L: 226 to 255,2016,Company,5512
+Light goods vehicles,L: 226 to 255,2016,Private,7877
+Light goods vehicles,L: 226 to 255,2017,Company,5364
+Light goods vehicles,L: 226 to 255,2017,Private,6751
+Light goods vehicles,L: 226 to 255,2018,Company,5551
+Light goods vehicles,L: 226 to 255,2018,Private,7090
+Light goods vehicles,L: 226 to 255,2019,Company,5271
+Light goods vehicles,L: 226 to 255,2019,Private,5296
+Light goods vehicles,L: 226 to 255,2020,Company,4035
+Light goods vehicles,L: 226 to 255,2020,Private,3065
+Light goods vehicles,L: 226 to 255,2021,Company,45699
+Light goods vehicles,L: 226 to 255,2021,Private,23310
+Light goods vehicles,L: 226 to 255,2022,Company,50427
+Light goods vehicles,L: 226 to 255,2022,Private,13219
+Light goods vehicles,L: 226 to 255,2023,Company,68731
+Light goods vehicles,L: 226 to 255,2023,Private,11222
+Light goods vehicles,L: 226 to 255,2024,Company,69464
+Light goods vehicles,L: 226 to 255,2024,Private,6697
+Light goods vehicles,L: 226 to 255,2025,Company,46731
+Light goods vehicles,L: 226 to 255,2025,Private,4143
+Light goods vehicles,L: 226 to 255,2026,Company,19134
+Light goods vehicles,L: 226 to 255,2026,Private,1098
+Light goods vehicles,M: 256+,2002,Company,80
+Light goods vehicles,M: 256+,2002,Private,1129
+Light goods vehicles,M: 256+,2003,Company,8
+Light goods vehicles,M: 256+,2003,Private,149
+Light goods vehicles,M: 256+,2004,Company,3
+Light goods vehicles,M: 256+,2004,Private,128
+Light goods vehicles,M: 256+,2005,Company,9
+Light goods vehicles,M: 256+,2005,Private,231
+Light goods vehicles,M: 256+,2006,Company,13
+Light goods vehicles,M: 256+,2006,Private,218
+Light goods vehicles,M: 256+,2007,Company,15
+Light goods vehicles,M: 256+,2007,Private,197
+Light goods vehicles,M: 256+,2008,Company,15
+Light goods vehicles,M: 256+,2008,Private,181
+Light goods vehicles,M: 256+,2009,Company,19
+Light goods vehicles,M: 256+,2009,Private,75
+Light goods vehicles,M: 256+,2010,Company,13
+Light goods vehicles,M: 256+,2010,Private,29
+Light goods vehicles,M: 256+,2011,Company,2
+Light goods vehicles,M: 256+,2011,Private,26
+Light goods vehicles,M: 256+,2012,Company,534
+Light goods vehicles,M: 256+,2012,Private,1609
+Light goods vehicles,M: 256+,2013,Company,1279
+Light goods vehicles,M: 256+,2013,Private,3867
+Light goods vehicles,M: 256+,2014,Company,1892
+Light goods vehicles,M: 256+,2014,Private,5602
+Light goods vehicles,M: 256+,2015,Company,2355
+Light goods vehicles,M: 256+,2015,Private,7248
+Light goods vehicles,M: 256+,2016,Company,690
+Light goods vehicles,M: 256+,2016,Private,1464
+Light goods vehicles,M: 256+,2017,Company,107
+Light goods vehicles,M: 256+,2017,Private,42
+Light goods vehicles,M: 256+,2018,Company,37
+Light goods vehicles,M: 256+,2018,Private,25
+Light goods vehicles,M: 256+,2019,Company,221
+Light goods vehicles,M: 256+,2019,Private,138
+Light goods vehicles,M: 256+,2020,Company,3896
+Light goods vehicles,M: 256+,2020,Private,1407
+Light goods vehicles,M: 256+,2021,Company,17123
+Light goods vehicles,M: 256+,2021,Private,4581
+Light goods vehicles,M: 256+,2022,Company,17032
+Light goods vehicles,M: 256+,2022,Private,5599
+Light goods vehicles,M: 256+,2023,Company,22639
+Light goods vehicles,M: 256+,2023,Private,4346
+Light goods vehicles,M: 256+,2024,Company,22246
+Light goods vehicles,M: 256+,2024,Private,3018
+Light goods vehicles,M: 256+,2025,Company,29091
+Light goods vehicles,M: 256+,2025,Private,2449
+Light goods vehicles,M: 256+,2026,Company,10338
+Light goods vehicles,M: 256+,2026,Private,767
+Light goods vehicles,[x],2002,Company,11575
+Light goods vehicles,[x],2002,Private,126156
+Light goods vehicles,[x],2003,Company,2876
+Light goods vehicles,[x],2003,Private,28233
+Light goods vehicles,[x],2004,Company,4088
+Light goods vehicles,[x],2004,Private,37981
+Light goods vehicles,[x],2005,Company,4937
+Light goods vehicles,[x],2005,Private,45251
+Light goods vehicles,[x],2006,Company,6987
+Light goods vehicles,[x],2006,Private,59696
+Light goods vehicles,[x],2007,Company,9838
+Light goods vehicles,[x],2007,Private,74599
+Light goods vehicles,[x],2008,Company,11000
+Light goods vehicles,[x],2008,Private,75594
+Light goods vehicles,[x],2009,Company,10356
+Light goods vehicles,[x],2009,Private,62229
+Light goods vehicles,[x],2010,Company,15182
+Light goods vehicles,[x],2010,Private,85577
+Light goods vehicles,[x],2011,Company,21520
+Light goods vehicles,[x],2011,Private,109254
+Light goods vehicles,[x],2012,Company,11507
+Light goods vehicles,[x],2012,Private,51421
+Light goods vehicles,[x],2013,Company,415
+Light goods vehicles,[x],2013,Private,5479
+Light goods vehicles,[x],2014,Company,377
+Light goods vehicles,[x],2014,Private,5669
+Light goods vehicles,[x],2015,Company,427
+Light goods vehicles,[x],2015,Private,7242
+Light goods vehicles,[x],2016,Company,499
+Light goods vehicles,[x],2016,Private,8438
+Light goods vehicles,[x],2017,Company,530
+Light goods vehicles,[x],2017,Private,8744
+Light goods vehicles,[x],2018,Company,707
+Light goods vehicles,[x],2018,Private,9403
+Light goods vehicles,[x],2019,Company,623
+Light goods vehicles,[x],2019,Private,9876
+Light goods vehicles,[x],2020,Company,1275
+Light goods vehicles,[x],2020,Private,8800
+Light goods vehicles,[x],2021,Company,9736
+Light goods vehicles,[x],2021,Private,12553
+Light goods vehicles,[x],2022,Company,9411
+Light goods vehicles,[x],2022,Private,7321
+Light goods vehicles,[x],2023,Company,12434
+Light goods vehicles,[x],2023,Private,7588
+Light goods vehicles,[x],2024,Company,14203
+Light goods vehicles,[x],2024,Private,9494
+Light goods vehicles,[x],2025,Company,9685
+Light goods vehicles,[x],2025,Private,10083
+Light goods vehicles,[x],2026,Company,5733
+Light goods vehicles,[x],2026,Private,5926

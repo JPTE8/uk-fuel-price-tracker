@@ -1,0 +1,9 @@
+Vehicle,Extra diesel cost since 2 Mar (£),Type,Size,How common,Fuel use (L/100km),Fuel economy (mpg),Distance (km a year),Extra per week (£),"Extra per litre, average (p)",Price basis
+Small car,98,Car,Engine under 1.7 litres,39% of diesel cars registered 2008-25,5.5,51,"10,000",3.38,31.8,incl. duty and VAT
+Medium car,118,Car,Engine 1.7 to 2.0 litres,41% of diesel cars registered 2008-25,6.7,42,"10,000",4.06,31.8,incl. duty and VAT
+Large car,143,Car,Engine over 2.0 litres,20% of diesel cars registered 2008-25,8.1,35,"10,000",4.93,31.8,incl. duty and VAT
+Average diesel car,118,Car,All diesel cars,All diesel cars,6.7,42,"10,000",4.08,31.8,incl. duty and VAT
+Small van,175,Van,"Class I, up to 1.305 t",2% of diesel van mileage,6.1,46,"19,391",6.04,26.5,"excl. VAT (reclaimed), incl. duty"
+Medium van,214,Van,"Class II, 1.305 to 1.74 t",24% of diesel van mileage,7.5,38,"19,391",7.39,26.5,"excl. VAT (reclaimed), incl. duty"
+Large van,310,Van,"Class III, 1.74 to 3.5 t",74% of diesel van mileage,10.9,26,"19,391",10.70,26.5,"excl. VAT (reclaimed), incl. duty"
+Average diesel van,284,Van,All diesel vans up to 3.5 t,All diesel vans,10.0,28,"19,391",9.81,26.5,"excl. VAT (reclaimed), incl. duty"

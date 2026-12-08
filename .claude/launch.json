@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fuel-price-tracker",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "python", "-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "dashboards/fuel_price_tracker"],
+      "port": 8766
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "weekly_road_fuel_prices.csv": {
+    "url": "https://assets.publishing.service.gov.uk/media/6b0d8b80c29db7468056c277/CSV__2018_-__.csv",
+    "fetched": "2026-12-01",
+    "published": "2026-12-01T09:30:02+00:00",
+    "bytes": 20766
+  },
+  "ons_cpi_d7bt.csv": {
+    "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7bt/mm23",
+    "fetched": "2026-12-01",
+    "release": "18-11-2026",
+    "bytes": 11969
+  }
+}

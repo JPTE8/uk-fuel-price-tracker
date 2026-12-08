@@ -1,0 +1,351 @@
+<!-- Sections taken out of the live tracker for release 1 (user's review, 2026-11-11), to bring back in later releases.
+     The full template as it was is alongside: fuel_price_tracker_template_before_release1_2026-11-11.html.
+     Back in: CSS into <style>, each HTML section into <body> (checkout sat after the facts, 'Your car' before 'Your area',
+     'Explore the data' before the footer), JS inside main() after the big-facts code (the JS needs saveYear, MI, basisTxt,
+     bevYear, bevPpm, carSvg, pressed, A, today, which are all still on the page). D.shop and D.tanks are still sent by the build. -->
+
+<!-- ===== HTML: #spend section ===== -->
+<section class="spend" id="spend"><div class="wrap">
+  <p class="eyebrow">The checkout</p>
+  <h2 id="spendH"></h2>
+  <p class="sub" id="spendSub"></p>
+  <div class="checkout">
+    <div>
+      <div class="wallet"><div class="left" id="spLeft"></div><div class="lbl">left to spend</div><div class="bar2"><i id="spBar"></i></div></div>
+      <div class="shelf2" id="shelf"></div>
+      <div class="sp-btns"><button type="button" id="spLucky">Fill my basket for me</button><button type="button" id="spClear">Empty the basket</button></div>
+    </div>
+    <div class="till" id="till" aria-live="polite"></div>
+  </div>
+  <p class="note" id="spNote"></p>
+</div></section>
+
+<!-- ===== HTML: #tools section ===== -->
+<section class="tools-h" id="tools"><div class="wrap">
+  <p class="eyebrow">The tools</p>
+  <h2>Now make it <span class="grad">personal</span></h2>
+  <p>Your car, your tank, your council. Every figure updates each Tuesday.</p>
+</div></section>
+
+<!-- ===== HTML: #car section ===== -->
+<section class="tool alt" id="car"><div class="wrap">
+  <p class="eyebrow" style="color:var(--indigo)">Your car</p>
+  <h2>Pick your car, get your receipt</h2>
+  <div class="car-grid">
+    <div>
+      <div class="pills" role="group" aria-label="Fuel" id="carFuel"><button data-v="petrol" aria-pressed="true">Petrol</button><button data-v="diesel" aria-pressed="false">Diesel</button></div>
+      <div class="seg" id="seg"></div>
+      <div class="fill">
+        <div><label for="fillL" class="lit">Fill the tank: <span id="fillLv"></span> litres</label>
+          <input type="range" id="fillL" min="5" max="90" step="1" value="50">
+          <p class="note" style="margin-top:4px">Drag to fill up. This car's tank holds <b id="fillMax"></b> litres. The receipt follows.</p></div>
+        <div class="tanks"><div class="tank"><div class="v"><i id="tkThen" style="background:#b4d8f4"></i></div><b id="tkThenV"></b>a year ago</div>
+          <div class="tank"><div class="v"><i id="tkNow"></i></div><b id="tkNowV"></b>this week</div></div>
+      </div>
+      <p class="note" id="carNote"></p>
+    </div>
+    <div class="receipt" id="receipt" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- ===== HTML: #data section ===== -->
+<section class="explore" id="data"><div class="wrap">
+  <h2>Explore the data</h2>
+  <div class="ex-ctl">
+    <div class="pills" role="group" aria-label="Measure" id="exM"><button data-v="pump" aria-pressed="true">Pump price</button><button data-v="weekly" aria-pressed="false">Weekly extra cost</button><button data-v="total" aria-pressed="false">Running total</button><button data-v="mile" aria-pressed="false">Cost per mile</button></div>
+    <div class="ex-rng"><span id="exFromL"></span><input type="range" id="exFrom" aria-label="From"><input type="range" id="exTo" aria-label="To"><span id="exToL"></span></div>
+  </div>
+  <div id="chEx"></div>
+  <div class="legend" id="exLeg"></div>
+  <div class="ex-btns"><button class="btn" type="button" id="exCsv">Download this data</button><button class="btn" type="button" id="exPng">Download chart image</button></div>
+
+  <h3>Explore council savings</h3>
+  <p class="note" style="margin-top:6px">Press any heading to sort by it.</p>
+  <div class="tb-ctl"><input id="tbQ" placeholder="Search a council" aria-label="Search a council"><button class="btn" type="button" id="tbCsv">Download all areas</button><button class="btn" type="button" id="tbAll">Show all</button></div>
+  <div class="tbl"><table id="tb"></table></div>
+
+  <h3>Put the tracker on your site</h3>
+  <div class="embed">
+    <iframe id="wgFrame" title="Tracker widget preview" loading="lazy"></iframe>
+    <div><label for="wgLa" style="font-weight:800">Add your council or city (optional)</label><select id="wgLa"></select>
+      <textarea id="wgCode" readonly aria-label="Embed code"></textarea>
+      <div class="ex-btns"><button class="btn" type="button" id="wgCopy">Copy embed code</button></div>
+      <p class="note" style="margin-top:10px">The widget updates itself every Tuesday. The address in the code is the public tracker; it will work once this design is live.</p></div>
+  </div>
+  <details><summary>Sources and method</summary><ul id="methodList"></ul></details>
+</div></section>
+
+<!-- ===== CSS: full-screen stat screens ===== -->
+/* key stat screens */
+.stat { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; color: #fff; position: relative; overflow: hidden; }
+.stat .wrap { width: 100%; padding-top: 80px; padding-bottom: 80px; }
+.stat .k { font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.stat .num { font: 600 clamp(84px, 21vw, 330px)/.9 var(--sign); letter-spacing: -0.02em; margin: 10px 0 18px -0.03em; white-space: nowrap; }
+.stat .num small { font-size: .32em; letter-spacing: 0; margin-left: .15em; }
+.stat p { font-size: clamp(20px, 2.4vw, 34px); font-weight: 700; line-height: 1.2; max-width: 24ch; text-wrap: balance; }
+.stat .src { font-size: 14px; font-weight: 500; opacity: .8; margin-top: 16px; max-width: 60ch; }
+.stat .share { margin-top: 26px; border: 2px solid currentColor; background: none; color: inherit; font-weight: 800; font-size: 15px; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+.stat .share:hover { background: rgba(255,255,255,.16); }
+.stat.a { background: var(--orange); color: var(--ink); } .stat.b { background: var(--berry); } .stat.c { background: var(--green); }
+.stat::after { content: ""; position: absolute; right: -8vw; bottom: -8vw; width: 46vw; height: 46vw; border-radius: 50%; border: 5vw solid rgba(255,255,255,.12); pointer-events: none; }
+
+<!-- ===== CSS: checkout (first version) ===== -->
+/* spend the extra */
+.spend { padding: clamp(70px, 12vh, 130px) 0; background: var(--night); color: #fff; }
+.spend h2 { font-size: clamp(34px, 5.4vw, 78px); max-width: 15ch; }
+.spend .sub { color: var(--beige); font-size: clamp(17px, 1.4vw, 21px); margin-top: 16px; max-width: 50ch; }
+.wallet { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 28px; margin-top: 30px; }
+.wallet .left { font: 600 clamp(64px, 11vw, 150px)/.95 var(--sign); color: var(--orange); transition: color .3s; }
+.wallet .left.zero { color: var(--green-2); }
+.wallet .lbl { font-weight: 700; color: var(--beige); padding-bottom: 14px; }
+.wallet .bar2 { flex-basis: 100%; height: 10px; border-radius: 5px; background: rgba(255,255,255,.14); overflow: hidden; }
+.wallet .bar2 i { display: block; height: 100%; background: linear-gradient(90deg, var(--berry), var(--orange)); transition: width .4s; }
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+@media (max-width: 900px) { .shelf { grid-template-columns: repeat(2, 1fr); } }
+.item { text-align: left; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.22); color: #fff; border-radius: 18px; padding: 18px; cursor: pointer; transition: transform .15s, background .2s; position: relative; }
+.item:hover:not(:disabled) { background: rgba(255,255,255,.12); transform: translateY(-3px); }
+.item:active:not(:disabled) { transform: scale(.97); }
+.item:disabled { opacity: .35; cursor: not-allowed; }
+.item svg { width: 54px; height: 54px; display: block; margin-bottom: 12px; }
+.item b { display: block; font-size: 18px; line-height: 1.2; } .item span { display: block; font: 600 26px var(--sign); color: var(--orange); margin-top: 6px; }
+.item em { position: absolute; right: 12px; top: 12px; font-style: normal; font-weight: 800; font-size: 14px; background: var(--orange); color: var(--ink); border-radius: 999px; min-width: 28px; height: 28px; display: grid; place-items: center; padding: 0 8px; }
+.item em:empty { display: none; }
+.spend .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 22px; }
+.spend .reset { border: 0; background: none; color: var(--beige); text-decoration: underline; cursor: pointer; font-weight: 700; }
+.spend .msg { font-weight: 700; font-size: 18px; min-height: 1.5em; }
+.spend .note { color: rgba(240,220,205,.7); }
+
+<!-- ===== CSS: tools divider ===== -->
+.tools-h { background: var(--ink); color: #fff; padding: clamp(60px, 10vh, 110px) 0; }
+.tools-h h2 { font-size: clamp(38px, 6vw, 92px); }
+.tools-h p { color: var(--beige); font-size: 20px; margin-top: 14px; max-width: 46ch; }
+
+<!-- ===== CSS: your car ===== -->
+.car-grid { display: grid; grid-template-columns: 1fr 370px; gap: 44px; align-items: start; margin-top: 30px; }
+@media (max-width: 940px) { .car-grid { grid-template-columns: 1fr; } }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+@media (max-width: 560px) { .seg { grid-template-columns: repeat(2, 1fr); } }
+.seg button { text-align: left; border: 2px solid transparent; background: #fff; border-radius: 16px; padding: 12px 14px 14px; cursor: pointer; color: var(--muted); transition: all .15s; }
+.seg button svg { display: block; width: min(132px, 80%); height: auto; margin-bottom: 4px; overflow: visible; }
+.seg button b { display: block; font-size: 15.5px; color: var(--ink); } .seg button span { display: block; font-size: 12.5px; margin-top: 2px; }
+.seg button:hover { transform: translateY(-2px); }
+.seg button[aria-pressed="true"] { border-color: var(--ink); color: var(--indigo); box-shadow: 4px 4px 0 var(--ink); }
+.fill { display: grid; grid-template-columns: 1fr auto; gap: 18px 36px; align-items: center; margin-top: 18px; padding: 20px; background: #fff; border-radius: 16px; }
+@media (max-width: 600px) { .fill { grid-template-columns: 1fr; } }
+.fill input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; }
+.fill .lit { font-weight: 800; font-size: 22px; }
+.tanks { display: flex; gap: 18px; align-items: flex-end; }
+.tank { width: 92px; text-align: center; font-size: 13px; color: var(--ink-2); }
+.tank .v { height: 120px; border: 3px solid var(--ink); border-radius: 12px 12px 16px 16px; position: relative; overflow: hidden; background: var(--paper-2); }
+.tank .v i { position: absolute; left: 0; right: 0; bottom: 0; transition: height .25s; }
+.tank b { display: block; font: 600 22px var(--sign); color: var(--ink); margin-top: 6px; }
+.receipt { background: #fffef9; font: 400 15px/1.45 "Courier Prime", "Courier New", monospace; color: #222; padding: 26px 22px 34px; box-shadow: 0 14px 40px rgba(60,30,20,.2); transform: rotate(-1.4deg); position: sticky; top: 80px;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom left / 16px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom left / 16px 10px repeat-x; }
+@media (max-width: 940px) { .receipt { position: static; max-width: 380px; } }
+.receipt h3 { font: 700 19px "Courier Prime", monospace; text-align: center; letter-spacing: .06em; }
+.receipt .c { text-align: center; font-size: 13px; color: #555; }
+.receipt hr { border: 0; border-top: 1.5px dashed #999; margin: 12px 0; }
+.receipt .l { display: flex; justify-content: space-between; gap: 12px; }
+.receipt .l.t { font-weight: 700; font-size: 18px; } .receipt .l.x b { color: var(--berry); } .receipt .l.g b { color: var(--green); }
+.receipt .bc { height: 34px; margin-top: 14px; background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 5px, #222 5px 6px, transparent 6px 10px, #222 10px 13px, transparent 13px 15px); }
+
+<!-- ===== CSS: sticky stat screens ===== -->
+/* stat screens slide over each other */
+#stats .stat { position: sticky; top: 0; }
+
+<!-- ===== CSS: checkout shelf and till ===== -->
+/* the checkout: shelf with steppers */
+.shelf2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; }
+.p2 { background: #fffef9; color: var(--ink); border-radius: 14px; padding: 12px 12px 10px; position: relative; box-shadow: 0 5px 0 rgba(0,0,0,.35); transition: transform .15s, opacity .2s; }
+.p2.has { outline: 3px solid var(--orange); }
+.p2.no { opacity: .38; }
+.p2.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.p2 svg { width: 44px; height: 44px; display: block; }
+.p2 b { display: block; font-size: 15px; line-height: 1.2; min-height: 2.4em; margin-top: 6px; }
+.p2 .pr { font: 600 19px var(--sign); }
+.p2 .st { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; background: var(--paper-2); border-radius: 999px; padding: 3px; }
+.p2 .st button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font: 700 20px/1 var(--font); cursor: pointer; }
+.p2 .st button:disabled { background: #cfc6bd; cursor: not-allowed; }
+.p2 .st span { font: 600 18px var(--sign); min-width: 2ch; text-align: center; }
+.sp-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sp-btns button { border: 2px solid #fff; background: none; color: #fff; font-weight: 800; font-size: 14.5px; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.sp-btns button:hover { background: #fff; color: var(--ink); }
+.till .l button { border: 0; background: none; color: #999; cursor: pointer; font: 700 14px "Courier Prime", monospace; padding: 0 0 0 6px; }
+@media (min-width: 901px) { .till { position: sticky; top: 76px; } }
+.checkout { display: grid; grid-template-columns: 1fr 340px; gap: clamp(20px, 3vw, 44px); align-items: start; margin-top: 30px; }
+.checkout > div { min-width: 0; }
+@media (max-width: 900px) { .checkout { grid-template-columns: 1fr; } }
+.wallet { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; }
+.belt { margin-top: 22px; position: relative; border-radius: 18px; background: #17060d; border: 2px solid rgba(255,255,255,.2); overflow: hidden; padding: 22px 0 18px; }
+.belt::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 10px, transparent 10px 28px); animation: belt 1.2s linear infinite; }
+.belt .run { display: flex; gap: 14px; width: max-content; animation: slide 80s linear infinite; padding-left: 14px; }
+.belt:hover .run, .belt:focus-within .run { animation-play-state: paused; }
+@keyframes belt { to { background-position: -28px 0; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+.prod { width: 158px; flex: none; text-align: left; background: #fffef9; color: var(--ink); border: 0; border-radius: 14px; padding: 14px; cursor: pointer; position: relative; transition: transform .15s, opacity .2s; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+.prod:hover:not(:disabled) { transform: translateY(-5px) rotate(-1.5deg); }
+.prod:disabled { opacity: .3; cursor: not-allowed; }
+.prod.zap { animation: zap .35s; }
+@keyframes zap { 40% { transform: scale(.9); box-shadow: 0 0 0 4px var(--orange), 0 0 30px 6px var(--orange); } }
+.prod svg { width: 56px; height: 56px; display: block; margin-bottom: 8px; }
+.prod b { display: block; font-size: 15.5px; line-height: 1.2; min-height: 2.4em; }
+.prod span { display: inline-block; margin-top: 8px; font: 600 20px var(--sign); background: var(--orange); padding: 2px 9px; border-radius: 6px; transform: rotate(-3deg); }
+.belt-h { color: var(--beige); font-weight: 700; font-size: 14.5px; margin-top: 12px; }
+.till { background-color: #fffef9; color: #222; font: 400 14.5px/1.45 "Courier Prime", "Courier New", monospace; padding: 22px 20px 30px; transform: rotate(1.2deg); box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom left / 16px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7.5px, transparent 8px) bottom left / 16px 10px repeat-x; }
+.till h3 { font: 700 18px "Courier Prime", monospace; text-align: center; letter-spacing: .06em; }
+.till .c { text-align: center; font-size: 12.5px; color: #555; }
+.till hr { border: 0; border-top: 1.5px dashed #999; margin: 10px 0; }
+.till .l { display: flex; justify-content: space-between; gap: 10px; }
+.till .l.new { animation: print .3s; }
+.till .items { max-height: 300px; overflow-y: auto; }
+.till .l.t { font-weight: 700; font-size: 17px; }
+.till .empty { color: #888; text-align: center; padding: 14px 0; }
+@keyframes print { from { opacity: 0; transform: translateY(-8px); } }
+.till .reset { display: block; width: 100%; margin-top: 14px; border: 1.5px solid #222; background: none; font: 700 14px "Courier Prime", monospace; padding: 8px; cursor: pointer; }
+
+<!-- ===== CSS: explore (chart controls) ===== -->
+/* explore the data */
+.explore { padding: clamp(60px, 9vh, 100px) 0; background: #fff; }
+.explore h2 { font-size: clamp(32px, 4.4vw, 60px); max-width: 16ch; }
+.explore .sub { color: var(--ink-2); font-size: clamp(17px, 1.4vw, 20px); margin-top: 14px; max-width: 60ch; }
+.explore .pills { background: var(--paper-2); box-shadow: none; }
+.ex-ctl { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-top: 26px; }
+.ex-rng { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 14.5px; flex: 1; min-width: 260px; }
+.ex-rng input { flex: 1; accent-color: var(--ink); }
+#chEx { margin-top: 14px; } #chEx svg { display: block; width: 100%; height: auto; }
+
+<!-- ===== CSS: explore (council table) ===== -->
+.explore h3 { font-size: 24px; font-weight: 900; margin-top: 54px; }
+.tb-ctl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+.tb-ctl input { font: inherit; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 10px; min-width: 240px; }
+.tbl { overflow-x: auto; margin-top: 12px; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.tbl th { text-align: right; padding: 9px 10px; border-bottom: 2px solid var(--ink); cursor: pointer; white-space: nowrap; user-select: none; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl th::after { content: " ↕"; opacity: .35; } .tbl th[aria-sort]::after { content: " ▼"; opacity: 1; color: var(--berry); } .tbl th[aria-sort="ascending"]::after { content: " ▲"; }
+.tbl th:hover { background: var(--paper-2); } .tbl tbody tr:hover { background: var(--paper); }
+.tbl .rk { display: inline-block; min-width: 2.4em; color: var(--muted); font: 600 15px var(--sign); }
+.tbl .sb { display: inline-block; width: 90px; height: 8px; border-radius: 4px; background: var(--paper-2); margin-right: 8px; vertical-align: middle; overflow: hidden; } .tbl .sb i { display: block; height: 100%; background: var(--green); }
+.tbl td b { font: 600 17px var(--sign); }
+.tbl td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+
+<!-- ===== JS: checkout ===== -->
+/* the checkout: spend a year's saving from switching to a BEV */
+const ic = d => `<svg viewBox="0 0 48 48" fill="none" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  pint: '<path d="M15 8h18l-2 32H17z" fill="#ff8754" fill-opacity=".35"/><path d="M15.5 16h17"/>',
+  coffee: '<path d="M14 16h20l-2 24H16zM12 16h24M18 10h12"/><path d="M16 26h16"/>',
+  chips: '<path d="M12 20h24l-8 22h-8z"/><path d="M17 20v-9M22 20V8M27 20V10M32 20v-7"/>',
+  cinema: '<path d="M8 15h32v6a3 3 0 0 0 0 6v6H8v-6a3 3 0 0 0 0-6z"/><path d="M29 15v18" stroke-dasharray="3 4"/>',
+  deal: '<path d="M7 37 24 9l17 28z"/><path d="M13 30h22"/>',
+  choc: '<path d="M10 17h28v15H10zM17 17v15M24 17v15M31 17v15"/>',
+  roll: '<path d="M9 28c0-6 5-8 15-8s15 2 15 8-5 8-15 8-15-2-15-8z"/><path d="M18 22l-3 12M26 21l-3 14M34 23l-3 11"/>',
+  shop: '<path d="M8 12h5l4 20h18l4-14H15"/><circle cx="20" cy="38" r="2.5"/><circle cx="33" cy="38" r="2.5"/>',
+  tv: '<rect x="6" y="12" width="36" height="22" rx="3"/><path d="M18 40h12M24 34v6M17 6l7 6 7-6"/>',
+  stream: '<rect x="7" y="11" width="34" height="22" rx="3"/><path d="M21 17l8 5-8 5z" fill="#c2447a" stroke="#c2447a"/><path d="M16 39h16"/>',
+  shoe: '<path d="M6 33c0-4 2-6 6-6l5-9 9 9c6 1 16 2 16 8v2H6z"/><path d="M6 33h36M20 22l-3 3M24 26l-3 3"/>',
+  case: '<path d="M9 16h30v22H9zM19 16v-5h10v5M9 26h30"/>',
+  gig: '<path d="M18 34a4 4 0 1 1-4-4h4V13l16-4v19a4 4 0 1 1-4-4h4"/>',
+  pump: '<path d="M10 40V12a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v28M7 40h24M14 14h10v8H14zM28 20h4a3 3 0 0 1 3 3v9a3 3 0 0 0 6 0V18l-5-5"/>' };
+const ITEMS = D.shop.map(([nm, pr, icon]) => [nm, pr === "tank" ? 50 * P.now.petrol.pump / 100 : pr, ic(ICON[icon])]);
+const budget = saveYear; let qty = ITEMS.map(() => 0);
+const spent = () => qty.reduce((t, n, i) => t + n * ITEMS[i][1], 0);
+function till() { const left = budget - spent() + 1e-9, cheapest = Math.min(...ITEMS.map(i => i[1])), done = left < cheapest;
+  $("spLeft").textContent = "£" + f2(Math.max(0, left)); $("spLeft").classList.toggle("zero", done); $("spBar").style.width = Math.max(0, left / budget * 100) + "%";
+  ITEMS.forEach(([nm, pr], i) => { const c = $("shelf").children[i]; c.classList.toggle("has", qty[i] > 0); c.classList.toggle("no", pr > left && !qty[i]);
+    c.querySelector(".n").textContent = qty[i]; c.querySelector(".minus").disabled = !qty[i]; c.querySelector(".plus").disabled = pr > left; });
+  const got = qty.map((n, i) => [n, i]).filter(q => q[0]);
+  $("till").innerHTML = `<h3>T&amp;E SUPERMARKET</h3><p class="c">Budget: a year's fuel saving with a BEV</p><p class="c">£${f2(budget)}</p><hr><div class="items">` +
+    (got.length ? got.map(([n, i]) => `<div class="l"><span>${n > 1 ? n + " × " : ""}${ITEMS[i][0]}</span><b>£${f2(ITEMS[i][1] * n)}<button type="button" data-rm="${i}" aria-label="Remove one ${ITEMS[i][0]}">×</button></b></div>`).join("") : `<p class="empty">Your basket is empty.<br>Press + on anything you fancy.</p>`) +
+    `</div><hr><div class="l t"><span>SPENT</span><b>£${f2(spent())}</b></div><div class="l"><span>Left</span><b>£${f2(Math.max(0, left))}</b></div>` +
+    (done && got.length ? `<hr><p class="c">All spent. Or keep the petrol car and hand it over at the pump.</p>` : ""); }
+$("shelf").innerHTML = ITEMS.map(([nm, pr, svg], i) => `<div class="p2" data-i="${i}">${svg}<b>${nm}</b><span class="pr">£${f2(pr)}</span><div class="st"><button type="button" class="minus" aria-label="One fewer ${nm}">−</button><span class="n">0</span><button type="button" class="plus" aria-label="One more ${nm}">+</button></div></div>`).join("");
+$("shelf").addEventListener("click", ev => { const b = ev.target.closest("button"), c = ev.target.closest(".p2"); if (!c) return; const i = +c.dataset.i;
+  if (b && b.classList.contains("minus")) qty[i] = Math.max(0, qty[i] - 1);
+  else if (ITEMS[i][1] <= budget - spent() + 1e-9) qty[i]++; else { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
+  till(); });
+$("till").addEventListener("click", ev => { const b = ev.target.closest("[data-rm]"); if (b) { qty[+b.dataset.rm]--; till(); } });
+$("spClear").addEventListener("click", () => { qty = ITEMS.map(() => 0); till(); });
+$("spLucky").addEventListener("click", () => { qty = ITEMS.map(() => 0); for (let k = 0; k < 400; k++) { const can = ITEMS.map((it, i) => i).filter(i => ITEMS[i][1] <= budget - spent()); if (!can.length) break; qty[can[Math.floor(Math.random() * can.length)]]++; } till(); });
+$("spendH").innerHTML = `What would you do with <span class="grad">£${f0(budget)}</span>?`; till();
+$("spendSub").textContent = `That is what an average car saves on fuel in a year by switching from petrol to a BEV. Fill your basket with what you would rather spend it on.`;
+$("spNote").textContent = `Saving: average car, ${f0(MI)} miles a year, this week's petrol price, ${basisTxt}. Shop prices are typical UK prices (${D.shop_source}).`;
+
+<!-- ===== JS: your car ===== -->
+/* your car: the receipt */
+const shapeOf = sg => /SUV|People/i.test(sg.label) ? "suv" : /City|Small|hatch/i.test(sg.label) ? "hatch" : "saloon";
+let segKey = (D.segments.find(x => /Family hatch/i.test(x.label)) || D.segments[2]).key, carFuelV = "petrol";
+function receipt() { const sg = D.segments.find(x => x.key === segKey), fl = sg[carFuelV] ? carFuelV : "petrol", f = sg[fl];
+  const sc = kmY / sg.km, bk = sg.bev.kwh_km * D.running_km_per_mile, pn = P.now[fl].pump, pt = P.then[fl].pump, L = +$("fillL").value, now = L * pn / 100, then = L * pt / 100;
+  $("fillLv").textContent = L; $("tkNow").style.height = $("tkThen").style.height = L / +$("fillL").max * 100 + "%"; $("tkNow").style.background = fl === "diesel" ? "#4d45ff" : "#ff8754";
+  $("tkNowV").textContent = "£" + f2(now); $("tkThenV").textContent = "£" + f2(then);
+  const line = (a, b, cls = "") => `<div class="l ${cls}"><span>${a}</span><b>${b}</b></div>`;
+  $("receipt").innerHTML = `<h3>T&amp;E FORECOURT</h3><p class="c">${sg.label.toUpperCase()} · ${fl.toUpperCase()} · ${D.tanks[sg.key]} L TANK</p><p class="c">Week of ${dmy(P.latest)}</p><hr>
+    ${line(`${L} L ${fl} @ ${f1(pn)}p`, "£" + f2(now))}${line("Same fill a year ago", "£" + f2(then))}${line("EXTRA PER FILL", "+£" + f2(now - then), "x")}<hr>
+    ${line("Extra since 2 March", "+£" + f0(f.gbp * sc), "x")}${line("A year of fuel now", "£" + f0(f.year_now * sc))}${line("Pence per mile", f1(f.ppm_now) + "p")}<hr>
+    ${line("Same car as a BEV,", "")}${line("a year of charging", "£" + f0(bevYear(bk)), "g")}${line("Pence per mile", f1(bevPpm(bk)) + "p", "g")}<hr>
+    ${line("BEV SAVES A YEAR", "£" + f0(f.year_now * sc - bevYear(bk)), "t g")}<div class="bc"></div><p class="c" style="margin-top:8px">THANK YOU FOR NOT IDLING</p>`; }
+$("seg").innerHTML = D.segments.map(sg => `<button type="button" data-v="${sg.key}" aria-pressed="${sg.key === segKey}">${carSvg("currentColor", 0, shapeOf(sg))}<b>${sg.label}</b><span>${sg.example}</span></button>`).join("");
+const setTank = () => { const t = D.tanks[segKey] || 50; $("fillL").max = t; $("fillL").value = t; $("fillMax").textContent = t; };
+pressed($("seg"), v => { segKey = v; setTank(); receipt(); }); setTank(); pressed($("carFuel"), v => { carFuelV = v; receipt(); }); $("fillL").addEventListener("input", receipt); receipt();
+$("carNote").textContent = `Each car drives ${f0(MI)} miles a year, with real-world fuel use by market segment (DESNZ 2026). ${basisTxt}. Tank sizes are typical for the example models. Example models illustrate each segment.`;
+
+<!-- ===== JS: explore the data (chart explorer, council table) ===== -->
+/* explore the data */
+const save = (name, blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); beep(1250); };
+const csv = rows => new Blob(["\ufeff" + rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${String(c).replace(/"/g, '""')}"` : c).join(",")).join("\r\n")], { type: "text/csv" });
+const cum = a => { let t = 0; return a.map(v => t += v); }, wkD = D.weeks.map(w => w.week);
+const MS = {
+  pump: { unit: "p", name: "Pump price, pence per litre", dates: S.dates, s: [["Diesel", "#4d45ff", S.diesel], ["Petrol", "#ff8754", S.petrol]] },
+  weekly: { unit: "£m", name: "Extra spent each week, £ million", dates: wkD, s: [["Diesel", "#4d45ff", D.weeks.map(w => w.diesel.premium)], ["Petrol", "#ff8754", D.weeks.map(w => w.petrol.premium)]] },
+  total: { unit: "£m", name: "Extra spent since 2 March 2026, running total, £ million", dates: wkD, s: [["Diesel", "#4d45ff", cum(D.weeks.map(w => w.diesel.premium))], ["Petrol", "#ff8754", cum(D.weeks.map(w => w.petrol.premium))]] },
+  mile: { unit: "p", name: "Fuel or electricity cost per mile, average car, pence", dates: D.ppm_series.dates, s: [["Diesel", "#4d45ff", D.ppm_series.diesel], ["Petrol", "#ff8754", D.ppm_series.petrol], ["BEV charged at home", "#039961", D.ppm_series.bev_home]] } };
+let exM = "pump";
+function ex(resetRange) { const M = MS[exM], n = M.dates.length, F = $("exFrom"), To = $("exTo");
+  if (resetRange) { F.max = To.max = n - 1; F.value = 0; To.value = n - 1; }
+  let a = Math.min(+F.value, +To.value - 1), b = Math.max(+To.value, a + 1); a = Math.max(0, a);
+  const short = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const fv = v => M.unit === "p" ? f1(v) + "p" : "£" + f0(v) + "m";
+  $("exFromL").textContent = short(M.dates[a]); $("exToL").textContent = short(M.dates[b]);
+  const W = 1000, H = 440, m = { l: 62, r: 132, t: 16, b: 54 }, vals = M.s.flatMap(q => q[2].slice(a, b + 1)), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * .08 || 1, lo = lo0 < 0 || M.unit === "£m" ? Math.min(0, lo0 - pad) : lo0 - pad, hi = hi0 + pad;
+  const x = i => m.l + (W - m.l - m.r) * (i - a) / (b - a), y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  const stepv = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(q => (hi - lo) / q <= 6); let g = "";
+  for (let v = Math.ceil(lo / stepv) * stepv; v <= hi; v += stepv) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e7ddd4"/><text x="${m.l - 8}" y="${y(v) + 5}" text-anchor="end" font-size="14" fill="#8a8282">${M.unit === "p" ? v + "p" : "£" + f0(v) + "m"}</text>`;
+  let tx = "", last = ""; const byMonth = b - a < 80; for (let i = a; i <= b; i++) { const d = M.dates[i], key = byMonth ? d.slice(0, 7) : d.slice(0, 4); if (key !== last && i > a) tx += `<text x="${x(i)}" y="${H - 30}" text-anchor="middle" font-size="14" fill="#8a8282">${byMonth ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { month: "short", year: "2-digit" }) : key}</text>`; last = key; }
+  /* labels at the end of each line, nudged apart */
+  const ends = M.s.map(([nm, col, arr]) => ({ nm, col, v: arr[b], y: y(arr[b]) })).sort((p1, p2) => p1.y - p2.y);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 40) ends[k].y = ends[k - 1].y + 40;
+  $("chEx").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Figtree, Arial, sans-serif" role="img" aria-label="${M.name}"><rect width="${W}" height="${H}" fill="#fff"/>${g}${tx}<text x="${m.l}" y="${H - 6}" font-size="13" font-weight="600" fill="#8a8282">Source: T&amp;E UK fuel price tracker</text>` +
+    M.s.map(([nm, col, arr]) => `<path d="M${arr.slice(a, b + 1).map((v, k) => `${x(a + k).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(b)}" cy="${y(arr[b])}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/>`).join("") +
+    ends.map(q => `<text x="${x(b) + 12}" y="${q.y - 2}" font-size="19" font-weight="800" fill="${q.col}">${fv(q.v)}</text><text x="${x(b) + 12}" y="${q.y + 15}" font-size="13" font-weight="600" fill="${q.col}">${q.nm.replace(" charged at home", ", home")}</text>`).join("") +
+    `<g id="exHov" visibility="hidden"><line id="exL" y1="${m.t}" y2="${H - m.b}" stroke="#1c1c1c"/>${M.s.map((q, k) => `<circle class="exD" r="6" fill="${q[1]}" stroke="#fff" stroke-width="2"/>`).join("")}<rect id="exB" y="${m.t}" width="230" height="${34 + 20 * M.s.length}" rx="8" fill="#1c1c1c"/><text id="exT" font-size="14" fill="#fff"></text></g></svg>`;
+  const svg = $("chEx").firstChild, hov = svg.querySelector("#exHov"), dots = [...svg.querySelectorAll(".exD")];
+  svg.addEventListener("pointermove", ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W, i = Math.max(a, Math.min(b, Math.round(a + (px - m.l) / (W - m.l - m.r) * (b - a)))), X = x(i), bx = X > W - m.r - 250 ? X - 242 : X + 12;
+    hov.setAttribute("visibility", "visible"); svg.querySelector("#exL").setAttribute("x1", X); svg.querySelector("#exL").setAttribute("x2", X);
+    dots.forEach((d, k) => { d.setAttribute("cx", X); d.setAttribute("cy", y(M.s[k][2][i])); }); svg.querySelector("#exB").setAttribute("x", bx);
+    svg.querySelector("#exT").innerHTML = `<tspan x="${bx + 12}" y="${m.t + 22}" font-weight="800">Week of ${short(M.dates[i])}</tspan>` + M.s.map((q, k) => `<tspan x="${bx + 12}" y="${m.t + 44 + 20 * k}">${q[0]}: ${fv(q[2][i])}</tspan>`).join(""); });
+  svg.addEventListener("pointerleave", () => hov.setAttribute("visibility", "hidden"));
+  $("exLeg").innerHTML = `<b style="color:var(--ink)">${M.name}</b><span>Move over the chart to read any week.</span>`;
+  ex.cur = { M, a, b }; }
+pressed($("exM"), v => { exM = v; ex(true); }); $("exFrom").addEventListener("input", () => ex()); $("exTo").addEventListener("input", () => ex()); ex(true);
+$("exCsv").addEventListener("click", () => { const { M, a, b } = ex.cur; save(`TE_fuel_tracker_${exM}.csv`, csv([["Week beginning", ...M.s.map(q => q[0] + " (" + M.unit + ")")], ...M.dates.slice(a, b + 1).map((d, k) => [d, ...M.s.map(q => (+q[2][a + k]).toFixed(2))]), [], ["Source: T&E UK fuel price tracker (DESNZ, HMRC, ONS, Ofgem). " + M.name]])); });
+$("exPng").addEventListener("click", () => { $("chEx").querySelector("#exHov").setAttribute("visibility", "hidden"); const svg = $("chEx").innerHTML, img = new Image(); img.onload = () => { const cv = document.createElement("canvas"); cv.width = 2000; cv.height = 900; const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, 2000, 900); c.drawImage(img, 0, 60, 2000, 800);
+    c.fillStyle = "#1c1c1c"; c.font = "800 34px Figtree, Arial"; c.fillText(ex.cur.M.name, 40, 46); c.font = "500 24px Figtree, Arial"; c.fillStyle = "#8a8282"; c.fillText("Source: T&E UK fuel price tracker", 40, 888); cv.toBlob(bl => save(`TE_fuel_tracker_${exM}.png`, bl)); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+
+/* council table */
+const COLS = [["Council area", a => a.name], ["Cars", a => a.cars], ["BEVs", a => a.bevs], ["BEV share", a => a.share], ["Saved today, a year", a => today(a) ], ["More if all switched, a year", a => (1 - a.share) * a.cars * saveYear / 1e6]];
+let tbSort = 3, tbAsc = false, tbAll = false;
+function tb() { const q = $("tbQ").value.trim().toLowerCase(), all = [...A].sort((p1, p2) => { const v1 = COLS[tbSort][1](p1), v2 = COLS[tbSort][1](p2); return (v1 > v2 ? 1 : v1 < v2 ? -1 : 0) * (tbAsc ? 1 : -1); });
+  const rows = all.map((a, k) => [a, k + 1]).filter(([a]) => !q || a.name.toLowerCase().includes(q)), mx = Math.max(...A.map(a => a.share));
+  const cell = [(a, k) => `<span class="rk">${k}</span>${a.name}`, a => f0(a.cars), a => f0(a.bevs), a => `<span class="sb"><i style="width:${a.share / mx * 100}%"></i></span>${f1(a.share * 100)}%`, a => `<b>£${f1(today(a))}m</b>`, a => `<b>£${f1((1 - a.share) * a.cars * saveYear / 1e6)}m</b>`];
+  $("tb").innerHTML = `<thead><tr>${COLS.map((c, i) => `<th data-i="${i}" ${i === tbSort ? `aria-sort="${tbAsc ? "ascending" : "descending"}"` : ""}>${c[0]}</th>`).join("")}</tr></thead><tbody>` +
+    rows.slice(0, tbAll || q ? 999 : 10).map(([a, k]) => `<tr>${cell.map(fn => `<td>${fn(a, k)}</td>`).join("")}</tr>`).join("") + `</tbody>`;
+  $("tbAll").textContent = tbAll ? "Show top 10" : `Show all ${A.length}`; }
+$("tb").addEventListener("click", ev => { const th = ev.target.closest("th"); if (!th) return; const i = +th.dataset.i; tbAsc = i === tbSort ? !tbAsc : i === 0; tbSort = i; tb(); });
+$("tbQ").addEventListener("input", tb); $("tbAll").addEventListener("click", () => { tbAll = !tbAll; tb(); }); tb();
+$("tbCsv").addEventListener("click", () => save("TE_fuel_tracker_council_areas.csv", csv([["ONS code", "Council area", "Country", "Cars", "BEVs", "BEV share (%)", "Saved today (£m a year)", "More if all switched (£m a year)"], ...A.map(a => [a.code, a.name, a.country, a.cars, a.bevs, (a.share * 100).toFixed(2), today(a).toFixed(2), ((1 - a.share) * a.cars * saveYear / 1e6).toFixed(2)]), [], [`Source: T&E UK fuel price tracker. DfT VEH0105 and VEH0142, ${D.la_q}. £${f0(saveYear)} a year saved per car at ${f0(MI)} miles, week of ${dmy(P.latest)}.`]])));

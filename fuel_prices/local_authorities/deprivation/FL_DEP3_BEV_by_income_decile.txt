@@ -1,0 +1,11 @@
+Income tenth (Great Britain)	BEV share of all cars (%)	BEV share without fleet hubs (%)	Median council growth in a year (%)	Median growth without fleet hubs (%)	Councils	Fleet hubs	Household income per head, 2024	Still to save a year if every car switched (£m)
+1 (lowest income)	3.18	3.18	43.0	43.0	35	0	£16,786 to £20,182	3473.2
+2	5.27	3.51	43.2	43.2	35	1	£20,214 to £21,186	3129.4
+3	5.38	3.63	41.8	42.0	35	4	£21,205 to £22,333	2363.9
+4	5.28	3.79	44.2	44.6	35	3	£22,350 to £23,498	2841.1
+5	3.7	3.7	41.6	41.6	34	0	£23,534 to £24,714	2584.3
+6	7.15	3.64	39.9	39.9	35	2	£24,738 to £26,142	3344.5
+7	7.02	4.48	38.2	38.5	35	3	£26,153 to £27,407	3187.7
+8	4.52	4.52	37.3	37.3	35	0	£27,576 to £29,752	2668.1
+9	4.66	4.66	33.5	33.5	35	0	£29,788 to £34,111	2655.1
+10 (highest income)	13.53	5.45	25.3	25.3	34	2	£34,389 to £115,641	2169.6

@@ -1,0 +1,8 @@
+# Private Netlify copy of the UK fuel price tracker (site ukfuelpricetracker).
+# Deploy ONLY with scripts/deploy_fuel_price_tracker.py (it refuses unless the site needs a login).
+[build]
+  publish = "public"
+  functions = "functions"
+
+[functions]
+  node_bundler = "esbuild"

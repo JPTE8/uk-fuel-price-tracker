@@ -1,0 +1,349 @@
+Council	Group	Row	BEV share of private cars (%)	Private cars	BEVs	Rank in Great Britain	Fuel bill today (£m a year)	Still to save (£m a year)
+South Cambridgeshire	Other councils	Councils	5.36	94436	5062	6 of 348	138.5	81.5
+Hammersmith and Fulham	Other councils	Councils	5.2	37547	1952	7 of 348	55.1	32.4
+Wokingham	Other councils	Councils	5.06	101823	5152	8 of 348	149.6	88.1
+St Albans	Other councils	Councils	5.02	75972	3812	9 of 348	111.6	65.8
+East Renfrewshire	Other councils	Councils	4.92	47385	2330	10 of 348	69.7	41.1
+Milton Keynes	Other councils	Councils	4.81	140422	6760	11 of 348	206.6	121.8
+Elmbridge	Other councils	Councils	4.81	75208	3617	12 of 348	110.7	65.3
+Vale of White Horse	Other councils	Councils	4.76	80945	3856	13 of 348	119.1	70.3
+Richmond upon Thames	Other councils	Councils	4.71	70649	3330	14 of 348	104.0	61.4
+Winchester	Other councils	Councils	4.69	71476	3349	15 of 348	105.2	62.1
+Islington	Other councils	Councils	4.65	29457	1371	16 of 348	43.4	25.6
+Waverley	Other councils	Councils	4.51	76341	3442	17 of 348	112.5	66.4
+East Dunbartonshire	Other councils	Councils	4.49	53038	2384	18 of 348	78.2	46.2
+Kingston upon Thames	Other councils	Councils	4.48	61111	2738	19 of 348	90.1	53.2
+Stirling	Other councils	Councils	4.47	44412	1984	20 of 348	65.5	38.7
+Wandsworth	Other councils	Councils	4.4	72410	3188	21 of 348	106.8	63.1
+Guildford	Other councils	Councils	4.39	75879	3331	22 of 348	111.9	66.1
+East Lothian	Other councils	Councils	4.39	54800	2403	23 of 348	80.8	47.8
+Warwick	Other councils	Councils	4.38	76013	3332	24 of 348	112.1	66.2
+Hertsmere	Other councils	Councils	4.38	51649	2261	25 of 348	76.2	45.0
+South Derbyshire	Other councils	Councils	4.37	63634	2783	26 of 348	93.9	55.5
+Cambridge	Other councils	Councils	4.36	40356	1758	27 of 348	59.5	35.2
+Merton	Other councils	Councils	4.35	64322	2801	28 of 348	94.9	56.1
+Harborough	Other councils	Councils	4.34	58634	2542	29 of 348	86.5	51.1
+Cheshire East	Other councils	Councils	4.32	224144	9689	30 of 348	330.8	195.5
+Southwark	Other councils	Councils	4.32	50991	2202	31 of 348	75.3	44.5
+Harrow	Other councils	Councils	4.29	91131	3909	32 of 348	134.5	79.5
+West Lothian	Other councils	Councils	4.26	89745	3825	33 of 348	132.5	78.3
+Lichfield	Other councils	Councils	4.26	60699	2587	34 of 348	89.6	53.0
+South Oxfordshire	Other councils	Councils	4.22	88162	3720	35 of 348	130.2	77.0
+Ribble Valley	Other councils	Councils	4.22	35913	1514	36 of 348	53.0	31.4
+Hart	Other councils	Councils	4.21	61816	2605	37 of 348	91.3	54.0
+Uttlesford	Other councils	Councils	4.2	56354	2365	38 of 348	83.2	49.2
+Bromsgrove	Other councils	Councils	4.2	56387	2366	39 of 348	83.3	49.2
+Three Rivers	Other councils	Councils	4.19	49187	2060	40 of 348	72.6	43.0
+Buckinghamshire	Other councils	Councils	4.15	316118	13132	41 of 348	467.0	276.2
+North West Leicestershire	Other councils	Councils	4.13	61240	2529	42 of 348	90.5	53.5
+Windsor and Maidenhead	Other councils	Councils	4.12	82769	3411	43 of 348	122.3	72.3
+Surrey Heath	Other councils	Councils	4.11	54404	2234	44 of 348	80.4	47.6
+Stroud	Other councils	Councils	4.11	74039	3040	45 of 348	109.4	64.7
+Newark and Sherwood	Other councils	Councils	4.1	67014	2748	46 of 348	99.0	58.6
+Midlothian	Other councils	Councils	4.1	46396	1900	47 of 348	68.6	40.6
+Stratford-on-Avon	Other councils	Councils	4.07	86595	3525	48 of 348	128.0	75.7
+Stafford	Other councils	Councils	4.06	74850	3038	49 of 348	110.6	65.5
+Rugby	Other councils	Councils	4.06	62630	2540	50 of 348	92.6	54.8
+Central Bedfordshire	Other councils	Councils	4.05	171327	6941	51 of 348	253.3	149.8
+East Hampshire	Other councils	Councils	4.05	77979	3156	52 of 348	115.3	68.2
+Chorley	Other councils	Councils	4.04	61126	2467	53 of 348	90.4	53.5
+Warrington	Other councils	Councils	4.02	110194	4433	54 of 348	162.9	96.4
+Epsom and Ewell	Other councils	Councils	4.01	38543	1545	55 of 348	57.0	33.7
+North Hertfordshire	Other councils	Councils	3.99	70617	2820	56 of 348	104.4	61.8
+Brent	Other councils	Councils	3.98	82039	3264	57 of 348	121.3	71.8
+Cheshire West and Chester	Other councils	Councils	3.97	189356	7519	58 of 348	280.0	165.7
+Orkney Islands	Other councils	Councils	3.96	10914	432	59 of 348	16.1	9.6
+Basingstoke and Deane	Other councils	Councils	3.94	102072	4018	60 of 348	151.0	89.4
+Perth and Kinross	Other councils	Councils	3.9	78708	3071	61 of 348	116.5	68.9
+West Berkshire	Other councils	Councils	3.9	92824	3621	62 of 348	137.3	81.3
+East Cambridgeshire	Other councils	Councils	3.89	52656	2050	63 of 348	77.9	46.1
+Sevenoaks	Other councils	Councils	3.88	67987	2638	64 of 348	100.6	59.6
+Mole Valley	Other councils	Councils	3.88	52794	2048	65 of 348	78.1	46.3
+South Lanarkshire	Other councils	Councils	3.88	155430	6025	66 of 348	230.0	136.2
+Test Valley	Other councils	Councils	3.87	76369	2958	67 of 348	113.0	66.9
+Tewkesbury	Other councils	Councils	3.87	57824	2235	68 of 348	85.6	50.7
+Mid Sussex	Other councils	Councils	3.84	86519	3326	69 of 348	128.1	75.8
+Huntingdonshire	Other councils	Councils	3.84	104549	4019	70 of 348	154.7	91.6
+Trafford	Other councils	Councils	3.84	108476	4161	71 of 348	160.6	95.1
+Cherwell	Other councils	Councils	3.82	87818	3358	72 of 348	130.0	77.0
+Lambeth	Other councils	Councils	3.79	55784	2115	73 of 348	82.6	48.9
+Bromley	Other councils	Councils	3.78	137106	5187	74 of 348	203.0	120.2
+Redbridge	Other councils	Councils	3.77	97047	3656	75 of 348	143.7	85.1
+Eastleigh	Other councils	Councils	3.75	77680	2916	76 of 348	115.0	68.1
+Tower Hamlets	Other councils	Councils	3.75	42504	1595	77 of 348	62.9	37.3
+South Ribble	Other councils	Councils	3.75	61199	2295	78 of 348	90.6	53.7
+Gedling	Other councils	Councils	3.73	57646	2151	79 of 348	85.4	50.6
+East Hertfordshire	Other councils	Councils	3.73	83030	3097	80 of 348	123.0	72.9
+Fareham	Other councils	Councils	3.73	65524	2444	81 of 348	97.0	57.5
+West Lancashire	Other councils	Councils	3.72	59902	2227	82 of 348	88.7	52.6
+Cotswold	Other councils	Councils	3.72	55563	2065	83 of 348	82.3	48.8
+Horsham	Other councils	Councils	3.71	88399	3283	84 of 348	130.9	77.6
+Haringey	Other councils	Councils	3.71	56380	2089	85 of 348	83.5	49.5
+Dartford	Other councils	Councils	3.7	55335	2048	86 of 348	82.0	48.6
+Bath and North East Somerset	Other councils	Councils	3.68	90062	3317	87 of 348	133.4	79.1
+Woking	Other councils	Councils	3.68	54476	2005	88 of 348	80.7	47.8
+Rutland	Other councils	Councils	3.68	22679	834	89 of 348	33.6	19.9
+West Oxfordshire	Other councils	Councils	3.67	66870	2457	90 of 348	99.1	58.7
+Knowsley	Other councils	Councils	3.67	62177	2283	91 of 348	92.1	54.6
+Reigate and Banstead	Other councils	Councils	3.65	79613	2904	92 of 348	118.0	69.9
+Fylde	Other councils	Councils	3.65	45508	1659	93 of 348	67.4	40.0
+Runnymede	Other councils	Councils	3.64	45847	1669	94 of 348	67.9	40.3
+North Kesteven	Other councils	Councils	3.64	67622	2459	95 of 348	100.2	59.4
+Hinckley and Bosworth	Other councils	Councils	3.63	64465	2343	96 of 348	95.5	56.6
+Tandridge	Other councils	Councils	3.63	50207	1823	97 of 348	74.4	44.1
+North Somerset	Other councils	Councils	3.6	123391	4448	98 of 348	182.9	108.4
+Bracknell Forest	Other councils	Councils	3.6	69580	2507	99 of 348	103.1	61.1
+Melton	Other councils	Councils	3.6	31232	1124	100 of 348	46.3	27.4
+Welwyn Hatfield	Other councils	Councils	3.59	56274	2022	101 of 348	83.4	49.5
+Ealing	Other councils	Councils	3.59	105587	3789	102 of 348	156.5	92.8
+City of Edinburgh	Other councils	Councils	3.57	173168	6187	103 of 348	256.7	152.2
+Bassetlaw	Other councils	Councils	3.57	64674	2310	104 of 348	95.9	56.8
+Croydon	Other councils	Councils	3.57	130114	4644	105 of 348	192.9	114.4
+Northumberland	Other councils	Councils	3.57	167398	5974	106 of 348	248.2	147.1
+South Staffordshire	Other councils	Councils	3.57	61820	2206	107 of 348	91.7	54.3
+Bedford	Other councils	Councils	3.56	94665	3371	108 of 348	140.4	83.2
+West Lindsey	Other councils	Councils	3.56	54794	1951	109 of 348	81.2	48.2
+Sutton	Other councils	Councils	3.56	81150	2888	110 of 348	120.3	71.3
+Tonbridge and Malling	Other councils	Councils	3.56	73071	2599	111 of 348	108.3	64.2
+Epping Forest	Other councils	Councils	3.56	68639	2441	112 of 348	101.8	60.3
+Dacorum	Other councils	Councils	3.55	82038	2910	113 of 348	121.6	72.1
+Monmouthshire	Other councils	Councils	3.54	55185	1953	114 of 348	81.8	48.5
+Telford and Wrekin	Other councils	Councils	3.54	94267	3334	115 of 348	139.8	82.9
+Amber Valley	Other councils	Councils	3.53	69535	2458	116 of 348	103.1	61.1
+Derbyshire Dales	Other councils	Councils	3.51	42110	1479	117 of 348	62.5	37.0
+North East Derbyshire	Other councils	Councils	3.51	57332	2012	118 of 348	85.0	50.4
+Renfrewshire	Other councils	Councils	3.5	82946	2903	119 of 348	123.0	73.0
+Broxtowe	Other councils	Councils	3.49	53718	1876	120 of 348	79.7	47.3
+Wychavon	Other councils	Councils	3.49	81443	2844	121 of 348	120.8	71.6
+Blaby	Other councils	Councils	3.49	56546	1973	122 of 348	83.9	49.7
+West Northamptonshire	Other councils	Councils	3.48	227114	7908	123 of 348	336.9	199.8
+Solihull	Other councils	Councils	3.48	109970	3826	124 of 348	163.1	96.8
+Charnwood	Other councils	Councils	3.47	89978	3119	125 of 348	133.5	79.2
+Greenwich	Other councils	Councils	3.46	71604	2480	126 of 348	106.2	63.0
+Malvern Hills	Other councils	Councils	3.46	49571	1715	127 of 348	73.5	43.6
+South Norfolk	Other councils	Councils	3.46	85173	2945	128 of 348	126.4	75.0
+North Northamptonshire	Other councils	Councils	3.43	194873	6691	129 of 348	289.2	171.5
+Tunbridge Wells	Other councils	Councils	3.43	61982	2125	130 of 348	92.0	54.6
+Hackney	Other councils	Councils	3.42	36788	1257	131 of 348	54.6	32.4
+Halton	Other councils	Councils	3.42	60534	2068	132 of 348	89.8	53.3
+Hillingdon	Other councils	Councils	3.41	119789	4084	133 of 348	177.8	105.5
+Bolsover	Other councils	Councils	3.41	42687	1454	134 of 348	63.4	37.6
+South Gloucestershire	Other councils	Councils	3.4	160127	5439	135 of 348	237.7	141.0
+Doncaster	Other councils	Councils	3.39	151447	5128	136 of 348	224.8	133.4
+South Ayrshire	Other councils	Councils	3.38	54190	1833	137 of 348	80.4	47.7
+Wealden	Other councils	Councils	3.37	100118	3378	138 of 348	148.6	88.2
+South Kesteven	Other councils	Councils	3.37	80146	2698	139 of 348	119.0	70.6
+North Lanarkshire	Other councils	Councils	3.37	150093	5051	140 of 348	222.8	132.2
+Stockport	Other councils	Councils	3.36	142018	4776	141 of 348	210.8	125.1
+Cheltenham	Other councils	Councils	3.36	56767	1909	142 of 348	84.3	50.0
+Fife	Other councils	Councils	3.35	180403	6052	143 of 348	267.8	158.9
+East Riding of Yorkshire	Other councils	Councils	3.35	189298	6341	144 of 348	281.0	166.8
+Wyre	Other councils	Councils	3.35	60291	2019	145 of 348	89.5	53.1
+Chelmsford	Other councils	Councils	3.35	95241	3189	146 of 348	141.4	83.9
+Aberdeenshire	Other councils	Councils	3.34	141239	4719	147 of 348	209.7	124.4
+South Hams	Other councils	Councils	3.32	52706	1751	148 of 348	78.3	46.4
+North Yorkshire	Other councils	Councils	3.32	337227	11198	149 of 348	500.7	297.2
+North Tyneside	Other councils	Councils	3.31	90043	2983	150 of 348	133.7	79.4
+Cannock Chase	Other councils	Councils	3.29	52133	1717	151 of 348	77.4	46.0
+York	Other councils	Councils	3.29	83015	2733	152 of 348	123.3	73.2
+Falkirk	Other councils	Councils	3.28	79192	2599	153 of 348	117.6	69.8
+Vale of Glamorgan	Other councils	Councils	3.28	70037	2295	154 of 348	104.0	61.7
+Oxford	Other councils	Councils	3.26	46383	1513	155 of 348	68.9	40.9
+High Peak	Other councils	Councils	3.26	47244	1539	156 of 348	70.2	41.7
+Rotherham	Other councils	Councils	3.25	129663	4218	157 of 348	192.6	114.3
+Hounslow	Other councils	Councils	3.25	90019	2922	158 of 348	133.7	79.4
+Brentwood	Other councils	Councils	3.24	39762	1290	159 of 348	59.1	35.1
+Leeds	Other councils	Councils	3.24	324311	10517	160 of 348	481.8	286.0
+East Staffordshire	Other councils	Councils	3.24	65368	2118	161 of 348	97.1	57.7
+Ashfield	Other councils	Councils	3.22	61315	1972	162 of 348	91.1	54.1
+Dundee City	Other councils	Councils	3.21	55893	1795	163 of 348	83.0	49.3
+Lewes	Other councils	Councils	3.21	50452	1620	164 of 348	75.0	44.5
+Mid Suffolk	Other councils	Councils	3.2	67803	2169	165 of 348	100.8	59.8
+Wiltshire	Other councils	Councils	3.19	291254	9281	166 of 348	432.8	257.0
+Chichester	Other councils	Councils	3.17	72476	2300	167 of 348	107.7	64.0
+Newcastle upon Tyne	Other councils	Councils	3.17	100938	3195	168 of 348	150.0	89.1
+Bury	Other councils	Councils	3.16	85906	2713	169 of 348	127.7	75.8
+Broadland	Other councils	Councils	3.15	79557	2509	170 of 348	118.3	70.2
+Canterbury	Other councils	Councils	3.14	74201	2333	171 of 348	110.3	65.5
+County Durham	Other councils	Councils	3.14	243774	7662	172 of 348	362.4	215.2
+Tamworth	Other councils	Councils	3.12	39381	1229	173 of 348	58.5	34.8
+Barking and Dagenham	Other councils	Councils	3.12	61484	1917	174 of 348	91.4	54.3
+Wirral	Other councils	Councils	3.11	149775	4661	176 of 348	222.7	132.3
+Brighton and Hove	Other councils	Councils	3.11	87807	2732	177 of 348	130.5	77.5
+Stockton-on-Tees	Other councils	Councils	3.09	93640	2898	178 of 348	139.2	82.7
+Chesterfield	Other councils	Councils	3.09	50874	1571	179 of 348	75.6	44.9
+New Forest	Other councils	Councils	3.09	106676	3291	180 of 348	158.6	94.2
+Ashford	Other councils	Councils	3.08	72661	2239	181 of 348	108.0	64.2
+Oadby and Wigston	Other councils	Councils	3.07	28624	879	182 of 348	42.6	25.3
+East Ayrshire	Other councils	Councils	3.07	56917	1747	183 of 348	84.6	50.3
+Bridgend	Other councils	Councils	3.06	72242	2214	184 of 348	107.4	63.8
+Maidstone	Other councils	Councils	3.06	97547	2983	185 of 348	145.1	86.2
+Lewisham	Other councils	Councils	3.05	70216	2143	186 of 348	104.4	62.0
+Erewash	Other councils	Councils	3.03	56120	1701	187 of 348	83.5	49.6
+Clackmannanshire	Other councils	Councils	3.03	25850	783	188 of 348	38.5	22.8
+Watford	Other councils	Councils	3.01	42631	1284	189 of 348	63.4	37.7
+Barnsley	Other councils	Councils	3.01	117835	3545	190 of 348	175.3	104.2
+Forest of Dean	Other councils	Councils	3.0	52113	1564	191 of 348	77.5	46.1
+Newham	Other councils	Councils	3.0	63086	1893	192 of 348	93.9	55.8
+Bexley	Other councils	Councils	3.0	98067	2942	193 of 348	145.9	86.7
+Preston	Other councils	Councils	3.0	64514	1933	194 of 348	96.0	57.0
+Sefton	Other councils	Councils	3.0	122336	3665	195 of 348	182.0	108.2
+Shropshire	Other councils	Councils	3.0	179797	5385	196 of 348	267.5	159.0
+Angus	Other councils	Councils	2.99	58238	1739	197 of 348	86.7	51.5
+Swindon	Other councils	Councils	2.98	114818	3423	198 of 348	170.8	101.5
+East Devon	Other councils	Councils	2.98	86442	2576	199 of 348	128.6	76.4
+St. Helens	Other councils	Councils	2.98	85609	2551	200 of 348	127.4	75.7
+Redditch	Other councils	Councils	2.96	44981	1332	201 of 348	66.9	39.8
+North Ayrshire	Other councils	Councils	2.96	61336	1813	203 of 348	91.3	54.3
+Kirklees	Other councils	Councils	2.96	198589	5869	204 of 348	295.5	175.7
+Newcastle-under-Lyme	Other councils	Councils	2.94	61428	1803	205 of 348	91.4	54.3
+Maldon	Other councils	Councils	2.93	41799	1225	206 of 348	62.2	37.0
+Havering	Other councils	Councils	2.93	107173	3138	207 of 348	159.5	94.8
+Mansfield	Other councils	Councils	2.92	53589	1563	208 of 348	79.8	47.4
+Darlington	Other councils	Councils	2.91	51710	1507	209 of 348	77.0	45.8
+Wakefield	Other councils	Councils	2.9	169576	4915	210 of 348	252.4	150.1
+Babergh	Other councils	Councils	2.9	57222	1658	211 of 348	85.2	50.6
+Rossendale	Other councils	Councils	2.9	34774	1007	212 of 348	51.8	30.8
+Sunderland	Other councils	Councils	2.89	116630	3374	213 of 348	173.6	103.2
+North Warwickshire	Other councils	Councils	2.89	36745	1061	214 of 348	54.7	32.5
+Colchester	Other councils	Councils	2.87	94843	2721	215 of 348	141.2	84.0
+Scottish Borders	Other councils	Councils	2.87	59693	1712	216 of 348	88.9	52.8
+Dorset	Other councils	Councils	2.87	224601	6441	217 of 348	334.4	198.9
+Reading	Other councils	Councils	2.86	66234	1897	218 of 348	98.6	58.6
+Rochford	Other councils	Councils	2.86	49721	1421	219 of 348	74.0	44.0
+Arun	Other councils	Councils	2.85	90525	2581	220 of 348	134.8	80.2
+Staffordshire Moorlands	Other councils	Councils	2.84	54491	1547	221 of 348	81.2	48.3
+Gateshead	Other councils	Councils	2.83	78732	2232	222 of 348	117.3	69.7
+Enfield	Other councils	Councils	2.83	109411	3101	223 of 348	162.9	96.9
+Calderdale	Other councils	Councils	2.82	93009	2627	224 of 348	138.5	82.4
+Newport	Other councils	Councils	2.82	77340	2181	225 of 348	115.2	68.5
+Slough	Other councils	Councils	2.82	64633	1822	226 of 348	96.3	57.3
+Waltham Forest	Other councils	Councils	2.81	70139	1974	227 of 348	104.5	62.1
+Teignbridge	Other councils	Councils	2.8	76362	2137	228 of 348	113.8	67.7
+Broxbourne	Other councils	Councils	2.79	49526	1380	229 of 348	73.8	43.9
+Rother	Other councils	Councils	2.78	52939	1473	230 of 348	78.9	46.9
+Spelthorne	Other councils	Councils	2.78	53092	1477	231 of 348	79.1	47.0
+Derby	Other councils	Councils	2.77	112399	3119	232 of 348	167.5	99.6
+Lancaster	Other councils	Councils	2.77	63520	1762	233 of 348	94.6	56.3
+Exeter	Other councils	Councils	2.77	49454	1371	234 of 348	73.7	43.8
+Herefordshire, County of	Other councils	Councils	2.77	108415	3003	235 of 348	161.5	96.1
+Bolton	Other councils	Councils	2.77	127512	3529	236 of 348	190.0	113.0
+Salford	Other councils	Councils	2.76	97805	2697	237 of 348	145.7	86.7
+Bournemouth, Christchurch and Poole	Other councils	Councils	2.76	194180	5351	238 of 348	289.3	172.1
+Worthing	Other councils	Councils	2.76	53131	1464	239 of 348	79.2	47.1
+Aberdeen City	Other councils	Councils	2.75	92525	2546	240 of 348	137.9	82.0
+East Suffolk	Other councils	Councils	2.75	137481	3777	241 of 348	204.9	121.9
+South Holland	Other councils	Councils	2.75	56287	1546	242 of 348	83.9	49.9
+West Devon	Other councils	Councils	2.72	33257	906	243 of 348	49.6	29.5
+Havant	Other councils	Councils	2.71	64724	1754	244 of 348	96.5	57.4
+Breckland	Other councils	Councils	2.7	81765	2209	245 of 348	121.9	72.5
+Rochdale	Other councils	Councils	2.7	95687	2585	246 of 348	142.6	84.9
+Mid Devon	Other councils	Councils	2.69	47759	1286	247 of 348	71.2	42.4
+Swale	Other councils	Councils	2.69	78779	2117	248 of 348	117.4	69.9
+Cardiff	Other councils	Councils	2.69	147815	3972	249 of 348	220.3	131.1
+Nuneaton and Bedworth	Other councils	Councils	2.68	68580	1838	250 of 348	102.2	60.8
+Braintree	Other councils	Councils	2.67	88236	2357	251 of 348	131.5	78.3
+West Suffolk	Other councils	Councils	2.66	103144	2744	252 of 348	153.8	91.5
+Somerset	Other councils	Councils	2.65	329253	8740	253 of 348	490.9	292.1
+Peterborough	Other councils	Councils	2.65	96211	2550	254 of 348	143.4	85.4
+South Tyneside	Other councils	Councils	2.65	60388	1599	255 of 348	90.0	53.6
+Worcester	Other councils	Councils	2.65	51507	1363	256 of 348	76.8	45.7
+Gloucester	Other councils	Councils	2.64	64470	1705	257 of 348	96.1	57.2
+Wyre Forest	Other councils	Councils	2.63	56922	1499	258 of 348	84.9	50.5
+Blackburn with Darwen	Other councils	Councils	2.63	64075	1686	259 of 348	95.5	56.9
+North Lincolnshire	Other councils	Councils	2.61	88879	2323	260 of 348	132.5	78.9
+Rushmoor	Other councils	Councils	2.61	50932	1331	261 of 348	76.0	45.2
+Flintshire	Other councils	Councils	2.61	87060	2273	262 of 348	129.8	77.3
+Adur	Other councils	Councils	2.6	30901	803	263 of 348	46.1	27.4
+King's Lynn and West Norfolk	Other councils	Councils	2.6	84346	2191	264 of 348	125.8	74.9
+Dover	Other councils	Councils	2.6	59802	1552	265 of 348	89.2	53.1
+Gravesham	Other councils	Councils	2.58	51458	1328	266 of 348	76.8	45.7
+Thurrock	Other councils	Councils	2.58	82966	2141	267 of 348	123.8	73.7
+Stevenage	Other councils	Councils	2.58	41329	1065	268 of 348	61.6	36.7
+Bradford	Other councils	Councils	2.57	219758	5652	269 of 348	327.8	195.2
+Dudley	Other councils	Councils	2.56	156761	4013	270 of 348	233.9	139.2
+Folkestone and Hythe	Other councils	Councils	2.54	56018	1424	271 of 348	83.6	49.8
+Liverpool	Other councils	Councils	2.54	154751	3925	272 of 348	230.9	137.5
+Inverclyde	Other councils	Councils	2.52	33571	847	273 of 348	50.1	29.8
+Medway	Other councils	Councils	2.51	134818	3382	274 of 348	201.2	119.8
+Hartlepool	Other councils	Councils	2.51	41031	1029	275 of 348	61.2	36.5
+Crawley	Other councils	Councils	2.51	53996	1354	276 of 348	80.6	48.0
+Cornwall	Other councils	Councils	2.49	307971	7682	277 of 348	459.6	273.7
+Harlow	Other councils	Councils	2.49	43619	1086	278 of 348	65.1	38.8
+Basildon	Other councils	Councils	2.47	89209	2207	279 of 348	133.2	79.3
+West Dunbartonshire	Other councils	Councils	2.44	37539	915	280 of 348	56.0	33.4
+North Norfolk	Other councils	Councils	2.43	59335	1444	281 of 348	88.6	52.8
+Westmorland and Furness	Other councils	Councils	2.42	118700	2873	282 of 348	177.2	105.6
+Argyll and Bute	Other councils	Councils	2.41	41577	1002	283 of 348	62.1	37.0
+Tameside	Other councils	Councils	2.41	99257	2391	284 of 348	148.2	88.3
+Denbighshire	Other councils	Councils	2.4	49928	1200	285 of 348	74.6	44.4
+Glasgow City	Other councils	Councils	2.39	200595	4796	286 of 348	299.6	178.5
+Fenland	Other councils	Councils	2.38	56569	1347	287 of 348	84.5	50.3
+East Lindsey	Other councils	Councils	2.37	77435	1836	288 of 348	115.7	68.9
+Nottingham	Other councils	Councils	2.37	98911	2342	289 of 348	147.7	88.0
+Luton	Other councils	Councils	2.35	90284	2118	290 of 348	134.9	80.4
+Stoke-on-Trent	Other councils	Councils	2.33	112359	2613	291 of 348	167.9	100.0
+Oldham	Other councils	Councils	2.32	95903	2224	292 of 348	143.3	85.4
+Moray	Other councils	Councils	2.3	48157	1108	293 of 348	72.0	42.9
+Swansea	Other councils	Councils	2.3	122252	2806	294 of 348	182.7	108.9
+North East Lincolnshire	Other councils	Councils	2.28	71568	1632	295 of 348	106.9	63.7
+Lincoln	Other councils	Councils	2.28	38139	868	296 of 348	57.0	34.0
+Walsall	Other councils	Councils	2.28	124030	2822	297 of 348	185.3	110.5
+Bristol, City of	Other councils	Councils	2.27	178993	4068	298 of 348	267.5	159.4
+Isle of Wight	Other councils	Councils	2.27	70884	1608	299 of 348	105.9	63.1
+Conwy	Other councils	Councils	2.27	59616	1351	300 of 348	89.1	53.1
+Highland	Other councils	Councils	2.26	118711	2683	301 of 348	177.4	105.8
+Redcar and Cleveland	Other councils	Councils	2.24	65316	1461	302 of 348	97.6	58.2
+Torfaen	Other councils	Councils	2.24	46968	1050	303 of 348	70.2	41.9
+Gosport	Other councils	Councils	2.23	39370	878	304 of 348	58.9	35.1
+Thanet	Other councils	Councils	2.23	65842	1465	305 of 348	98.4	58.7
+Tendring	Other councils	Councils	2.22	80468	1788	306 of 348	120.3	71.7
+Carmarthenshire	Other councils	Councils	2.22	101279	2245	307 of 348	151.4	90.3
+Torridge	Other councils	Councils	2.21	38760	858	308 of 348	57.9	34.5
+Eastbourne	Other councils	Councils	2.2	44638	984	309 of 348	66.7	39.8
+North Devon	Other councils	Councils	2.2	52444	1155	310 of 348	78.4	46.7
+Burnley	Other councils	Councils	2.18	38950	851	311 of 348	58.2	34.7
+Castle Point	Other councils	Councils	2.17	48340	1049	312 of 348	72.3	43.1
+Southend-on-Sea	Other councils	Councils	2.16	79635	1722	313 of 348	119.1	71.0
+Cumberland	Other councils	Councils	2.16	142482	3072	314 of 348	213.1	127.1
+Wolverhampton	Other councils	Councils	2.15	113467	2441	315 of 348	169.7	101.2
+Manchester	Other councils	Councils	2.15	166044	3566	316 of 348	248.3	148.1
+Boston	Other councils	Councils	2.14	36075	771	317 of 348	54.0	32.2
+Ceredigion	Other councils	Councils	2.12	37558	795	318 of 348	56.2	33.5
+Coventry	Other councils	Councils	2.11	142698	3016	319 of 348	213.5	127.3
+Wrexham	Other councils	Councils	2.1	70053	1469	320 of 348	104.8	62.5
+Pembrokeshire	Other councils	Councils	2.08	67958	1413	321 of 348	101.7	60.7
+Powys	Other councils	Councils	2.08	74803	1555	322 of 348	111.9	66.8
+Rhondda Cynon Taf	Other councils	Councils	2.07	115068	2386	323 of 348	172.2	102.7
+Caerphilly	Other councils	Councils	2.07	87967	1824	324 of 348	131.6	78.5
+Neath Port Talbot	Other councils	Councils	2.06	68301	1409	325 of 348	102.2	61.0
+Hyndburn	Other councils	Councils	2.06	36213	747	326 of 348	54.2	32.3
+Blackpool	Other councils	Councils	2.05	55696	1143	327 of 348	83.3	49.7
+Torbay	Other councils	Councils	2.04	65775	1343	328 of 348	98.4	58.7
+Southampton	Other councils	Councils	2.03	96396	1959	329 of 348	144.3	86.1
+Birmingham	Other councils	Councils	2.03	411153	8354	330 of 348	615.3	367.2
+Kingston upon Hull, City of	Other councils	Councils	2.02	98862	1999	331 of 348	148.0	88.3
+Middlesbrough	Other councils	Councils	2.01	60140	1207	332 of 348	90.0	53.7
+Hastings	Other councils	Councils	1.99	38052	758	333 of 348	57.0	34.0
+Dumfries and Galloway	Other councils	Councils	1.96	75022	1468	334 of 348	112.3	67.0
+Pendle	Other councils	Councils	1.95	42430	829	335 of 348	63.5	37.9
+Great Yarmouth	Other councils	Councils	1.89	47424	896	336 of 348	71.0	42.4
+Ipswich	Other councils	Councils	1.87	62583	1171	337 of 348	93.8	56.0
+Norwich	Other councils	Councils	1.86	51719	964	338 of 348	77.5	46.3
+Isle of Anglesey	Other councils	Councils	1.85	38311	710	339 of 348	57.4	34.3
+Portsmouth	Other councils	Councils	1.82	77505	1414	340 of 348	116.1	69.4
+Sandwell	Other councils	Councils	1.77	135655	2395	341 of 348	203.4	121.5
+Gwynedd	Other councils	Councils	1.71	60132	1028	342 of 348	90.2	53.9
+Plymouth	Other councils	Councils	1.71	115916	1981	343 of 348	173.8	103.9
+Westminster	Top five	Councils	7.73	37530	2901	1 of 348	54.2	31.6
+Camden	Top five	Councils	7.61	34385	2618	2 of 348	49.7	29.0
+Kensington and Chelsea	Top five	Councils	6.68	34485	2303	3 of 348	50.1	29.3
+Rushcliffe	Top five	Councils	5.5	64702	3557	4 of 348	94.8	55.7
+Barnet	Top five	Councils	5.38	130542	7024	5 of 348	191.4	112.6
+Leicester	Bottom five	Councils	1.69	127324	2158	344 of 348	190.9	114.1
+Merthyr Tydfil	Bottom five	Councils	1.68	26804	449	345 of 348	40.2	24.0
+Shetland Islands	Bottom five	Councils	1.67	11027	184	346 of 348	16.5	9.9
+Blaenau Gwent	Bottom five	Councils	1.49	34150	510	347 of 348	51.3	30.7
+Na h-Eileanan Siar	Bottom five	Councils	1.34	13194	177	348 of 348	19.8	11.9
+Wigan (Makerfield)	Wigan and Sheffield	Councils	3.12	157738	4914	175 of 348	234.5	139.3
+Sheffield (Sheffield Heeley)	Wigan and Sheffield	Councils	2.96	222714	6587	202 of 348	331.4	197.0

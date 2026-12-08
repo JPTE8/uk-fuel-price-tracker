@@ -1,0 +1,32 @@
+{
+  "run_at": "2026-12-01T09:55:32",
+  "fetched": {
+    "desnz_prices": {
+      "ok": true,
+      "latest_week": "2026-11-30",
+      "new_weeks": 1,
+      "revised_weeks": []
+    },
+    "ons_cpi": {
+      "ok": true,
+      "latest_month": "2026-10-01",
+      "release": "18-11-2026"
+    },
+    "hmrc": {
+      "ok": true,
+      "new_file": false,
+      "file": "Oils_Tab_Jun_26.ods"
+    }
+  },
+  "warnings": [],
+  "notes": [
+    "5 week(s) use the latest 12-month CPI ratio because their month's CPI is not out yet (as the workbook)"
+  ],
+  "latest_week": "2026-11-30",
+  "changed": true,
+  "diesel_p": 190.02,
+  "petrol_p": 157.47,
+  "all_total_m": 8086.6,
+  "estimated_share": 0.6522,
+  "hmrc_file": "Oils_Tab_Jun_26.ods"
+}

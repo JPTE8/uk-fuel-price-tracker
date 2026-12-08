@@ -1,0 +1,133 @@
+<!-- The animated Land's End map race (Go button, countdown, money gauges), replaced on 2026-11-11 by the static
+     'what £X buys' chain: the user found the race read as range on one tank or one charge. -->
+
+<!-- ===== CSS: the map race ===== -->
+.lej { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 42%); grid-template-areas: "head map" "out map"; grid-template-rows: auto 1fr; column-gap: clamp(24px, 4vw, 64px); }
+.lej-head { grid-area: head; } .lej-out { grid-area: out; align-self: start; } .lej-map { grid-area: map; align-self: start; position: sticky; top: 64px; }
+@media (max-width: 860px) { .lej { grid-template-columns: 1fr; grid-template-areas: "head" "map" "out"; } .lej-map { margin-top: 22px; position: static; } }
+@media (max-width: 520px) { .lej-row { grid-template-columns: 60px minmax(0, 1fr); gap: 2px 14px; padding: 12px 14px; } .lej-row > svg { width: 60px; } .lej-row .who small { display: block; margin-left: 0; } }
+.lej-map svg { display: block; width: 100%; height: auto; max-height: min(78vh, 820px); margin: 0 auto; overflow: visible; }
+.lej-ctl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 26px; } .lej-ctl .amt { margin-top: 0; }
+.go { border: 0; background: linear-gradient(90deg, var(--berry), var(--orange)); color: #fff; font-weight: 900; font-size: 17px; padding: 11px 28px; border-radius: 999px; cursor: pointer; box-shadow: 0 5px 0 rgba(28,28,28,.22); transition: transform .12s, box-shadow .12s, opacity .2s; }
+.go:hover { transform: translateY(-1px); } .go:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(28,28,28,.22); }
+.go:disabled { opacity: .55; cursor: default; transform: none; }
+.go.ready { animation: gopulse 1.6s ease-in-out infinite; }
+@keyframes gopulse { 50% { box-shadow: 0 5px 0 rgba(28,28,28,.22), 0 0 0 9px rgba(255,135,84,.28); } }
+/* on the map */
+.lt circle { fill: #fff; stroke: #8a8282; stroke-width: 1.4; transition: fill .3s, stroke .3s; }
+.lt text { fill: #8a8282; opacity: .65; paint-order: stroke; stroke: #fff; stroke-width: 3px; transition: fill .3s, opacity .3s; }
+.lt.on circle { fill: #1c1c1c; stroke: #1c1c1c; } .lt.on text { fill: #1c1c1c; opacity: 1; }
+.lr { opacity: 0; transform-box: fill-box; transform-origin: center; } .lr.on { animation: lring .9s ease-out 2; }
+@keyframes lring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(4.4); } }
+.lci { transition: opacity .4s; } .lci.dry { opacity: .5; animation: lsput .55s; }
+@keyframes lsput { 20% { transform: translateX(-2.5px); } 40% { transform: translateX(2px); } 60% { transform: translateX(-1.5px); } 80% { transform: translateX(1px); } }
+.lfin .flag { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: 0% 100%; transition: opacity .3s, transform .45s cubic-bezier(.3,1.7,.5,1); }
+.lfin.on .flag { opacity: 1; transform: scale(1); }
+.lfin .bit { opacity: 0; } .lfin.on .bit { animation: lpop 1.1s ease-out; }
+@keyframes lpop { from { opacity: 1; transform: translate(0, 0); } to { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.lcount { opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.lej-key { margin-top: 18px; padding: 12px 16px; background: #fff; border-radius: 14px; border-left: 5px solid var(--berry); font-size: 15.5px; color: var(--ink-2); max-width: 52ch; } .lej-key b { color: var(--ink); }
+.lej-out { margin-top: 28px; } .lej-rows { display: grid; gap: 12px; }
+.lej-result { margin: 0 0 16px; font-size: clamp(21px, 2.1vw, 30px); font-weight: 900; letter-spacing: -0.025em; line-height: 1.15; min-height: 2.35em; max-width: 24ch; display: flex; align-items: flex-end; }
+.lej-result .idle { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.lej-result.on > span { animation: lres .5s cubic-bezier(.2,.9,.3,1.2); } @keyframes lres { from { opacity: 0; transform: translateY(10px); } }
+.cash { display: flex; align-items: center; gap: 10px; margin: 5px 0 2px; } .cash .cbar { flex: 1; max-width: 230px; height: 10px; border-radius: 5px; background: var(--paper-2); overflow: hidden; }
+.cash .cbar i { display: block; height: 100%; width: 100%; background: var(--c); border-radius: 5px; } .cash b { font: 600 17px var(--sign); white-space: nowrap; } .lej-row.dry .cash b { color: var(--berry); }
+.lej-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 18px; align-items: center; background: #fff; border-radius: 16px; padding: 14px 18px; border-left: 7px solid var(--c); }
+.lej-row > svg { width: 84px; height: auto; overflow: visible; grid-row: span 4; }
+.lej-row .who { font-weight: 800; font-size: 15.5px; } .lej-row .who small { font-weight: 600; color: var(--muted); font-size: 13.5px; margin-left: 8px; }
+.lej-row .mi { font: 600 clamp(32px, 3.4vw, 46px)/1.05 var(--sign); } .lej-row .mi small { font: 600 14px var(--font); color: var(--muted); margin-left: 6px; }
+.lej-row .where { font-size: 14.5px; color: var(--ink-2); min-height: 1.5em; }
+
+<!-- ===== HTML: #s3 map race ===== -->
+<section class="s3" id="s3"><div class="wrap">
+  <div class="lej">
+    <div class="lej-head">
+      <p class="eyebrow" style="color:var(--berry)">Per mile</p>
+      <h2 id="raceH"></h2>
+      <p class="sub">Three average cars leave Land's End for John o' Groats, each with the same money for fuel.</p>
+      <p class="lej-key" id="lejKey"></p>
+      <div class="lej-ctl"><div class="amt" role="group" aria-label="Amount" id="amt"><button data-v="10" aria-pressed="true">£10</button><button data-v="20" aria-pressed="false">£20</button><button data-v="50" aria-pressed="false">£50</button></div>
+        <button class="go ready" type="button" id="lejGoBtn">Go!</button></div>
+    </div>
+    <div class="lej-map" id="lejMap"></div>
+    <div class="lej-out"><p class="lej-result" id="lejRes" aria-live="polite"></p><div class="lej-rows" id="lejOut"></div></div>
+  </div>
+  <p class="note" id="raceNote"></p>
+</div></section>
+
+<!-- ===== JS: the map race ===== -->
+/* [name, note, pence per mile, colour, BEV?, lane offset on the map, side its car icon sits on] */
+const N = D.ppm.now, LANES = [
+  ["BEV", "mostly charged at home", D.bev_basis.home_share * D.bev_basis.night_rate / D.bev_basis.mi_per_kwh + (1 - D.bev_basis.home_share) * D.ppm.public.slow_fast * D.running.kwh_km * D.running_km_per_mile, "#039961", 1, 0, 1],
+  ["Diesel car", "", N.diesel, "#4d45ff", 0, -3.4, -1],
+  ["Petrol car", "", N.petrol, "#ff8754", 0, 3.4, 1]];
+/* the route: RP = [x, y, miles from Land's End, place name or null] on the council map (scripts/lejog_route.py) */
+const RT = D.route, RP = RT.pts, RTOT = RT.total, CW = 46, CH = CW * .4;
+const RN = RP.map((p, k) => { const a = RP[Math.max(0, k - 1)], b = RP[Math.min(RP.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
+/* map position mi miles along the route, moved o units sideways (so three trails run side by side) */
+const at = (mi, o = 0) => { mi = Math.max(0, Math.min(RTOT, mi)); let k = 1; while (k < RP.length - 1 && RP[k][2] < mi) k++;
+  const a = RP[k - 1], b = RP[k], u = (mi - a[2]) / (b[2] - a[2]);
+  return [a[0] + (b[0] - a[0]) * u + (RN[k - 1][0] + (RN[k][0] - RN[k - 1][0]) * u) * o, a[1] + (b[1] - a[1]) * u + (RN[k - 1][1] + (RN[k][1] - RN[k - 1][1]) * u) * o]; };
+const seg = (m0, m1, o = 0) => { const pts = [at(m0, o)]; RP.forEach((p, k) => { if (p[2] > m0 && p[2] < m1) pts.push([p[0] + RN[k][0] * o, p[1] + RN[k][1] * o]); }); pts.push(at(m1, o));
+  return "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L"); };
+const nearPlace = mi => RP.filter(p => p[3]).reduce((b, p) => Math.abs(p[2] - mi) < Math.abs(b[2] - mi) ? p : b)[3];
+/* a car with d miles of fuel: out along the route, and if the money outlasts the road it turns round at John o' Groats */
+const whereTxt = d => d <= RTOT ? `runs out near ${nearPlace(d)}` : d < 2 * RTOT ? `all the way to John o' Groats, then ${f0(d - RTOT)} miles back, to near ${nearPlace(2 * RTOT - d)}` : `to John o' Groats and all the way back to Land's End`;
+const S0 = at(0), S1 = at(RTOT), MW = D.map.w, MT = RT.top, MH = D.map.h - RT.top;
+/* towns that light up as the leading car passes: [name, label dx, dy, anchor] */
+const TOWNS = [["Exeter", 9, 15, "start"], ["Bristol", 9, 5, "start"], ["Birmingham", 9, 5, "start"], ["Carlisle", 9, 5, "start"], ["Glasgow", -9, 5, "end"], ["Inverness", -9, 5, "end"]]
+  .map(([nm, dx, dy, an]) => { const p = RP.find(q => q[3] === nm); return p && { nm, mi: p[2], x: p[0], y: p[1], dx, dy, an }; }).filter(Boolean);
+const BITS = [...Array(14)].map((_, k) => { const a = k / 14 * 2 * Math.PI, r = 20 + (k % 3) * 10; return `<circle class="bit" r="${2.2 + k % 2}" fill="${["#ff8754", "#c2447a", "#039961", "#4d45ff"][k % 4]}" style="--dx:${(Math.cos(a) * r).toFixed(1)}px;--dy:${(Math.sin(a) * r).toFixed(1)}px"/>`; }).join("");
+$("lejMap").innerHTML = `<svg viewBox="0 ${MT} ${MW} ${MH.toFixed(1)}" role="img" aria-label="Map of the UK: the road from Land's End to John o' Groats, and how far each car gets">
+  <path d="${D.map.d}" fill="#fff" stroke="#e7ddd4" stroke-width=".6" stroke-linejoin="round"/>
+  <path d="${seg(0, RTOT)}" fill="none" stroke="#1c1c1c" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+  ${TOWNS.map(w => `<g class="lt"><circle cx="${w.x}" cy="${w.y}" r="2.8"/><text x="${w.x + w.dx}" y="${w.y + w.dy}" text-anchor="${w.an}" font-size="12.5" font-weight="700">${w.nm}</text></g>`).join("")}
+  ${LANES.map(l => `<path class="lo" fill="none" stroke="${l[3]}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="lb" fill="none" stroke="${l[3]}" stroke-opacity=".5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
+  <circle cx="${S0[0]}" cy="${S0[1]}" r="5" fill="#1c1c1c"/><text x="${S0[0]}" y="${S0[1] + 26}" text-anchor="middle" font-size="14" font-weight="800" fill="#1c1c1c">Land's End</text>
+  <circle cx="${S1[0]}" cy="${S1[1]}" r="5" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><text x="${S1[0] - 10}" y="${S1[1] - 12}" text-anchor="end" font-size="14" font-weight="800" fill="#1c1c1c">John o' Groats</text>
+  <g class="lfin" id="lejFin" transform="translate(${S1[0]},${S1[1]})">${BITS}<g class="flag"><path d="M0,-4V-34" stroke="#1c1c1c" stroke-width="2.4" stroke-linecap="round"/><path d="M1,-34h20v13h-20z" fill="#fff" stroke="#1c1c1c" stroke-width="1.4"/><path d="M1,-34h5v4.3h-5zM11,-34h5v4.3h-5zM6,-29.7h5v4.4h-5zM16,-29.7h5v4.4h-5zM1,-25.3h5v4.3h-5zM11,-25.3h5v4.3h-5z" fill="#1c1c1c"/></g></g>
+  ${LANES.map(l => `<circle class="lr" r="6" fill="none" stroke="${l[3]}" stroke-width="2.5"/><circle class="ld" r="4.5" fill="${l[3]}" stroke="#fff" stroke-width="1.6"/><g class="lc"><g class="lci">${carSvg(l[3], l[4]).replace("<svg ", `<svg width="${CW}" height="${CH}" `)}</g></g><text class="ll" font-size="14" font-weight="800" fill="${l[3]}" stroke="#fff" stroke-width="3.5" paint-order="stroke" text-anchor="${l[6] > 0 ? "start" : "end"}"></text>`).join("")}
+  <text class="lcount" id="lejCount" x="${MW / 2}" y="${MT + MH * .47}" text-anchor="middle" dominant-baseline="central" font-family="Oswald, Arial Narrow, sans-serif" font-size="170" font-weight="600" fill="#1c1c1c" stroke="#fff" stroke-width="9" paint-order="stroke"></text></svg>`;
+$("lejOut").innerHTML = LANES.map(l => `<div class="lej-row" style="--c:${l[3]}">${carSvg(l[3], l[4])}<div class="who">${l[0]}<small>${l[1] ? l[1] + " · " : ""}${f1(l[2])}p a mile</small></div><div class="mi"><span></span><small>miles</small></div><div class="cash"><div class="cbar"><i></i></div><b></b></div><div class="where"></div></div>`).join("");
+const lejEl = c => [...document.querySelectorAll("#lejMap ." + c)], LO = lejEl("lo"), LB = lejEl("lb"), LD = lejEl("ld"), LC = lejEl("lc"), LCI = lejEl("lci"), LR = lejEl("lr"), LL = lejEl("ll"), LT = lejEl("lt"), ROWS = [...document.querySelectorAll("#lejOut .lej-row")];
+const START_Y = [-13, 0, 10];   /* the three cars line up at Land's End, then fall into their lanes */
+let amt = 10, lejRaf = 0, lejTimers = [], lejDone = [];
+const lejStop = () => { cancelAnimationFrame(lejRaf); lejTimers.forEach(clearTimeout); lejTimers = []; };
+function lejPaint(k) { const dist = LANES.map(l => amt * 100 / l[2]), cap = dist.map(d => Math.min(d, 2 * RTOT)), far = Math.max(...cap); let lead = 0;
+  LANES.forEach((l, i) => { const m = Math.min(cap[i], k * far), out = Math.min(m, RTOT), back = m - out, o = l[5], done = k > 0 && m >= cap[i]; lead = Math.max(lead, out);
+    const [x, y] = back ? at(RTOT - back, o + 4.2) : at(out, o), sy = START_Y[i] * Math.max(0, 1 - m / 14), left = done ? 0 : Math.max(0, amt - m * l[2] / 100);
+    LO[i].setAttribute("d", seg(0, out, o)); LB[i].setAttribute("d", back ? seg(RTOT - back, RTOT, o + 4.2) : "");
+    LD[i].setAttribute("cx", x); LD[i].setAttribute("cy", y); LR[i].setAttribute("cx", x); LR[i].setAttribute("cy", y);
+    LC[i].setAttribute("transform", `translate(${(l[6] > 0 ? x + 7 : x - 7 - CW).toFixed(1)},${(y - CH / 2 - 2 + sy).toFixed(1)})`);
+    LL[i].setAttribute("x", l[6] > 0 ? x + CW + 11 : x - CW - 11); LL[i].setAttribute("y", y + 5); LL[i].textContent = m < .5 ? "" : f0(done ? dist[i] : m) + " mi" + (done ? " · £0 left" : "");
+    ROWS[i].querySelector(".mi span").textContent = f0(done ? dist[i] : m);
+    ROWS[i].querySelector(".cash i").style.width = (left / amt * 100).toFixed(1) + "%"; ROWS[i].querySelector(".cash b").textContent = "£" + f2(left) + " left";
+    if (done && !lejDone[i]) { lejDone[i] = true; ROWS[i].classList.add("dry"); LR[i].classList.add("on"); if (dist[i] < Math.max(...dist)) LCI[i].classList.add("dry");
+      ROWS[i].querySelector(".where").textContent = whereTxt(dist[i]) + (l[4] && dist[i] > 300 ? ", recharging along the way" : ""); } });
+  TOWNS.forEach((w, n) => LT[n].classList.toggle("on", lead >= w.mi));
+  if (lead >= RTOT) $("lejFin").classList.add("on"); }
+/* back to the start line: nothing moves until Go (or an amount) is pressed */
+function lejReset() { lejStop(); lejDone = [];
+  ROWS.forEach(r => { r.classList.remove("dry"); r.querySelector(".where").textContent = ""; }); LR.forEach(e => e.classList.remove("on")); LCI.forEach(e => e.classList.remove("dry"));
+  $("lejFin").classList.remove("on"); $("lejRes").classList.remove("on"); $("lejRes").innerHTML = `<span class="idle">Press Go, or pick an amount, to start the race.</span>`; $("lejCount").textContent = "";
+  $("raceH").innerHTML = `How far does <span class="grad">£${amt}</span> take you?`;
+  $("lejKey").innerHTML = `<b>This is about money, not range.</b> It shows how many miles £${amt} of petrol, diesel or electricity buys. No car here is doing it on one tank or one charge.`;
+  $("lejGoBtn").disabled = false; $("lejGoBtn").textContent = "Go!"; $("lejGoBtn").classList.add("ready"); lejPaint(0); }
+function lejEnd() { lejStop(); lejPaint(1); const dist = LANES.map(l => amt * 100 / l[2]), cn = $("lejCount");
+  if (cn.getAnimations) cn.getAnimations().forEach(x => x.cancel()); cn.textContent = "";   /* never leave the countdown on the map */
+  $("lejRes").innerHTML = `<span>On the same £${amt}, the BEV went <span class="grad">${f1(dist[0] / dist[2])} times as far</span> as the petrol car.</span>`; $("lejRes").classList.add("on");
+  $("lejGoBtn").disabled = false; $("lejGoBtn").textContent = "Go again"; }
+function lejStart() { lejReset(); const b = $("lejGoBtn"); b.classList.remove("ready"); b.disabled = true; $("lejRes").innerHTML = "";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return lejEnd();
+  const dist = LANES.map(l => amt * 100 / l[2]), far = Math.max(...dist.map(d => Math.min(d, 2 * RTOT))), T = 3600 + far * 5.2, CD = 560, cnt = $("lejCount");
+  ["3", "2", "1", "GO!"].forEach((s, n) => lejTimers.push(setTimeout(() => { cnt.textContent = s;
+    if (cnt.animate) cnt.animate([{ opacity: 1, transform: "scale(1.45)" }, { opacity: 1, transform: "scale(1)", offset: .55 }, { opacity: 0, transform: "scale(.85)" }], { duration: CD - 40, easing: "ease-out" }); }, n * CD)));
+  lejTimers.push(setTimeout(() => { const st = performance.now();
+    const loop = now => { const k = Math.min(1, Math.max(0, (now - st) / T)); if (k < 1) { lejPaint(k); lejRaf = requestAnimationFrame(loop); } else lejEnd(); };
+    lejRaf = requestAnimationFrame(loop);
+    lejTimers.push(setTimeout(lejEnd, T + 700)); }, 3 * CD)); }   /* the last timer lands the cars even where animation frames are throttled */
+$("amt").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; $("amt").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); amt = +b.dataset.v; lejStart(); });
+$("lejGoBtn").addEventListener("click", lejStart);
+lejReset();
+$("raceNote").textContent = `Average car: petrol ${f1(D.running.l100.petrol)} L and diesel ${f1(D.running.l100.diesel)} L per 100 km, BEV ${f2(D.running.kwh_km)} kWh per km (DESNZ 2026). BEV charged ${Math.round(D.bev_basis.home_share * 100)}% at home overnight at ${D.bev_basis.night_rate}p per kWh and ${Math.round((1 - D.bev_basis.home_share) * 100)}% on public chargers. This week's prices. Route: the fastest main-road route from Land's End to John o' Groats (A30, M5, M6, M74, A9), ${f0(RTOT)} miles; the places named are approximate. The map shows what the money buys at each car's everyday cost per mile, not a single trip on one tank or one charge.`;

@@ -1,0 +1,17 @@
+# dependencies and local tooling state
+node_modules/
+.netlify/
+__pycache__/
+*.pyc
+
+# scratch copies of earlier runs (three full copies of the data)
+provisional/
+
+# generated packages for colleagues (rebuilt by scripts/export_dashboard_code.py)
+share/
+
+# large raw downloads (re-download from DfT / HMRC; the extracted CSVs the build reads are kept)
+data/la_cars/veh0105.ods
+data/la_cars/veh0142.ods
+data/london_vans/veh0105.ods
+data/diesel_premium/veh9901.ods

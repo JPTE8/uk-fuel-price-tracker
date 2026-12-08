@@ -1,0 +1,9 @@
+{
+  "name": "uk-fuel-price-tracker-netlify",
+  "private": true,
+  "type": "module",
+  "description": "Netlify scheduled function + page for the T&E UK fuel price tracker. Built by scripts/build_fuel_price_tracker.py, deployed by scripts/deploy_fuel_price_tracker.py.",
+  "dependencies": {
+    "@netlify/blobs": "11.1.5"
+  }
+}
